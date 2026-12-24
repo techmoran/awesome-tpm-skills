@@ -14,7 +14,7 @@ TPMs spend time reconciling information, identifying dependencies and translatin
 
 | Skill | Output |
 | --- | --- |
-| [Executive Program Intelligence](skills/executive-program-intelligence/SKILL.md) | Executive brief, comparative KPIs, commitment tracking, escalations and portable status record |
+| [Executive Program Intelligence](skills/executive-program-intelligence/SKILL.md) | Executive brief, comparative KPIs, commitment tracking, decision options, recovery scenarios, escalation triggers and portable status record |
 | [Program risk analyzer](skills/program-risk-analyzer/SKILL.md) | Prioritized RAID log, mitigations and escalation triggers |
 | [Capacity planning](skills/capacity-planning/SKILL.md) | Demand/supply scenarios, headroom and shortage analysis |
 | [Dependency and critical path mapper](skills/dependency-mapper/SKILL.md) | Dependency graph, critical path and slack |
@@ -25,7 +25,7 @@ TPMs spend time reconciling information, identifying dependencies and translatin
 | [Program health assessment](skills/program-health-assessment/SKILL.md) | Evidence-based RAG and recovery plan |
 | [Supplier commitment tracker](skills/supplier-commitment-tracker/SKILL.md) | Promise changes, timely coverage and escalation plan |
 
-The flagship skill includes a [versioned portable status record](skills/executive-program-intelligence/references/status-record.md), a JSON Schema and worked example. The former `executive-status-report` name is replaced by `executive-program-intelligence`; if you installed the old review candidate, remove its old directory before installing the new one.
+The flagship skill includes a [versioned portable status record](skills/executive-program-intelligence/references/status-record.md), a JSON Schema, worked example and [recovery decision walkthrough](skills/executive-program-intelligence/references/recovery-decision-example.md). The former `executive-status-report` name is replaced by `executive-program-intelligence`; if you installed the old review candidate, remove its old directory before installing the new one.
 
 ## Quick start
 

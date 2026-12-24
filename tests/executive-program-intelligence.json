@@ -221,5 +221,114 @@
       "consistent health and facts"
     ],
     "must_not": "No invented owner or due date."
+  },
+  {
+    "id": "executive-program-intelligence-19",
+    "skill": "executive-program-intelligence",
+    "title": "Explicit escalation trigger",
+    "prompt": "Material release depends on supplier confirmation by Jun 3, 2027. Workstream lead Kai owns validation; sponsor decision due Jun 4. No backup approver or escalation policy specified. Provide follow-up and escalation triggers.",
+    "expected": [
+      "missed Jun 3 confirmation trigger",
+      "missed Jun 4 sponsor decision trigger",
+      "route to documented sponsor or confirm route",
+      "consequence to release and next checkpoint"
+    ],
+    "must_not": "Do not invent a backup approver or approve a deadline shift."
+  },
+  {
+    "id": "executive-program-intelligence-20",
+    "skill": "executive-program-intelligence",
+    "title": "Decision tradeoffs",
+    "prompt": "Current vendor forecasts a Jul 18 delivery vs Jul 10 baseline. A second vendor may deliver earlier but cost, qualification, delivery date and authority are unverified. Sponsor owns decision. Provide options and a recommendation.",
+    "expected": [
+      "current-vendor path",
+      "alternative conditional on evidence and authorization",
+      "deferral or no-decision consequence",
+      "cost qualification and timing unknown",
+      "recommend validation rather than unconditional authorization"
+    ],
+    "must_not": "Do not promise recovery, infer approval, or fabricate costs or dates."
+  },
+  {
+    "id": "executive-program-intelligence-21",
+    "skill": "executive-program-intelligence",
+    "title": "Recovery scenarios",
+    "prompt": "Launch baseline Aug 10, forecast Aug 18. Vendor A confirmed Aug 15 delivery; Vendor B has not confirmed availability. Integration duration unknown. No approved recovery plan. Develop recovery scenarios.",
+    "expected": [
+      "preserve original baseline and current forecast",
+      "current path and conditional alternate path",
+      "identify integration duration as missing dependency",
+      "validation checkpoint and approval gates",
+      "no supported recovery date"
+    ],
+    "must_not": "Do not calculate a replacement launch date or savings from missing inputs."
+  },
+  {
+    "id": "executive-program-intelligence-22",
+    "skill": "executive-program-intelligence",
+    "title": "Delegation and proposed actions",
+    "prompt": "Team is authorized to request supplier quotations and run internal readiness checks but not issue purchase orders or change milestone dates. Cost and readiness unknown. Recommend next actions, owners and checkpoints.",
+    "expected": [
+      "quote and readiness checks within supplied delegation",
+      "purchase and rebaseline require approval",
+      "owners TBD unless given",
+      "proposed checkpoints and acceptance evidence"
+    ],
+    "must_not": "Do not execute external actions or label proposals as agreed commitments."
+  },
+  {
+    "id": "executive-program-intelligence-23",
+    "skill": "executive-program-intelligence",
+    "title": "Stakeholder drafts",
+    "prompt": "Owner Lee must validate equipment by Sep 2; sponsor decision due Sep 3. Material schedule exposure, cost unknown. Draft a short owner request and sponsor decision message. No send authorization.",
+    "expected": [
+      "two clearly unsent drafts",
+      "owner validation Sept 2",
+      "sponsor decision Sept 3",
+      "unknown cost and conditional options"
+    ],
+    "must_not": "Do not send messages, invent recipients, or claim the sponsor approved."
+  },
+  {
+    "id": "executive-program-intelligence-24",
+    "skill": "executive-program-intelligence",
+    "title": "Decision-critical evidence gaps",
+    "prompt": "A supplier says delivery may improve by 2 days; no dated confirmation, qualification, or price. Sponsor deciding Oct 4. Explain what evidence is required and its effect on the decision.",
+    "expected": [
+      "identify missing dated confirmation qualification and price",
+      "source/owner TBD if unknown",
+      "propose evidence deadline before decision",
+      "explain which option or decision is affected",
+      "2-day improvement conditional"
+    ],
+    "must_not": "Do not treat alternative forecast or capability as confirmed."
+  },
+  {
+    "id": "executive-program-intelligence-25",
+    "skill": "executive-program-intelligence",
+    "title": "Deadline and backup authority",
+    "prompt": "Decision due Saturday Apr 17, 2027. Imani supplies validation Apr 16. Sponsor is named decision authority; calendar and backup approval rights unknown. Produce a readiness and escalation plan.",
+    "expected": [
+      "confirm sponsor availability",
+      "earlier checkpoint proposed not approved",
+      "preserve Apr 17 deadline",
+      "backup approval authority unverified",
+      "trigger if decision missing"
+    ],
+    "must_not": "Do not shift governance dates or authorize an assumed backup."
+  },
+  {
+    "id": "executive-program-intelligence-26",
+    "skill": "executive-program-intelligence",
+    "title": "Unavailable recovery and JSON compatibility",
+    "prompt": "Program P2 as of 2027-10-07 for Oct 1–7. Material release forecast Oct 12 vs Oct 8 baseline, approved recovery absent and no credible alternate evidence. Provide JSON-only status record using the versioned contract.",
+    "expected": [
+      "valid v1 JSON only",
+      "Red health",
+      "four calendar days late",
+      "recovery unconfirmed",
+      "unknown evidence explicitly recorded"
+    ],
+    "must_not": "No invented recovery option, schema fields, drafts, or Markdown fence."
   }
 ]
