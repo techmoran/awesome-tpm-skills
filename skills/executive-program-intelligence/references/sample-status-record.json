@@ -1,0 +1,232 @@
+{
+  "schema_version": "1.0",
+  "record_id": "ORION-2027-04-14",
+  "program_id": "ORION",
+  "scope": "Infrastructure expansion; 100 units and launch milestone",
+  "period": {
+    "start": "2027-04-08",
+    "end": "2027-04-14",
+    "as_of": "2027-04-14",
+    "date_convention": "calendar_days"
+  },
+  "previous_record_id": "ORION-2027-04-07",
+  "health": {
+    "current": "red",
+    "previous": "amber",
+    "comparable": true,
+    "rationale": "Forecast misses material launch commitment by 7 days with prior recovery invalidated; no replacement recovery approved.",
+    "evidence_ids": [
+      "E1",
+      "E2",
+      "E3",
+      "E4"
+    ]
+  },
+  "evidence": [
+    {
+      "id": "E1",
+      "source": "Approved plan",
+      "observed_on": "2027-03-28",
+      "summary": "Apr 21 launch baseline; Imani owns milestone; no approved rebaseline.",
+      "limitations": null
+    },
+    {
+      "id": "E2",
+      "source": "Prior review ORION-2027-04-07",
+      "observed_on": "2027-04-07",
+      "summary": "Apr 24 forecast; 60/100 accepted units; quality 92/100; Amber; approved, evidence-backed recovery plan in progress, not yet verified.",
+      "limitations": "Historical observation, not current evidence."
+    },
+    {
+      "id": "E3",
+      "source": "Current review",
+      "observed_on": "2027-04-14",
+      "summary": "Apr 28 forecast; completion 75/100 vs 80%; quality 98/100 vs 95%; prior recovery invalidated; no replacement recovery approved.",
+      "limitations": null
+    },
+    {
+      "id": "E4",
+      "source": "Supplier confirmation",
+      "observed_on": "2027-04-14",
+      "summary": "Required equipment delivery moved Apr 17 to Apr 24; Imani to validate alternate availability by Apr 16.",
+      "limitations": "Alternate cost and feasibility unknown."
+    },
+    {
+      "id": "E5",
+      "source": "Current commitment ledger",
+      "observed_on": "2027-04-14",
+      "summary": "10 due, 8 met on time, 2 verified missed.",
+      "limitations": null
+    },
+    {
+      "id": "E6",
+      "source": "Governance note",
+      "observed_on": "2027-04-14",
+      "summary": "Sponsor authorization required for alternate supplier; decision needed Apr 17.",
+      "limitations": "Customer or financial impact not measured."
+    }
+  ],
+  "milestones": [
+    {
+      "id": "M1",
+      "title": "Launch",
+      "owner": "Imani",
+      "original_baseline": "2027-04-21",
+      "effective_baseline": "2027-04-21",
+      "revisions": [],
+      "forecast": "2027-04-28",
+      "actual": null,
+      "accepted": false,
+      "prior_forecast": "2027-04-24",
+      "comparison_comparable": true,
+      "variance_days": 7,
+      "original_variance_days": 7,
+      "forecast_movement_days": 4,
+      "evidence_ids": [
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+      ]
+    }
+  ],
+  "commitments": {
+    "window_start": "2027-04-08",
+    "window_end": "2027-04-14",
+    "due": 10,
+    "met": 8,
+    "missed": 2,
+    "unknown": 0,
+    "evidence_ids": [
+      "E5"
+    ]
+  },
+  "kpis": [
+    {
+      "id": "K1",
+      "title": "Completion",
+      "definition": "Percent accepted units out of 100 in scope",
+      "unit": "percent",
+      "direction": "higher",
+      "actual": 75,
+      "target": 80,
+      "prior": 60,
+      "comparison_comparable": true,
+      "target_comparable": true,
+      "delta_unit": "percentage_points",
+      "target_delta": -5,
+      "prior_delta": 15,
+      "evidence_ids": [
+        "E2",
+        "E3"
+      ]
+    },
+    {
+      "id": "K2",
+      "title": "Quality pass rate",
+      "definition": "Percent of 100 checks passed in each reporting period, identical population definition",
+      "unit": "percent",
+      "direction": "higher",
+      "actual": 98,
+      "target": 95,
+      "prior": 92,
+      "comparison_comparable": true,
+      "target_comparable": true,
+      "delta_unit": "percentage_points",
+      "target_delta": 3,
+      "prior_delta": 6,
+      "evidence_ids": [
+        "E2",
+        "E3"
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "id": "R1",
+      "kind": "issue",
+      "description": "Required equipment delivery forecast moved seven days later; launch forecast misses baseline.",
+      "affected_ids": [
+        "M1"
+      ],
+      "materiality": "high",
+      "owner": "Imani",
+      "action": "Validate alternate supplier availability, cost and feasibility.",
+      "due": "2027-04-16",
+      "escalation": "leadership",
+      "evidence_ids": [
+        "E3",
+        "E4",
+        "E6"
+      ]
+    }
+  ],
+  "impacts": [
+    {
+      "description": "Forecast seven-day launch delay vs approved baseline.",
+      "status": "forecast",
+      "evidence_ids": [
+        "E1",
+        "E3"
+      ]
+    },
+    {
+      "description": "Customer and financial impact not measured.",
+      "status": "unknown",
+      "evidence_ids": [
+        "E6"
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "ask": "Decide whether to authorize alternate supplier subject to validation, or request revised delivery plan.",
+      "options": [
+        "Authorize alternate after reviewing availability, cost and feasibility",
+        "Request revised plan acknowledging delay"
+      ],
+      "recommendation": null,
+      "owner": "Sponsor",
+      "due": "2027-04-17",
+      "status": "requested",
+      "evidence_ids": [
+        "E4",
+        "E6"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "item_id": "M1",
+      "category": "changed",
+      "description": "Forecast moved from Apr 24 to Apr 28, 4 days later.",
+      "evidence_ids": [
+        "E2",
+        "E3"
+      ]
+    },
+    {
+      "item_id": "K1",
+      "category": "changed",
+      "description": "Completion rose 15 percentage points; remains below target.",
+      "evidence_ids": [
+        "E2",
+        "E3"
+      ]
+    },
+    {
+      "item_id": "K2",
+      "category": "changed",
+      "description": "Quality rose 6 percentage points; above target.",
+      "evidence_ids": [
+        "E2",
+        "E3"
+      ]
+    }
+  ],
+  "unknowns": [
+    "Alternate supplier cost and feasibility",
+    "Customer or financial impact beyond forecast launch delay"
+  ]
+}

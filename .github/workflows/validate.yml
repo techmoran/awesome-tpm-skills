@@ -11,5 +11,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Validate repository
         run: python3 scripts/validate.py
+      - name: Verify sample status record and negative checks
+        run: python3 scripts/validate_status_record.py
       - name: Package individual skills
         run: python3 scripts/package_skills.py

@@ -5,7 +5,7 @@ The source follows the open Agent Skills format: directories named after the ski
 | Environment | Installation | Invocation |
 | --- | --- | --- |
 | Codex CLI / IDE | Copy to project .agents/skills/ or personal ~/.agents/skills/ | Request by name or select the skill in the client |
-| Claude Code | Copy to project .claude/skills/ or personal ~/.claude/skills/ | /executive-status-report or natural language |
+| Claude Code | Copy to project .claude/skills/ or personal ~/.claude/skills/ | /executive-program-intelligence or natural language |
 | Claude custom skills | Upload one generated skill ZIP via Customize > Skills (if available and enabled) | Enable the skill and ask for its workflow |
 | ChatGPT desktop | Use supported local skill creation/import workflow for your version; standalone skills may be available in desktop | Select the skill or ask by name |
 | Other Agent Skills clients | Consult client-specific discovery path | Request by name; activation varies |
@@ -19,10 +19,12 @@ POSIX shell (Codex project):
 ```sh
 target="/path/to/project/.agents/skills"
 mkdir -p "$target"
-test ! -e "$target/executive-status-report" && cp -R skills/executive-status-report "$target/"
+test ! -e "$target/executive-program-intelligence" && cp -R skills/executive-program-intelligence "$target/"
 ```
 Claude Code: substitute `/path/to/project/.claude/skills` for target.
 Windows PowerShell: create the appropriate project folder, then copy the entire skill directory with Copy-Item -Recurse after checking Test-Path. Restart or open a new agent session if skill discovery has not refreshed.
+
+The former executive-status-report skill has been renamed executive-program-intelligence. Remove old installed copies to prevent duplicate activation.
 
 ## Package for Claude
 

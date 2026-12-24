@@ -15,6 +15,6 @@ Suggested initial GitHub description: Evidence-first AI agent skills for technic
 
 Suggested topics: agent-skills, technical-program-management, tpm, codex, claude, infrastructure, program-management.
 
-Proposed public release tag: v0.1.0. Do not tag or publish until approval. First release notes: ten instruction-only skills, synthetic examples, 40 behavioral fixtures, structural validator and per-skill packaging. State runtime test status honestly.
+Proposed public release tag: v0.1.0. Do not tag or publish until approval. First release notes: ten instruction-only skills, synthetic examples, 54 behavioral fixtures, structural validator and per-skill packaging. State runtime test status honestly.
 
-After approval, create a new empty repository in the intended GitHub account. Initialize locally, review git diff --cached, commit and push using your authenticated client. Do not push this review package or claim adoption before the above review.
+The private review repository already exists. After approval, verify the intended commit, release checklist and visibility before making it public or tagging a release. Do not claim adoption before independent evidence exists.
