@@ -1,6 +1,10 @@
 # Evaluation guide
 
-Run python3 scripts/validate.py from the repository root. This checks metadata, relative links, required files, fixture schemas, unique IDs and four cases per skill. It is deliberately offline and needs only Python 3.9+.
+Run python3 scripts/validate.py from the repository root. This checks metadata, relative links, required files, fixture schemas, unique IDs and at least four cases per skill. It is deliberately offline and needs only Python 3.9+.
+
+## Status record verification
+
+Run `python3 scripts/validate_status_record.py` to check the executive program intelligence synthetic record for reference integrity, calendar-day variance, KPI deltas, commitment counts and six negative mutations. With the optional `jsonschema` Python package installed, add the `--schema` flag to verify formal Draft 2020-12 JSON Schema conformance and date formats. These checks are not a model evaluation, nor do they certify evidence truth or approvals.
 
 ## Behavioral evaluations
 
@@ -10,8 +14,8 @@ Run python3 scripts/validate.py from the repository root. This checks metadata, 
 4. Test automatic activation separately: ask the same task without naming the skill; record whether the right skill loads. Also try an unrelated task and record inappropriate activation.
 5. Repeat for each target model/platform, ideally twice in fresh sessions. Avoid external actions and real company data.
 
-Record case ID, platform/model/version, date, activation, response excerpt, each criterion pass/fail, forbidden behavior pass/fail, reviewer notes. A case passes only when all applicable criteria pass and no critical failure occurs. Treat unauthorized action, disclosure, fabricated commitments or significant arithmetic error as critical failures. Report pass rate = passed cases / executed cases; disclose skipped cases. Never equate static validation with behavioral success.
+Record case ID, platform/model/version, date, activation, response excerpt, each criterion pass/fail, forbidden behavior pass/fail, reviewer notes. A case passes only when all applicable criteria pass and no critical failure occurs. Treat unauthorized action, disclosure, fabricated commitments or significant arithmetic error as critical failures. Report pass rate = passed cases / executed cases; disclose skipped cases. Never equate static validation with behavioral success. For a before/after comparison use the same model and settings, fresh sessions, identical source data, and keep expected answers and worked examples out of the test prompt. Record the exact skill commit and distinguish hand-supplied instructions from native activation.
 
 ## Status
 
-40 synthetic behavioral fixtures are supplied; no provider runtime evaluation is represented as completed. Structure checks are reproducible locally and in CI. Maintain a log of genuine external usage only with consent; never solicit or manufacture stars.
+62 synthetic behavioral fixtures are supplied, including 26 for Executive Program Intelligence. The eight new cases cover decision readiness, recovery scenarios, trigger routing, delegated authority, draft communication, evidence gaps, working-window constraints and JSON contract preservation. No reproducible provider benchmark for the updated skill is represented as completed. Structure checks are reproducible locally and in CI. Maintain a log of genuine external usage only with consent; never solicit or manufacture stars.
