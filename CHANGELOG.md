@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — v1.1 handoff review candidate
+
+- Add separate v1.1 schema, governance policy persistence, commitment correction ledger, scoped approvals, explicit risk lifecycle and actual-to-prior-forecast field. Preserve the v1.0 contract.
+- Add portable fail-closed validator, three curated synthetic chain fixtures, 23 negative regression checks and eight new behavioral fixtures (70 total).
+- Document preliminary pilot limitations; live v1.1 model evaluation pending.
+
 ## Unreleased — Executive Program Intelligence
 
 - Rename and expand Executive Status Report with historical comparison, commitment baselines, evidence-driven KPI analysis, escalation and six output modes.

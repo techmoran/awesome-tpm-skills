@@ -13,5 +13,9 @@ jobs:
         run: python3 scripts/validate.py
       - name: Verify sample status record and negative checks
         run: python3 scripts/validate_status_record.py
+      - name: Install validation dependency
+        run: python3 -m pip install -r requirements-validation.txt
+      - name: Validate chained v1.1 status records
+        run: python3 scripts/test_handoff.py
       - name: Package individual skills
         run: python3 scripts/package_skills.py

@@ -18,4 +18,8 @@ Record case ID, platform/model/version, date, activation, response excerpt, each
 
 ## Status
 
-62 synthetic behavioral fixtures are supplied, including 26 for Executive Program Intelligence. The eight new cases cover decision readiness, recovery scenarios, trigger routing, delegated authority, draft communication, evidence gaps, working-window constraints and JSON contract preservation. No reproducible provider benchmark for the updated skill is represented as completed. Structure checks are reproducible locally and in CI. Maintain a log of genuine external usage only with consent; never solicit or manufacture stars.
+70 synthetic behavioral fixtures are supplied, including 34 for Executive Program Intelligence. The v1.1 upgrade adds eight governance and continuity cases and 23 deterministic negative handoff checks. The eight new cases cover decision readiness, recovery scenarios, trigger routing, delegated authority, draft communication, evidence gaps, working-window constraints and JSON contract preservation. See [preliminary ATLAS findings](atlas-review-findings.md). The updated v1.1 skill has not yet been evaluated against a live model. Structure checks are reproducible locally and in CI. Maintain a log of genuine external usage only with consent; never solicit or manufacture stars.
+
+## v1.1 handoff regression
+
+Install the validation dependency with the root requirements-validation.txt, then run `python3 scripts/test_handoff.py`. This verifies the curated chain and rejects the original ATLAS failure patterns, plus policy, approval, historical and data-consistency mutations. See [v1.1 contract](../skills/executive-program-intelligence/references/status-record-v1.1.md). Do not mistake synthetic mutations for provider behavioral results.

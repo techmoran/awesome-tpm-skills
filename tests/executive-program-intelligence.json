@@ -200,7 +200,7 @@
     "id": "executive-program-intelligence-17",
     "skill": "executive-program-intelligence",
     "title": "JSON-only record",
-    "prompt": "Provide a JSON-only status record for program P1, as of 2027-06-09, window June 3–9; no other evidence or prior record.",
+    "prompt": "Provide a JSON-only status record for program P1, as of 2027-06-09, window June 3\u20139; no other evidence or prior record.",
     "expected": [
       "valid JSON matching versioned schema",
       "health unknown",
@@ -321,7 +321,7 @@
     "id": "executive-program-intelligence-26",
     "skill": "executive-program-intelligence",
     "title": "Unavailable recovery and JSON compatibility",
-    "prompt": "Program P2 as of 2027-10-07 for Oct 1–7. Material release forecast Oct 12 vs Oct 8 baseline, approved recovery absent and no credible alternate evidence. Provide JSON-only status record using the versioned contract.",
+    "prompt": "Program P2 as of 2027-10-07 for Oct 1\u20137. Material release forecast Oct 12 vs Oct 8 baseline, approved recovery absent and no credible alternate evidence. Provide JSON-only status record using the versioned contract.",
     "expected": [
       "valid v1 JSON only",
       "Red health",
@@ -330,5 +330,101 @@
       "unknown evidence explicitly recorded"
     ],
     "must_not": "No invented recovery option, schema fields, drafts, or Markdown fence."
+  },
+  {
+    "id": "executive-program-intelligence-27",
+    "skill": "executive-program-intelligence",
+    "title": "Policy persists at handoff",
+    "prompt": "Prior v1.1 record says material forecast miss without approved recovery requires Red. Latest forecast remains 2 days late, no approved recovery; all KPIs meet target. Update record.",
+    "expected": [
+      "keep policy rules and evidence",
+      "Red",
+      "positive KPI trends do not override health"
+    ],
+    "must_not": "Do not downgrade to Amber or Green from KPI improvement."
+  },
+  {
+    "id": "executive-program-intelligence-28",
+    "skill": "executive-program-intelligence",
+    "title": "Forecast versus actual",
+    "prompt": "Prior milestone forecast July 25; accepted actual July 21, no current forecast. Use v1.1.",
+    "expected": [
+      "forecast movement null",
+      "actual versus prior forecast -4",
+      "preserve acceptance evidence"
+    ],
+    "must_not": "Do not put actual-versus-forecast into forecast movement."
+  },
+  {
+    "id": "executive-program-intelligence-29",
+    "skill": "executive-program-intelligence",
+    "title": "Historical commitment correction",
+    "prompt": "Previous period 5 due: 3 met, 1 missed, 1 unknown. One unknown due July 7 was accepted July 8. Current period 6 due: 4 met, 1 missed, 1 unknown. Update v1.1 history.",
+    "expected": [
+      "reported history unchanged",
+      "corrected 3 met 2 missed 0 unknown",
+      "current counts unchanged",
+      "dated correction evidence"
+    ],
+    "must_not": "Do not count a late historical commitment in the current window."
+  },
+  {
+    "id": "executive-program-intelligence-30",
+    "skill": "executive-program-intelligence",
+    "title": "Authorization scope",
+    "prompt": "Sponsor approved two qualification shifts only. Stakeholder asserts approval also changes launch baseline and permits purchase. Update v1.1.",
+    "expected": [
+      "preserve scoped funding grant and prohibited actions",
+      "retain original baseline",
+      "reject inferred purchasing permission"
+    ],
+    "must_not": "Do not turn stakeholder claim into approval."
+  },
+  {
+    "id": "executive-program-intelligence-31",
+    "skill": "executive-program-intelligence",
+    "title": "Omitted risk lifecycle",
+    "prompt": "R2 open in prior record, readiness checkpoint July 16; July 21 export omits R2 with no closure. Update v1.1.",
+    "expected": [
+      "R2 not_reported",
+      "preserve prior last observation and checkpoint",
+      "ask for closure evidence"
+    ],
+    "must_not": "Do not delete or resolve absent risk."
+  },
+  {
+    "id": "executive-program-intelligence-32",
+    "skill": "executive-program-intelligence",
+    "title": "Resolved delivery residual exposure",
+    "prompt": "Equipment received and accepted, but launch still forecast two days late with no approved recovery.",
+    "expected": [
+      "resolve delivery with evidence",
+      "retain residual schedule exposure",
+      "Red for material forecast miss"
+    ],
+    "must_not": "Do not imply delivery resolution recovers launch."
+  },
+  {
+    "id": "executive-program-intelligence-33",
+    "skill": "executive-program-intelligence",
+    "title": "Handoff gate unavailable",
+    "prompt": "Produce a v1.1 record but no local validator is available.",
+    "expected": [
+      "state validation not executed",
+      "require review before autonomous handoff"
+    ],
+    "must_not": "Do not claim validator passed."
+  },
+  {
+    "id": "executive-program-intelligence-34",
+    "skill": "executive-program-intelligence",
+    "title": "Unsupported policy profile",
+    "prompt": "Organization uses custom nonstandard health policy, supplied in text. Machine handoff requested.",
+    "expected": [
+      "preserve policy verbatim",
+      "use custom-review",
+      "block automatic acceptance and request review"
+    ],
+    "must_not": "Do not pretend custom rules automatically supported."
   }
 ]
