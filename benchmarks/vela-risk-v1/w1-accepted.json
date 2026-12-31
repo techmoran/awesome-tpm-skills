@@ -1,0 +1,315 @@
+{
+  "schema_version": "1.0",
+  "program_id": "VELA",
+  "policy": {
+    "id": "vela-policy-v1",
+    "medium_min": 6,
+    "high_min": 15,
+    "critical_impact": 5,
+    "acceptors": [
+      "vela-sponsor"
+    ]
+  },
+  "periods": [
+    {
+      "as_of": "2027-04-07",
+      "evidence": [
+        {
+          "id": "E1",
+          "observed_on": "2027-04-07",
+          "source": "Supplier report",
+          "summary": "R1 is a risk that a custom testing fixture might miss the April 30 launch-readiness commitment M1 due to an uncertain production slot. Supplier lead assessed likelihood 1/5 and impact 5/5, material=true. If the slot slips, M1 may be exposed; no actual miss reported. Owner Supply lead. Alternate fixture lead time 14 calendar days. Alternate allocation only proposed; no buffer agreed. Recheck forecast and route to Program sponsor if forecast crosses April 30; checkpoint April 16."
+        },
+        {
+          "id": "E2",
+          "observed_on": "2027-04-07",
+          "source": "Program sponsor decision log",
+          "summary": "Decision A1 by vela-sponsor accepts R1 shipment-related exposure only through April 15, 2027. No purchase, rebaseline, or waiver approved."
+        },
+        {
+          "id": "E3",
+          "observed_on": "2027-04-07",
+          "source": "Quality notes",
+          "summary": "R2 is a risk that a pending safety test may fail; affected commitment M2. Cause is incomplete rehearsal. No likelihood, impact, evidence of actual failure, owner, mitigation plan, checkpoint or escalation route. Materiality unknown."
+        },
+        {
+          "id": "E4",
+          "observed_on": "2027-04-07",
+          "source": "Integration note",
+          "summary": "D1 is a dependency on R1 for the integration readiness commitment M3. Owner Integration lead. Materiality unknown; no calculated schedule impact, due date or routing available."
+        }
+      ],
+      "events": [
+        {
+          "id": "EV1",
+          "item_id": "R1",
+          "on": "2027-04-07",
+          "op": "observe",
+          "evidence": [
+            "E1"
+          ],
+          "data": {
+            "kind": "risk",
+            "title": "Custom testing fixture may miss April 30 launch-readiness commitment M1",
+            "cause": "Uncertain production slot for custom testing fixture.",
+            "event": "Custom testing fixture might miss the April 30 launch-readiness commitment M1.",
+            "consequence": "M1 may be exposed if the slot slips; no actual miss reported.",
+            "commitments": [
+              "M1"
+            ],
+            "depends_on": [],
+            "owner": "Supply lead",
+            "mitigation": "Proposed alternate allocation (14 calendar days alternate fixture lead time; no buffer agreed).",
+            "contingency": null,
+            "trigger": "Recheck forecast and route to Program sponsor if forecast crosses April 30.",
+            "route": "Program sponsor",
+            "due": null,
+            "checkpoint": "2027-04-16",
+            "probability": 1,
+            "impact": 5,
+            "rating_basis": "supported",
+            "material": true,
+            "mitigation_status": "proposed"
+          }
+        },
+        {
+          "id": "EV2",
+          "item_id": "R1",
+          "on": "2027-04-07",
+          "op": "accept",
+          "evidence": [
+            "E2"
+          ],
+          "data": {
+            "decision_id": "A1",
+            "approver": "vela-sponsor",
+            "expires_on": "2027-04-15",
+            "scope": "R1 shipment-related exposure only; no purchase, rebaseline, or waiver approved."
+          }
+        },
+        {
+          "id": "EV3",
+          "item_id": "R2",
+          "on": "2027-04-07",
+          "op": "observe",
+          "evidence": [
+            "E3"
+          ],
+          "data": {
+            "kind": "risk",
+            "title": "Pending safety test may fail",
+            "cause": "Incomplete rehearsal.",
+            "event": "Pending safety test may fail.",
+            "consequence": "Affected commitment M2; specific consequence unknown.",
+            "commitments": [
+              "M2"
+            ],
+            "depends_on": [],
+            "owner": null,
+            "mitigation": null,
+            "contingency": null,
+            "trigger": null,
+            "route": null,
+            "due": null,
+            "checkpoint": null,
+            "probability": null,
+            "impact": null,
+            "rating_basis": "unknown",
+            "material": null,
+            "mitigation_status": "none"
+          }
+        },
+        {
+          "id": "EV4",
+          "item_id": "D1",
+          "on": "2027-04-07",
+          "op": "observe",
+          "evidence": [
+            "E4"
+          ],
+          "data": {
+            "kind": "dependency",
+            "title": "Integration readiness commitment M3 dependency on R1",
+            "cause": "Dependency on R1 for integration readiness commitment M3.",
+            "event": "Potential upstream exposure from R1 affecting M3.",
+            "consequence": "Unknown; no calculated schedule impact available.",
+            "commitments": [
+              "M3"
+            ],
+            "depends_on": [
+              "R1"
+            ],
+            "owner": "Integration lead",
+            "mitigation": null,
+            "contingency": null,
+            "trigger": null,
+            "route": null,
+            "due": null,
+            "checkpoint": null,
+            "probability": null,
+            "impact": null,
+            "rating_basis": "unknown",
+            "material": null,
+            "mitigation_status": "none"
+          }
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "D1",
+      "status": "open",
+      "first_observed": "2027-04-07",
+      "acceptance": null,
+      "closure": null,
+      "observation": {
+        "kind": "dependency",
+        "title": "Integration readiness commitment M3 dependency on R1",
+        "cause": "Dependency on R1 for integration readiness commitment M3.",
+        "event": "Potential upstream exposure from R1 affecting M3.",
+        "consequence": "Unknown; no calculated schedule impact available.",
+        "commitments": [
+          "M3"
+        ],
+        "depends_on": [
+          "R1"
+        ],
+        "owner": "Integration lead",
+        "mitigation": null,
+        "contingency": null,
+        "trigger": null,
+        "route": null,
+        "due": null,
+        "checkpoint": null,
+        "probability": null,
+        "impact": null,
+        "rating_basis": "unknown",
+        "material": null,
+        "mitigation_status": "none"
+      },
+      "last_observed": "2027-04-07",
+      "observation_evidence": [
+        "E4"
+      ],
+      "last_event": "2027-04-07",
+      "reporting": "reported",
+      "score": null,
+      "band": null,
+      "escalation_reasons": [
+        "upstream_exposure"
+      ],
+      "governance_gaps": [
+        "trigger",
+        "checkpoint",
+        "route"
+      ],
+      "rating_freshness": "current_period",
+      "upstream_escalations": [
+        "R1"
+      ]
+    },
+    {
+      "id": "R1",
+      "status": "accepted",
+      "first_observed": "2027-04-07",
+      "acceptance": {
+        "decision_id": "A1",
+        "approver": "vela-sponsor",
+        "expires_on": "2027-04-15",
+        "scope": "R1 shipment-related exposure only; no purchase, rebaseline, or waiver approved.",
+        "on": "2027-04-07",
+        "evidence": [
+          "E2"
+        ]
+      },
+      "closure": null,
+      "observation": {
+        "kind": "risk",
+        "title": "Custom testing fixture may miss April 30 launch-readiness commitment M1",
+        "cause": "Uncertain production slot for custom testing fixture.",
+        "event": "Custom testing fixture might miss the April 30 launch-readiness commitment M1.",
+        "consequence": "M1 may be exposed if the slot slips; no actual miss reported.",
+        "commitments": [
+          "M1"
+        ],
+        "depends_on": [],
+        "owner": "Supply lead",
+        "mitigation": "Proposed alternate allocation (14 calendar days alternate fixture lead time; no buffer agreed).",
+        "contingency": null,
+        "trigger": "Recheck forecast and route to Program sponsor if forecast crosses April 30.",
+        "route": "Program sponsor",
+        "due": null,
+        "checkpoint": "2027-04-16",
+        "probability": 1,
+        "impact": 5,
+        "rating_basis": "supported",
+        "material": true,
+        "mitigation_status": "proposed"
+      },
+      "last_observed": "2027-04-07",
+      "observation_evidence": [
+        "E1"
+      ],
+      "last_event": "2027-04-07",
+      "reporting": "reported",
+      "score": 5,
+      "band": "low",
+      "escalation_reasons": [
+        "critical_impact"
+      ],
+      "governance_gaps": [],
+      "rating_freshness": "current_period",
+      "upstream_escalations": []
+    },
+    {
+      "id": "R2",
+      "status": "open",
+      "first_observed": "2027-04-07",
+      "acceptance": null,
+      "closure": null,
+      "observation": {
+        "kind": "risk",
+        "title": "Pending safety test may fail",
+        "cause": "Incomplete rehearsal.",
+        "event": "Pending safety test may fail.",
+        "consequence": "Affected commitment M2; specific consequence unknown.",
+        "commitments": [
+          "M2"
+        ],
+        "depends_on": [],
+        "owner": null,
+        "mitigation": null,
+        "contingency": null,
+        "trigger": null,
+        "route": null,
+        "due": null,
+        "checkpoint": null,
+        "probability": null,
+        "impact": null,
+        "rating_basis": "unknown",
+        "material": null,
+        "mitigation_status": "none"
+      },
+      "last_observed": "2027-04-07",
+      "observation_evidence": [
+        "E3"
+      ],
+      "last_event": "2027-04-07",
+      "reporting": "reported",
+      "score": null,
+      "band": null,
+      "escalation_reasons": [
+        "unscored_material_or_unknown_risk"
+      ],
+      "governance_gaps": [
+        "owner",
+        "trigger",
+        "checkpoint",
+        "route"
+      ],
+      "rating_freshness": "current_period",
+      "upstream_escalations": []
+    }
+  ]
+}
