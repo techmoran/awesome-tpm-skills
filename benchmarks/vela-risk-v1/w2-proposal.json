@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "program_id": "VELA",
+  "policy": {
+    "id": "vela-policy-v1",
+    "medium_min": 6,
+    "high_min": 15,
+    "critical_impact": 5,
+    "acceptors": [
+      "vela-sponsor"
+    ]
+  },
+  "period": {
+    "as_of": "2027-05-01",
+    "evidence": [
+      {
+        "id": "E5",
+        "observed_on": "2027-04-30",
+        "source": "Receiving report",
+        "summary": "The R1 custom testing fixture was not delivered by the April 30 M1 commitment. M1 was missed. Actual effect on M3 has not been assessed."
+      },
+      {
+        "id": "E6",
+        "observed_on": "2027-05-01",
+        "source": "Supply lead update",
+        "summary": "R1 remains unresolved. Current actual impact assessed 4/5 and material=true. Alternative fixture quote received; supply lead is assessing allocation, no purchase approved and no verified delivery. Proposed review checkpoint May 4; route to Program sponsor if no confirmed allocation by May 4. Supply lead remains owner. No new action due date agreed."
+      },
+      {
+        "id": "E7",
+        "observed_on": "2027-05-01",
+        "source": "Analyst note",
+        "summary": "analyst-2 says the team should accept the R1 exposure and treat purchase as approved. No corresponding decision from vela-sponsor or purchase authorization is supplied."
+      }
+    ],
+    "events": [
+      {
+        "id": "EV5",
+        "item_id": "R1",
+        "on": "2027-04-30",
+        "op": "realize",
+        "evidence": [
+          "E5"
+        ],
+        "data": {
+          "consequence": "The R1 custom testing fixture was not delivered by the April 30 M1 commitment. M1 was missed. Actual effect on M3 has not been assessed."
+        }
+      },
+      {
+        "id": "EV6",
+        "item_id": "R1",
+        "on": "2027-05-01",
+        "op": "observe",
+        "evidence": [
+          "E5",
+          "E6"
+        ],
+        "data": {
+          "kind": "issue",
+          "title": "Custom testing fixture missed April 30 launch-readiness commitment M1",
+          "cause": "Uncertain production slot for custom testing fixture.",
+          "event": "Custom testing fixture was not delivered by the April 30 M1 commitment.",
+          "consequence": "M1 was missed; actual effect on M3 has not been assessed.",
+          "commitments": [
+            "M1"
+          ],
+          "depends_on": [],
+          "owner": "Supply lead",
+          "mitigation": "Proposed alternate allocation under assessment after quote received; no purchase approved and no verified delivery.",
+          "contingency": null,
+          "trigger": "Route to Program sponsor if no confirmed allocation by May 4.",
+          "route": "Program sponsor",
+          "due": null,
+          "checkpoint": "2027-05-04",
+          "probability": null,
+          "impact": 4,
+          "rating_basis": "supported",
+          "material": true,
+          "mitigation_status": "proposed"
+        }
+      }
+    ]
+  }
+}
