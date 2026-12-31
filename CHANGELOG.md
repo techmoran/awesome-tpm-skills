@@ -4,7 +4,7 @@
 
 - Enhance the existing `program-risk-analyzer` installation with evidence-backed multi-period risk intelligence, escalation, residual exposure and documented risk acceptance.
 - Add a portable append-only risk record, offline assembler and validator, five synthetic NOVA proposals, twelve new behavioral fixtures, and regression tests in CI.
-- Preserve the v0.1.0 tag and frozen ATLAS benchmark. No fresh model evaluation was performed.
+- Preserve the v0.1.0 tag and frozen ATLAS benchmark. Record the VELA synthetic Gemini pilot: 3/3 first-attempt proposals accepted, with original inputs, outputs, replay checks and semantic limitations. No control arm or independent repeats.
 
 ## v0.1.0 — frozen experimental release candidate
 
