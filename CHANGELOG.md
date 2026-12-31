@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased: v0.2.0 Program Risk Intelligence
+## v0.2.0 — Program Risk Intelligence
 
 - Enhance the existing `program-risk-analyzer` installation with evidence-backed multi-period risk intelligence, escalation, residual exposure and documented risk acceptance.
 - Add a portable append-only risk record, offline assembler and validator, five synthetic NOVA proposals, twelve new behavioral fixtures, and regression tests in CI.
