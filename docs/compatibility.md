@@ -39,3 +39,7 @@ Use the official platform documentation before installing; UI, paths and permiss
 - [OpenAI CLI installation guidance](https://developers.openai.com/api/reference/cli)
 - [Claude Code skills](https://code.claude.com/docs/en/skills)
 - [Claude custom skills](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills)
+
+## Deterministic handoffs
+
+Any agent that can return JSON can produce a v1.2 proposal. Run the [assembly workflow](../skills/executive-program-intelligence/references/status-record-v1.2.md) locally using Python 3.9+ and the optional validation dependency. Chat-only agents may receive the schema and skill as text, but must not claim local validation was run. Supply only the validated assembled record to the next session. Native activation remains unverified. Fresh manually supplied Gemini proposals were evaluated for the flagship workflow only.

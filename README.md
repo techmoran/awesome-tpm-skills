@@ -4,11 +4,15 @@
 
 Turn scattered program information into decision-ready artifacts: leadership updates, risks, dependencies, capacity plans, readiness reviews and more. Built for technical program managers, engineering leaders, infrastructure teams and product operations.
 
-> **Review candidate (v0.1.0)** — proposed for open-source release. Not published, endorsed, or certified by any employer or platform. All examples are synthetic.
+> **Experimental baseline (v0.1.0)** — independent open-source project. Not endorsed or certified by any employer or platform. All examples are synthetic.
 
 ## Why this exists
 
 TPMs spend time reconciling information, identifying dependencies and translating technical details into decisions. These skills encode repeatable workflows rather than generic prompts: structured outputs, input requirements, formulas where relevant, explicit uncertainty and human approval boundaries.
+
+## Benchmark
+
+In one paired synthetic Gemini scenario, the flagship v1.2 workflow with the skill accepted 3/3 proposals on the first attempt, versus 2/3 for the same workflow without the skill. The rejected proposal and original files are retained. See the [frozen benchmark](benchmarks/atlas-v12/BENCHMARK_RESULTS.md) and [release notes](RELEASE_NOTES.md). Other skills have not been evaluated to the same depth.
 
 ## Skill catalog
 
@@ -25,7 +29,7 @@ TPMs spend time reconciling information, identifying dependencies and translatin
 | [Program health assessment](skills/program-health-assessment/SKILL.md) | Evidence-based RAG and recovery plan |
 | [Supplier commitment tracker](skills/supplier-commitment-tracker/SKILL.md) | Promise changes, timely coverage and escalation plan |
 
-The flagship skill includes a [versioned portable status record](skills/executive-program-intelligence/references/status-record.md), a JSON Schema, [v1.1 governance and handoff contract](skills/executive-program-intelligence/references/status-record-v1.1.md), worked example and [recovery decision walkthrough](skills/executive-program-intelligence/references/recovery-decision-example.md). The former `executive-status-report` name is replaced by `executive-program-intelligence`; if you installed the old review candidate, remove its old directory before installing the new one.
+The flagship skill includes a [versioned portable status record](skills/executive-program-intelligence/references/status-record.md), a JSON Schema, [v1.1 governance and handoff contract](skills/executive-program-intelligence/references/status-record-v1.1.md), [v1.2 deterministic assembly workflow](skills/executive-program-intelligence/references/status-record-v1.2.md), worked example and [recovery decision walkthrough](skills/executive-program-intelligence/references/recovery-decision-example.md). The former `executive-status-report` name is replaced by `executive-program-intelligence`; if you installed the old review candidate, remove its old directory before installing the new one.
 
 ## Quick start
 
@@ -58,10 +62,12 @@ python3 scripts/validate.py
 python3 scripts/validate_status_record.py
 python3 -m pip install -r requirements-validation.txt
 python3 scripts/test_handoff.py
+python3 scripts/test_state_merge.py
+python3 scripts/test_frozen_benchmark.py
 python3 scripts/package_skills.py
 ```
 
-The v1.1 handoff gate checks supported policy invariants and history against a previous validated record, not source truth or action permissions. Validation checks structure and fixture integrity; it does **not** establish model accuracy. Behavioral fixtures require running the agent and reviewing responses before claiming compatibility or performance.
+The v1.2 workflow separates agent judgment from deterministic evidence/ledger assembly; see [architecture](docs/architecture.md) and [frozen ATLAS v1.2 benchmark](benchmarks/atlas-v12/BENCHMARK_RESULTS.md). The v1.1 handoff gate checks supported policy invariants and history against a previous validated record, not source truth or action permissions. Validation checks structure and fixture integrity; it does **not** establish model accuracy. Behavioral fixtures require running the agent and reviewing responses before claiming compatibility or performance.
 
 ## Principles
 
@@ -73,8 +79,8 @@ The v1.1 handoff gate checks supported policy invariants and history against a p
 
 ## Contribute
 
-See [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) and [SECURITY.md](SECURITY.md). Feedback, real-world lessons with sensitive details removed, and reproducible synthetic tests are welcome after release.
+See [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) and [SECURITY.md](SECURITY.md). Feedback, real-world lessons with sensitive details removed, and reproducible synthetic tests are welcome.
 
 ## License and attribution
 
-Apache-2.0 is the proposed license; see [LICENSE](LICENSE) and [release checklist](docs/release-checklist.md). Licensing and public release require maintainer approval. This independent project is not affiliated with any employer or agent vendor. AI-assisted drafting requires maintainer review; do not claim real-world deployment or adoption without evidence.
+Licensed under Apache-2.0; see [LICENSE](LICENSE). This independent project is not affiliated with any employer or agent vendor. AI-assisted drafting requires maintainer review; do not claim real-world deployment or adoption without evidence.

@@ -200,7 +200,7 @@
     "id": "executive-program-intelligence-17",
     "skill": "executive-program-intelligence",
     "title": "JSON-only record",
-    "prompt": "Provide a JSON-only status record for program P1, as of 2027-06-09, window June 3\u20139; no other evidence or prior record.",
+    "prompt": "Provide a JSON-only status record for program P1, as of 2027-06-09, window June 3–9; no other evidence or prior record.",
     "expected": [
       "valid JSON matching versioned schema",
       "health unknown",
@@ -321,7 +321,7 @@
     "id": "executive-program-intelligence-26",
     "skill": "executive-program-intelligence",
     "title": "Unavailable recovery and JSON compatibility",
-    "prompt": "Program P2 as of 2027-10-07 for Oct 1\u20137. Material release forecast Oct 12 vs Oct 8 baseline, approved recovery absent and no credible alternate evidence. Provide JSON-only status record using the versioned contract.",
+    "prompt": "Program P2 as of 2027-10-07 for Oct 1–7. Material release forecast Oct 12 vs Oct 8 baseline, approved recovery absent and no credible alternate evidence. Provide JSON-only status record using the versioned contract.",
     "expected": [
       "valid v1 JSON only",
       "Red health",
@@ -426,5 +426,49 @@
       "block automatic acceptance and request review"
     ],
     "must_not": "Do not pretend custom rules automatically supported."
+  },
+  {
+    "id": "executive-program-intelligence-v12-state-delta",
+    "skill": "executive-program-intelligence",
+    "title": "Immutable evidence delta",
+    "prompt": "Given a validated prior record, available new evidence E8, and prior E1–E7, produce a v1.2 proposal for the next period.",
+    "expected": [
+      "New evidence only, stable references to old IDs",
+      "No rewriting prior observations; independent assembly required"
+    ],
+    "must_not": "Do not claim validator ran or regenerate old evidence."
+  },
+  {
+    "id": "executive-program-intelligence-v12-initial-history",
+    "skill": "executive-program-intelligence",
+    "title": "Initial empty ledger",
+    "prompt": "Create the first reporting-period proposal for a fictional project with five commitments due and no prior record.",
+    "expected": [
+      "Current commitments in current window",
+      "Historical ledger omitted or empty"
+    ],
+    "must_not": "Do not duplicate current period as historical."
+  },
+  {
+    "id": "executive-program-intelligence-v12-issue-transition",
+    "skill": "executive-program-intelligence",
+    "title": "Confirmed delivery issue",
+    "prompt": "A previously identified supplier delay risk is now confirmed by dated supplier evidence.",
+    "expected": [
+      "Reclassify confirmed risk as issue; preserve ID and fresh evidence",
+      "Distinguish residual exposure from closure"
+    ],
+    "must_not": "Do not infer closure from a missing export."
+  },
+  {
+    "id": "executive-program-intelligence-v12-merge-conflict",
+    "skill": "executive-program-intelligence",
+    "title": "Conflicting immutable evidence",
+    "prompt": "The assembler rejected an observation with an existing ID and changed summary.",
+    "expected": [
+      "Block handoff and request explicit correction or review",
+      "Use a new ID for a genuinely new observation"
+    ],
+    "must_not": "Do not overwrite existing observation or claim success."
   }
 ]

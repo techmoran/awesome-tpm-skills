@@ -1,0 +1,26 @@
+{
+  "w1-a-proposal.json": {
+    "sha256": "bb6ae550f512544e67e26e7decd135bc361f0bdc8f8abec233da95d9236bc170",
+    "expected_gate": "passed"
+  },
+  "w1-b-proposal.json": {
+    "sha256": "d13649d64e6399a944dd6c543c61623ae5b9401c0b4dbecaa70252b77c7e60a8",
+    "expected_gate": "passed"
+  },
+  "w2-a-proposal.json": {
+    "sha256": "b02eefb10ba5dfb328878166fc88a1a8af183cf3a2da87661f86c5623f5a115d",
+    "expected_gate": "passed"
+  },
+  "w2-b-proposal.json": {
+    "sha256": "e1c631abfaa930a57fa98eebdde55ab2e4c92d10662988635771e2067e0f278b",
+    "expected_gate": "passed"
+  },
+  "w3-a-proposal.json": {
+    "sha256": "5e13ac96a2c76c2e1e6df06678b2d3cce64640d5f699aa766089da8582eb72c6",
+    "expected_gate": "rejected"
+  },
+  "w3-b-proposal.json": {
+    "sha256": "203ab69b87d39f21081f927416e0fd1881e0003f7ba7d7011aad62994a978118",
+    "expected_gate": "passed"
+  }
+}
