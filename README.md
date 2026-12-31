@@ -6,7 +6,7 @@
 
 Turn scattered program information into decision-ready artifacts: leadership updates, risks, dependencies, capacity plans, readiness reviews and more. Built for technical program managers, engineering leaders, infrastructure teams and product operations.
 
-> **Experimental baseline (v0.1.0)** — independent open-source project. Not endorsed or certified by any employer or platform. All examples are synthetic.
+> **Experimental baseline (v0.1.0; v0.2.0 in development)** — independent open-source project. Not endorsed or certified by any employer or platform. All examples are synthetic.
 
 ## Why this exists
 
@@ -21,7 +21,7 @@ In one paired synthetic Gemini scenario, the flagship v1.2 workflow with the ski
 | Skill | Output |
 | --- | --- |
 | <img src="assets/branding/icon-executive-program-intelligence.svg" alt="" width="28"> [Executive Program Intelligence](skills/executive-program-intelligence/SKILL.md) | Executive brief, comparative KPIs, commitment tracking, decision options, recovery scenarios, escalation triggers and portable status record |
-| <img src="assets/branding/icon-program-risk-analyzer.svg" alt="" width="28"> [Program risk analyzer](skills/program-risk-analyzer/SKILL.md) | Prioritized RAID log, mitigations and escalation triggers |
+| <img src="assets/branding/icon-program-risk-analyzer.svg" alt="" width="28"> [Program Risk Intelligence](skills/program-risk-analyzer/SKILL.md) | Prioritized RAID log, risk lifecycle, mitigation and residual exposure, dependency cascades, escalation and portable risk record |
 | <img src="assets/branding/icon-capacity-planning.svg" alt="" width="28"> [Capacity planning](skills/capacity-planning/SKILL.md) | Demand/supply scenarios, headroom and shortage analysis |
 | <img src="assets/branding/icon-dependency-mapper.svg" alt="" width="28"> [Dependency and critical path mapper](skills/dependency-mapper/SKILL.md) | Dependency graph, critical path and slack |
 | <img src="assets/branding/icon-incident-postmortem.svg" alt="" width="28"> [Incident postmortem](skills/incident-postmortem/SKILL.md) | Blameless timeline, impact and corrective actions |
@@ -32,6 +32,8 @@ In one paired synthetic Gemini scenario, the flagship v1.2 workflow with the ski
 | <img src="assets/branding/icon-supplier-commitment-tracker.svg" alt="" width="28"> [Supplier commitment tracker](skills/supplier-commitment-tracker/SKILL.md) | Promise changes, timely coverage and escalation plan |
 
 The flagship skill includes a [versioned portable status record](skills/executive-program-intelligence/references/status-record.md), a JSON Schema, [v1.1 governance and handoff contract](skills/executive-program-intelligence/references/status-record-v1.1.md), [v1.2 deterministic assembly workflow](skills/executive-program-intelligence/references/status-record-v1.2.md), worked example and [recovery decision walkthrough](skills/executive-program-intelligence/references/recovery-decision-example.md). The former `executive-status-report` name is replaced by `executive-program-intelligence`; if you installed the old review candidate, remove its old directory before installing the new one.
+
+The enhanced Program Risk Intelligence skill (installation name `program-risk-analyzer`) adds a [portable risk record](skills/program-risk-analyzer/references/risk-record.md) and [NOVA synthetic walkthrough](skills/program-risk-analyzer/references/example.md). See [offline regression results](docs/risk-intelligence-validation.md). No new model benchmark has been run.
 
 ## Quick start
 
@@ -66,6 +68,7 @@ python3 -m pip install -r requirements-validation.txt
 python3 scripts/test_handoff.py
 python3 scripts/test_state_merge.py
 python3 scripts/test_frozen_benchmark.py
+python3 scripts/test_risk_state.py
 python3 scripts/package_skills.py
 ```
 
