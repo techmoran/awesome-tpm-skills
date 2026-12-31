@@ -17,5 +17,7 @@ jobs:
         run: python3 -m pip install -r requirements-validation.txt
       - name: Validate chained v1.1 status records
         run: python3 scripts/test_handoff.py
+      - name: Validate v1.2 state assembly and recorded ATLAS replay
+        run: python3 scripts/test_state_merge.py
       - name: Package individual skills
         run: python3 scripts/package_skills.py

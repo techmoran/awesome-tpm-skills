@@ -18,8 +18,12 @@ Record case ID, platform/model/version, date, activation, response excerpt, each
 
 ## Status
 
-70 synthetic behavioral fixtures are supplied, including 34 for Executive Program Intelligence. The v1.1 upgrade adds eight governance and continuity cases and 23 deterministic negative handoff checks. The eight new cases cover decision readiness, recovery scenarios, trigger routing, delegated authority, draft communication, evidence gaps, working-window constraints and JSON contract preservation. See [preliminary ATLAS findings](atlas-review-findings.md). The updated v1.1 skill has not yet been evaluated against a live model. Structure checks are reproducible locally and in CI. Maintain a log of genuine external usage only with consent; never solicit or manufacture stars.
+74 synthetic behavioral fixtures are supplied, including 38 for Executive Program Intelligence (70 and 34 respectively in v1.1). The v1.1 upgrade adds eight governance and continuity cases and 23 deterministic negative handoff checks. The eight new cases cover decision readiness, recovery scenarios, trigger routing, delegated authority, draft communication, evidence gaps, working-window constraints and JSON contract preservation. See [preliminary ATLAS findings](atlas-review-findings.md). The paired synthetic Gemini v1.1 evaluation is complete; see [actual results](../benchmarks/atlas-v11/BENCHMARK_RESULTS.md). A fresh v1.2 model evaluation remains pending. Structure checks are reproducible locally and in CI. Maintain a log of genuine external usage only with consent; never solicit or manufacture stars.
 
 ## v1.1 handoff regression
 
 Install the validation dependency with the root requirements-validation.txt, then run `python3 scripts/test_handoff.py`. This verifies the curated chain and rejects the original ATLAS failure patterns, plus policy, approval, historical and data-consistency mutations. See [v1.1 contract](../skills/executive-program-intelligence/references/status-record-v1.1.md). Do not mistake synthetic mutations for provider behavioral results.
+
+## v1.2 state assembly
+
+Run `python3 scripts/test_state_merge.py` after installing requirements. This checks recorded original failures, offline delta replay, immutable evidence, ledger carry-forward, risk transitions, governance, and exclusive output creation. It is not a fresh model benchmark.

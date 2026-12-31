@@ -9,7 +9,7 @@ for skill in sorted((ROOT / "skills").iterdir()):
     if not skill.is_dir() or not (skill / "SKILL.md").is_file():
         continue
     archive = OUT / (skill.name + ".zip")
-    wanted = {f.relative_to(skill.parent).as_posix(): f for f in skill.rglob("*") if f.is_file()}
+    wanted = {f.relative_to(skill.parent).as_posix(): f for f in skill.rglob("*") if f.is_file() and "__pycache__" not in f.parts and f.suffix != ".pyc"}
     with ZipFile(archive, "w", compression=ZIP_DEFLATED) as z:
         for name, file in sorted(wanted.items()):
             z.write(file, name)

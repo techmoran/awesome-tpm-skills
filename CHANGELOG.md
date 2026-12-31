@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — v1.2 state manager review candidate
+
+- Preserve the v1.1 wire schema; add deterministic evidence delta assembly, commitment window carry-forward and strict immutable history checks.
+- Add evidence-backed risk-kind transitions and fail-closed assembly, exclusive output creation, and regression checks.
+- Record ten actual synthetic Gemini v1.1 outputs (including retries); replay four later-period proposals offline. Fresh v1.2 model evaluation remains pending.
+
 ## Unreleased — v1.1 handoff review candidate
 
 - Add separate v1.1 schema, governance policy persistence, commitment correction ledger, scoped approvals, explicit risk lifecycle and actual-to-prior-forecast field. Preserve the v1.0 contract.

@@ -20,3 +20,5 @@ Proposed public release tag: v0.1.0. Do not tag or publish until approval. First
 The private review repository already exists. After approval, verify the intended commit, release checklist and visibility before making it public or tagging a release. Do not claim adoption before independent evidence exists.
 
 - v1.1 release gate: run chained reference and negative handoff tests, then rerun paired ATLAS model evaluations. Document policy profile limitations and both original failures before release.
+
+- v1.2 release gate: review [recorded ATLAS results](../benchmarks/atlas-v11/BENCHMARK_RESULTS.md), run the state-manager tests, run fresh paired model sessions using the proposal workflow, and review policy and evidence-source limitations. Keep private until maintainer approval.
