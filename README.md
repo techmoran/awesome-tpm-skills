@@ -4,11 +4,15 @@
 
 Turn scattered program information into decision-ready artifacts: leadership updates, risks, dependencies, capacity plans, readiness reviews and more. Built for technical program managers, engineering leaders, infrastructure teams and product operations.
 
-> **Review candidate (v0.1.0)** — proposed for open-source release. Not published, endorsed, or certified by any employer or platform. All examples are synthetic.
+> **Experimental baseline (v0.1.0 release candidate)** — proposed for open-source release. Not published, endorsed, or certified by any employer or platform. All examples are synthetic.
 
 ## Why this exists
 
 TPMs spend time reconciling information, identifying dependencies and translating technical details into decisions. These skills encode repeatable workflows rather than generic prompts: structured outputs, input requirements, formulas where relevant, explicit uncertainty and human approval boundaries.
+
+## Benchmark
+
+In one paired synthetic Gemini scenario, the flagship v1.2 workflow with the skill accepted 3/3 proposals on the first attempt, versus 2/3 for the same workflow without the skill. The rejected proposal and original files are retained. See the [frozen benchmark](benchmarks/atlas-v12/BENCHMARK_RESULTS.md) and [release notes](RELEASE_NOTES.md). Other skills have not been evaluated to the same depth.
 
 ## Skill catalog
 
@@ -59,10 +63,11 @@ python3 scripts/validate_status_record.py
 python3 -m pip install -r requirements-validation.txt
 python3 scripts/test_handoff.py
 python3 scripts/test_state_merge.py
+python3 scripts/test_frozen_benchmark.py
 python3 scripts/package_skills.py
 ```
 
-The v1.2 workflow separates agent judgment from deterministic evidence/ledger assembly; see [architecture](docs/architecture.md) and [actual ATLAS benchmark](benchmarks/atlas-v11/BENCHMARK_RESULTS.md). The v1.1 handoff gate checks supported policy invariants and history against a previous validated record, not source truth or action permissions. Validation checks structure and fixture integrity; it does **not** establish model accuracy. Behavioral fixtures require running the agent and reviewing responses before claiming compatibility or performance.
+The v1.2 workflow separates agent judgment from deterministic evidence/ledger assembly; see [architecture](docs/architecture.md) and [frozen ATLAS v1.2 benchmark](benchmarks/atlas-v12/BENCHMARK_RESULTS.md). The v1.1 handoff gate checks supported policy invariants and history against a previous validated record, not source truth or action permissions. Validation checks structure and fixture integrity; it does **not** establish model accuracy. Behavioral fixtures require running the agent and reviewing responses before claiming compatibility or performance.
 
 ## Principles
 

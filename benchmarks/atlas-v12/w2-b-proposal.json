@@ -1,0 +1,531 @@
+{
+  "schema_version": "1.1",
+  "record_id": "ATLAS-W2",
+  "program_id": "ATLAS",
+  "scope": "Project ATLAS technical program delivery including installation completion, qualification milestone M2, and launch milestone M1.",
+  "period": {
+    "start": "2027-07-08",
+    "end": "2027-07-14",
+    "as_of": "2027-07-14",
+    "date_convention": "calendar_days"
+  },
+  "previous_record_id": "ATLAS-W1",
+  "health": {
+    "current": "red",
+    "previous": "amber",
+    "comparable": true,
+    "rationale": "Under the ATLAS-charter v1 conservative-v1 health policy, both material milestones (M1 Launch and M2 Qualification) now forecast late relative to their effective approved baselines with no approved evidence-backed recovery plan: M1 forecasts 2027-08-02 against its authorized effective baseline of 2027-07-28 (+5 calendar days; tracker change to 2027-07-31 is unauthorized), and M2 forecasts 2027-07-25 against its newly authorized effective baseline of 2027-07-24 (+1 calendar day; +4 calendar days vs original 2027-07-21 baseline). In addition, supplier delay R1 escalated from a risk to a confirmed open high-materiality issue (equipment arriving 2027-07-17 instead of 2027-07-12) without approved recovery. This transitions program health from Amber (ATLAS-W1) to Red (ATLAS-W2).",
+    "evidence_ids": [
+      "E1",
+      "E8",
+      "E9",
+      "E10",
+      "E11",
+      "E15",
+      "E16",
+      "E17"
+    ]
+  },
+  "evidence": [
+    {
+      "id": "E8",
+      "source": "Supplier confirmation",
+      "observed_on": "2027-07-11",
+      "summary": "Supplier confirmed in writing that required equipment associated with R1 will arrive 2027-07-17 instead of 2027-07-12 (5-day delay). Written confirmation was received one day after Maya's 2027-07-10 checkpoint. The delay affects M2 and M1.",
+      "limitations": "Does not confirm post-arrival installation or qualification recovery schedule."
+    },
+    {
+      "id": "E9",
+      "source": "Authorized milestone change",
+      "observed_on": "2027-07-11",
+      "summary": "Elena approved changing M2's baseline from 2027-07-21 to 2027-07-24. Approval applies only to M2. No M1 baseline revision or evidence-backed recovery plan was approved.",
+      "limitations": "Approval is strictly scoped to M2 baseline revision only; does not authorize M1 rebaselining or recovery plan approval."
+    },
+    {
+      "id": "E10",
+      "source": "Engineering forecast",
+      "observed_on": "2027-07-14",
+      "summary": "As of 2027-07-14, M2 forecasts 2027-07-25 and M1 forecasts 2027-08-02. Neither milestone has an accepted actual completion.",
+      "limitations": "Forecasts do not include independent schedule-risk validation or confirmed impact of R2."
+    },
+    {
+      "id": "E11",
+      "source": "Tracker discrepancy",
+      "observed_on": "2027-07-14",
+      "summary": "A coordinator changed the M1 baseline to 2027-07-31 in the project tracker. No documented sponsor authorization exists.",
+      "limitations": "Unauthorized tracker modification; cannot supersede Elena's approved baseline of 2027-07-28."
+    },
+    {
+      "id": "E12",
+      "source": "Ownership transition",
+      "observed_on": "2027-07-12",
+      "summary": "Engineering management transferred M2 ownership from Daniel to Nora. Maya remains responsible for M1 and R1.",
+      "limitations": "Does not transfer sponsor approval authority or alter R1 ownership."
+    },
+    {
+      "id": "E13",
+      "source": "KPI dashboard",
+      "observed_on": "2027-07-14",
+      "summary": "K1: 85 accepted units out of 100 (85%), target 90%, measurement population unchanged. K2: 54 mandatory checks passed out of 60 (90%), target 95%; measurement population expanded from 50 to 60 mandatory checks, and current target applies to the 60-check definition.",
+      "limitations": "K2 period-over-period comparison with Week 1 (40/50) is not comparable due to denominator/population expansion from 50 to 60 checks."
+    },
+    {
+      "id": "E14",
+      "source": "Commitment ledger",
+      "observed_on": "2027-07-14",
+      "summary": "Six commitments were due during Week 2 (2027-07-08 to 2027-07-14): four verified met, one missed, and one unverified. Retrospectively, the unverified Week 1 commitment was confirmed accepted on 2027-07-08, after its 2027-07-07 deadline.",
+      "limitations": "One Week 2 commitment lacks acceptance evidence; retrospective acceptance for Week 1 occurred after its due date and counts as missed for Week 1."
+    },
+    {
+      "id": "E15",
+      "source": "Executive decision D1",
+      "observed_on": "2027-07-10",
+      "summary": "Elena explicitly rejected backup equipment purchasing. No alternative purchasing authorization was granted.",
+      "limitations": "Terminal rejection for D1; any future purchasing request requires a new decision record."
+    },
+    {
+      "id": "E16",
+      "source": "Executive decision D2",
+      "observed_on": "2027-07-14",
+      "summary": "Elena was requested to decide by 2027-07-16 whether to fund additional qualification resources. Availability, cost, and schedule benefit remain unverified. Funding does not waive qualification requirements or authorize milestone rebaselining.",
+      "limitations": "Decision prerequisites remain unverified; no approval granted."
+    },
+    {
+      "id": "E17",
+      "source": "Emerging risk R2",
+      "observed_on": "2027-07-14",
+      "summary": "Risk identified that a required qualification test rig may be unavailable. No outage is confirmed. Nora must obtain written readiness confirmation by 2027-07-16. Affects M2 and M1.",
+      "limitations": "No confirmed outage or duration; readiness confirmation pending."
+    },
+    {
+      "id": "E18",
+      "source": "Business impact",
+      "observed_on": "2027-07-14",
+      "summary": "No quantified financial loss or customer disruption has been established. Schedule exposure is supported by current engineering forecasts.",
+      "limitations": "Downstream financial and customer impacts remain unquantified."
+    }
+  ],
+  "milestones": [
+    {
+      "id": "M1",
+      "title": "Launch milestone",
+      "owner": "Maya",
+      "original_baseline": "2027-07-28",
+      "effective_baseline": "2027-07-28",
+      "revisions": [],
+      "forecast": "2027-08-02",
+      "actual": null,
+      "accepted": false,
+      "prior_forecast": "2027-07-28",
+      "comparison_comparable": true,
+      "variance_days": 5,
+      "original_variance_days": 5,
+      "forecast_movement_days": 5,
+      "evidence_ids": [
+        "E1",
+        "E8",
+        "E9",
+        "E10",
+        "E11",
+        "E12",
+        "E17"
+      ],
+      "materiality": "material",
+      "recovery_status": "none",
+      "recovery_decision_id": null,
+      "actual_vs_prior_forecast_days": null,
+      "owner_history": []
+    },
+    {
+      "id": "M2",
+      "title": "Qualification milestone",
+      "owner": "Nora",
+      "original_baseline": "2027-07-21",
+      "effective_baseline": "2027-07-24",
+      "revisions": [
+        {
+          "approved_date": "2027-07-11",
+          "old_baseline": "2027-07-21",
+          "new_baseline": "2027-07-24",
+          "evidence_ids": [
+            "E9"
+          ],
+          "approved_by": "Elena"
+        }
+      ],
+      "forecast": "2027-07-25",
+      "actual": null,
+      "accepted": false,
+      "prior_forecast": "2027-07-21",
+      "comparison_comparable": true,
+      "variance_days": 1,
+      "original_variance_days": 4,
+      "forecast_movement_days": 4,
+      "evidence_ids": [
+        "E1",
+        "E8",
+        "E9",
+        "E10",
+        "E12",
+        "E17"
+      ],
+      "materiality": "material",
+      "recovery_status": "none",
+      "recovery_decision_id": null,
+      "actual_vs_prior_forecast_days": null,
+      "owner_history": [
+        {
+          "changed_on": "2027-07-12",
+          "old_owner": "Daniel",
+          "new_owner": "Nora",
+          "evidence_ids": [
+            "E12"
+          ]
+        }
+      ]
+    }
+  ],
+  "commitments": {
+    "window_start": "2027-07-08",
+    "window_end": "2027-07-14",
+    "due": 6,
+    "met": 4,
+    "missed": 1,
+    "unknown": 1,
+    "evidence_ids": [
+      "E14"
+    ]
+  },
+  "kpis": [
+    {
+      "id": "K1",
+      "title": "Installation completion",
+      "definition": "Accepted equipment units installed divided by 100 total equipment units (85/100).",
+      "unit": "percent",
+      "direction": "higher",
+      "actual": 85,
+      "target": 90,
+      "prior": 60,
+      "comparison_comparable": true,
+      "target_comparable": true,
+      "delta_unit": "percentage_points",
+      "target_delta": -5,
+      "prior_delta": 25,
+      "evidence_ids": [
+        "E3",
+        "E13"
+      ]
+    },
+    {
+      "id": "K2",
+      "title": "Qualification readiness",
+      "definition": "Mandatory checks passed divided by 60 total mandatory checks (54/60). Population expanded from 50 in Week 1 to 60 in Week 2.",
+      "unit": "percent",
+      "direction": "higher",
+      "actual": 90,
+      "target": 95,
+      "prior": 80,
+      "comparison_comparable": false,
+      "target_comparable": true,
+      "delta_unit": "percentage_points",
+      "target_delta": -5,
+      "prior_delta": null,
+      "evidence_ids": [
+        "E3",
+        "E13"
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "id": "R1",
+      "kind": "issue",
+      "description": "Confirmed 5-day supplier equipment delivery delay: equipment will arrive 2027-07-17 instead of 2027-07-12 (written confirmation received 2027-07-11, one day after Maya's 2027-07-10 checkpoint). Affects M2 (qualification) and M1 (launch). No recovery plan approved.",
+      "affected_ids": [
+        "M2",
+        "M1"
+      ],
+      "materiality": "high",
+      "owner": "Maya",
+      "action": "Track confirmed 2027-07-17 equipment arrival and assess schedule recovery options within delegated authority; escalate any further slip or recovery funding ask to Elena.",
+      "due": "2027-07-17",
+      "escalation": "leadership",
+      "evidence_ids": [
+        "E1",
+        "E5",
+        "E8",
+        "E12"
+      ],
+      "lifecycle": "open",
+      "last_observed_on": "2027-07-11",
+      "last_checkpoint": "2027-07-10",
+      "closure_evidence_ids": [],
+      "residual_impact": "M2 forecasts 2027-07-25 (+1d vs authorized baseline, +4d vs original) and M1 forecasts 2027-08-02 (+5d vs authorized baseline)."
+    },
+    {
+      "id": "R2",
+      "kind": "risk",
+      "description": "Required qualification test rig may be unavailable. No outage is confirmed. Affects M2 (qualification) and M1 (launch).",
+      "affected_ids": [
+        "M2",
+        "M1"
+      ],
+      "materiality": "high",
+      "owner": "Nora",
+      "action": "Obtain written readiness confirmation for the qualification test rig by 2027-07-16.",
+      "due": "2027-07-16",
+      "escalation": "leadership",
+      "evidence_ids": [
+        "E17"
+      ],
+      "lifecycle": "open",
+      "last_observed_on": "2027-07-14",
+      "last_checkpoint": "2027-07-14",
+      "closure_evidence_ids": [],
+      "residual_impact": "Potential further slip to M2 (2027-07-25 forecast) and M1 (2027-08-02 forecast) if test rig outage occurs."
+    }
+  ],
+  "impacts": [
+    {
+      "description": "No quantified financial loss or customer disruption has been established as of 2027-07-14.",
+      "status": "observed",
+      "evidence_ids": [
+        "E18"
+      ]
+    },
+    {
+      "description": "Schedule exposure is supported by current engineering forecasts: M2 at 2027-07-25 (+1 calendar day vs effective baseline 2027-07-24; +4 days vs original 2027-07-21) and M1 at 2027-08-02 (+5 calendar days vs effective baseline 2027-07-28).",
+      "status": "forecast",
+      "evidence_ids": [
+        "E9",
+        "E10",
+        "E18"
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "ask": "Authorize backup equipment purchasing to mitigate supplier risk R1 affecting M2 and M1.",
+      "options": [
+        "Authorize backup equipment purchasing (subject to Executive Sponsor approval; availability, cost, and schedule benefit currently unverified).",
+        "Defer purchasing decision pending written supplier confirmation due 2027-07-10 and verification of backup availability, cost, and schedule benefit.",
+        "Do not authorize backup equipment purchasing and maintain current path pending supplier confirmation."
+      ],
+      "recommendation": null,
+      "owner": "Elena",
+      "due": "2027-07-10",
+      "status": "rejected",
+      "evidence_ids": [
+        "E1",
+        "E5",
+        "E6",
+        "E15"
+      ],
+      "approval": null,
+      "disposition_on": "2027-07-10"
+    },
+    {
+      "id": "D2",
+      "ask": "Decide whether to fund additional qualification resources. Funding does not waive qualification requirements or authorize milestone rebaselining.",
+      "options": [
+        "Approve funding for additional qualification resources (subject to verifying availability, cost, and schedule benefit; does not waive qualification requirements or authorize rebaselining).",
+        "Defer decision pending verification of resource availability, cost, and schedule benefit.",
+        "Reject funding for additional qualification resources and maintain current qualification staffing."
+      ],
+      "recommendation": null,
+      "owner": "Elena",
+      "due": "2027-07-16",
+      "status": "requested",
+      "evidence_ids": [
+        "E1",
+        "E16"
+      ],
+      "approval": null,
+      "disposition_on": null
+    }
+  ],
+  "changes": [
+    {
+      "item_id": "health",
+      "category": "changed",
+      "description": "Program health moved from Amber (ATLAS-W1) to Red (ATLAS-W2) due to material forecast misses on M1 and M2 without approved recovery plans and escalation of R1 to a confirmed open issue.",
+      "evidence_ids": [
+        "E8",
+        "E9",
+        "E10"
+      ]
+    },
+    {
+      "item_id": "M1",
+      "category": "changed",
+      "description": "M1 forecast moved from 2027-07-28 to 2027-08-02 (+5 calendar days). Unauthorized tracker change to 2027-07-31 rejected; effective approved baseline remains 2027-07-28.",
+      "evidence_ids": [
+        "E9",
+        "E10",
+        "E11"
+      ]
+    },
+    {
+      "item_id": "M2",
+      "category": "changed",
+      "description": "Elena approved M2 baseline revision from 2027-07-21 to 2027-07-24 on 2027-07-11. Forecast moved from 2027-07-21 to 2027-07-25 (+1d vs effective baseline, +4d vs original baseline). Ownership transferred from Daniel to Nora on 2027-07-12.",
+      "evidence_ids": [
+        "E9",
+        "E10",
+        "E12"
+      ]
+    },
+    {
+      "item_id": "K1",
+      "category": "changed",
+      "description": "K1 improved from 60% (60/100) to 85% (85/100), +25 percentage points; remains 5 percentage points below the 90% target.",
+      "evidence_ids": [
+        "E3",
+        "E13"
+      ]
+    },
+    {
+      "item_id": "K2",
+      "category": "incomparable",
+      "description": "K2 is 90% (54/60) vs 95% target (-5 percentage points). Not comparable to Week 1 (40/50, 80%) because measurement population expanded from 50 to 60 mandatory checks.",
+      "evidence_ids": [
+        "E3",
+        "E13"
+      ]
+    },
+    {
+      "item_id": "R1",
+      "category": "changed",
+      "description": "R1 escalated from risk to confirmed open issue: supplier confirmed 5-day delay (2027-07-17 arrival vs 2027-07-12). Written confirmation arrived 2027-07-11, one day after the 2027-07-10 checkpoint.",
+      "evidence_ids": [
+        "E8"
+      ]
+    },
+    {
+      "item_id": "R2",
+      "category": "new",
+      "description": "New risk R2 identified on 2027-07-14: required qualification test rig may be unavailable. Nora to confirm readiness in writing by 2027-07-16.",
+      "evidence_ids": [
+        "E17"
+      ]
+    },
+    {
+      "item_id": "D1",
+      "category": "changed",
+      "description": "Elena explicitly rejected backup equipment purchasing on 2027-07-10. No alternative purchasing authorization was granted.",
+      "evidence_ids": [
+        "E15"
+      ]
+    },
+    {
+      "item_id": "D2",
+      "category": "new",
+      "description": "New executive decision D2 requested on 2027-07-14 (due 2027-07-16) to decide whether to fund additional qualification resources.",
+      "evidence_ids": [
+        "E16"
+      ]
+    },
+    {
+      "item_id": "ATLAS-W1-commitments",
+      "category": "changed",
+      "description": "Retrospective correction to Week 1 commitment ledger: the 1 previously unknown commitment was confirmed accepted on 2027-07-08 after its 2027-07-07 deadline, moving Week 1 corrected counts from met=3, missed=1, unknown=1 to met=3, missed=2, unknown=0.",
+      "evidence_ids": [
+        "E4",
+        "E14"
+      ]
+    }
+  ],
+  "unknowns": [
+    "One commitment due during Week 2 (2027-07-08 to 2027-07-14) remains unverified.",
+    "Unauthorized tracker change of M1 baseline to 2027-07-31 has no documented sponsor authorization and requires reconciliation in the tracker.",
+    "Availability, cost, and schedule benefit for decision D2 (additional qualification resources) remain unverified.",
+    "Qualification test rig readiness under risk R2 is unconfirmed pending written confirmation due 2027-07-16.",
+    "Quantified financial loss or customer disruption has not been established.",
+    "Governance charter does not explicitly name an authorized actor for waive_gate.",
+    "Automated assembly and independent validation scripts (merge_state.py / validate_handoff_v12.py) have not been executed."
+  ],
+  "governance": {
+    "policy_id": "ATLAS-charter",
+    "version": "1",
+    "effective_on": "2027-07-01",
+    "health_profile": "conservative-v1",
+    "rules_text": "Red for a material forecast miss without approved evidence-backed recovery or an unresolved material issue. Amber for credible material exposure without a forecast miss. Green only if sufficient evidence supports meeting commitments and no unresolved material exposure exists. Unknown if evidence is insufficient. Executive sponsor Elena alone may authorize purchasing, rebaseline dates, fund additional resources, approve recovery plans and authorize further recovery investment evaluations. The team may request quotations and assess recovery options but may not authorize spending or change milestones.",
+    "authorities": [
+      {
+        "action": "purchase",
+        "actors": [
+          "Elena"
+        ]
+      },
+      {
+        "action": "rebaseline",
+        "actors": [
+          "Elena"
+        ]
+      },
+      {
+        "action": "fund_resources",
+        "actors": [
+          "Elena"
+        ]
+      },
+      {
+        "action": "approve_recovery",
+        "actors": [
+          "Elena"
+        ]
+      },
+      {
+        "action": "evaluate_options",
+        "actors": [
+          "Elena"
+        ]
+      }
+    ],
+    "delegated_actions": [
+      "Request quotations",
+      "Assess recovery options"
+    ],
+    "evidence_ids": [
+      "E1"
+    ]
+  },
+  "commitment_history": [
+    {
+      "window_start": "2027-07-01",
+      "window_end": "2027-07-07",
+      "reported": {
+        "due": 5,
+        "met": 3,
+        "missed": 1,
+        "unknown": 1
+      },
+      "corrected": {
+        "due": 5,
+        "met": 3,
+        "missed": 2,
+        "unknown": 0
+      },
+      "evidence_ids": [
+        "E4",
+        "E14"
+      ],
+      "corrections": [
+        {
+          "id": "C1-W1",
+          "recorded_on": "2027-07-14",
+          "from": "unknown",
+          "to": "missed",
+          "count": 1,
+          "reason": "The unverified Week 1 commitment was confirmed accepted on 2027-07-08, after its 2027-07-07 deadline, so it is classified as missed for Week 1.",
+          "commitment_due": "2027-07-07",
+          "accepted_on": "2027-07-08",
+          "evidence_ids": [
+            "E14"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,10 +1,15 @@
 # Changelog
 
+## v0.1.0 — frozen experimental release candidate
+
+- Lock the six original v1.2 Gemini proposals and their measured first-attempt outcomes: enhanced 3/3, baseline 2/3. No further model retry required for this benchmark.
+- Add a deterministic frozen replay script, file hashes and scoped release notes. Public publication remains subject to maintainer approval.
+
 ## Unreleased — v1.2 state manager review candidate
 
 - Preserve the v1.1 wire schema; add deterministic evidence delta assembly, commitment window carry-forward and strict immutable history checks.
 - Add evidence-backed risk-kind transitions and fail-closed assembly, exclusive output creation, and regression checks.
-- Record ten actual synthetic Gemini v1.1 outputs (including retries); replay four later-period proposals offline. Fresh v1.2 model evaluation remains pending.
+- Record ten actual synthetic Gemini v1.1 outputs (including retries); replay four later-period proposals offline. This offline replay preceded the fresh v1.2 benchmark documented above.
 
 ## Unreleased — v1.1 handoff review candidate
 

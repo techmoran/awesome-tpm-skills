@@ -18,7 +18,7 @@ Record case ID, platform/model/version, date, activation, response excerpt, each
 
 ## Status
 
-74 synthetic behavioral fixtures are supplied, including 38 for Executive Program Intelligence (70 and 34 respectively in v1.1). The v1.1 upgrade adds eight governance and continuity cases and 23 deterministic negative handoff checks. The eight new cases cover decision readiness, recovery scenarios, trigger routing, delegated authority, draft communication, evidence gaps, working-window constraints and JSON contract preservation. See [preliminary ATLAS findings](atlas-review-findings.md). The paired synthetic Gemini v1.1 evaluation is complete; see [actual results](../benchmarks/atlas-v11/BENCHMARK_RESULTS.md). A fresh v1.2 model evaluation remains pending. Structure checks are reproducible locally and in CI. Maintain a log of genuine external usage only with consent; never solicit or manufacture stars.
+74 synthetic behavioral fixtures are supplied, including 38 for Executive Program Intelligence (70 and 34 respectively in v1.1). The v1.1 upgrade adds eight governance and continuity cases and 23 deterministic negative handoff checks. The eight new cases cover decision readiness, recovery scenarios, trigger routing, delegated authority, draft communication, evidence gaps, working-window constraints and JSON contract preservation. See [preliminary ATLAS findings](atlas-review-findings.md). The paired synthetic Gemini v1.1 evaluation is complete; see [actual results](../benchmarks/atlas-v11/BENCHMARK_RESULTS.md). The fresh v1.2 evaluation is now frozen: see [v1.2 benchmark](../benchmarks/atlas-v12/BENCHMARK_RESULTS.md). Structure checks are reproducible locally and in CI. Maintain a log of genuine external usage only with consent; never solicit or manufacture stars.
 
 ## v1.1 handoff regression
 
@@ -27,3 +27,5 @@ Install the validation dependency with the root requirements-validation.txt, the
 ## v1.2 state assembly
 
 Run `python3 scripts/test_state_merge.py` after installing requirements. This checks recorded original failures, offline delta replay, immutable evidence, ledger carry-forward, risk transitions, governance, and exclusive output creation. It is not a fresh model benchmark.
+
+The frozen model proposals can be replayed using `python3 scripts/test_frozen_benchmark.py`. It verifies the recorded failure as well as the five accepted proposals; it is not a new model evaluation.

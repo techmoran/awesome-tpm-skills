@@ -19,5 +19,7 @@ jobs:
         run: python3 scripts/test_handoff.py
       - name: Validate v1.2 state assembly and recorded ATLAS replay
         run: python3 scripts/test_state_merge.py
+      - name: Replay frozen v1.2 benchmark
+        run: python3 scripts/test_frozen_benchmark.py
       - name: Package individual skills
         run: python3 scripts/package_skills.py

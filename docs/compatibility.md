@@ -42,4 +42,4 @@ Use the official platform documentation before installing; UI, paths and permiss
 
 ## Deterministic handoffs
 
-Any agent that can return JSON can produce a v1.2 proposal. Run the [assembly workflow](../skills/executive-program-intelligence/references/status-record-v1.2.md) locally using Python 3.9+ and the optional validation dependency. Chat-only agents may receive the schema and skill as text, but must not claim local validation was run. Supply only the validated assembled record to the next session. Native activation and fresh v1.2 model behavior remain unverified.
+Any agent that can return JSON can produce a v1.2 proposal. Run the [assembly workflow](../skills/executive-program-intelligence/references/status-record-v1.2.md) locally using Python 3.9+ and the optional validation dependency. Chat-only agents may receive the schema and skill as text, but must not claim local validation was run. Supply only the validated assembled record to the next session. Native activation remains unverified. Fresh manually supplied Gemini proposals were evaluated for the flagship workflow only.
