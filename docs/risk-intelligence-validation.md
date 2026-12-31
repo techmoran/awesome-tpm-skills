@@ -1,6 +1,6 @@
 # Program Risk Intelligence: offline evaluation
 
-Development candidate for v0.2.0. All examples are synthetic. No external model evaluation, production deployment, or real-world effectiveness claim is made.
+Development candidate for v0.2.0. All examples are synthetic. The offline regression run below is separate from the later VELA pilot. No production deployment or real-world effectiveness claim is made.
 
 ## Actual recorded run
 
@@ -17,4 +17,4 @@ The regression suite covers custom scoring thresholds, critical-impact override,
 
 The contract supports a bounded 1–5 ordinal scoring policy, one program per ledger, strictly advancing calendar dates, and supplied authority IDs. It does not support retroactive corrections, complex enterprise policy migration, identity verification, calibrated risk forecasts, real-time monitoring, or direct scheduler integration. The validator cannot authenticate evidence, prove a decision was really approved, determine semantic correctness of closure evidence, or certify real-world compliance. It computes potential cascading exposure, not causal probability, business loss, or schedule impact. A human or separately authorized workflow must check actual sources and approve actions.
 
-Model portability and quality require separate evaluation. No fresh model rounds were conducted, and the frozen v0.1.0 ATLAS benchmark is unchanged.
+A separate [VELA synthetic Gemini pilot](../benchmarks/vela-risk-v1/BENCHMARK_RESULTS.md) accepted 3/3 sequential proposals on the first attempt. Run `python3 scripts/test_vela_replay.py` to replay the raw results. The model/version/settings were not recorded, and no control arm or independent repeat was run. The 12 new behavioral fixtures were not executed individually. Model portability and broader quality require separate evaluation. The frozen v0.1.0 ATLAS benchmark is unchanged.
