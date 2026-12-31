@@ -4,7 +4,7 @@
 
 Turn scattered program information into decision-ready artifacts: leadership updates, risks, dependencies, capacity plans, readiness reviews and more. Built for technical program managers, engineering leaders, infrastructure teams and product operations.
 
-> **Experimental baseline (v0.1.0 release candidate)** — proposed for open-source release. Not published, endorsed, or certified by any employer or platform. All examples are synthetic.
+> **Experimental baseline (v0.1.0)** — independent open-source project. Not endorsed or certified by any employer or platform. All examples are synthetic.
 
 ## Why this exists
 
@@ -79,8 +79,8 @@ The v1.2 workflow separates agent judgment from deterministic evidence/ledger as
 
 ## Contribute
 
-See [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) and [SECURITY.md](SECURITY.md). Feedback, real-world lessons with sensitive details removed, and reproducible synthetic tests are welcome after release.
+See [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) and [SECURITY.md](SECURITY.md). Feedback, real-world lessons with sensitive details removed, and reproducible synthetic tests are welcome.
 
 ## License and attribution
 
-Apache-2.0 is the proposed license; see [LICENSE](LICENSE) and [release checklist](docs/release-checklist.md). Licensing and public release require maintainer approval. This independent project is not affiliated with any employer or agent vendor. AI-assisted drafting requires maintainer review; do not claim real-world deployment or adoption without evidence.
+Licensed under Apache-2.0; see [LICENSE](LICENSE). This independent project is not affiliated with any employer or agent vendor. AI-assisted drafting requires maintainer review; do not claim real-world deployment or adoption without evidence.
