@@ -32,4 +32,4 @@ The frozen model proposals can be replayed using `python3 scripts/test_frozen_be
 
 ## Program Risk Intelligence regression
 
-Run `python3 scripts/test_risk_state.py` from the root. It replays the five fictional NOVA proposals and checks lifecycle, scoring, policy, evidence integrity, escalation, and exclusive output creation. See [actual offline results and limitations](risk-intelligence-validation.md). These tests do not establish model behavior or evidence authenticity.
+Run `python3 scripts/test_risk_state.py` from the root. It replays the five fictional NOVA proposals and checks lifecycle, scoring, policy, evidence integrity, escalation, and exclusive output creation. See [actual offline results and limitations](risk-intelligence-validation.md). These tests do not establish model behavior or evidence authenticity. A separate [VELA synthetic Gemini pilot](../benchmarks/vela-risk-v1/BENCHMARK_RESULTS.md) ran three sequential proposals; replay using `python3 scripts/test_vela_replay.py`. No control arm or independent repeat was run.
