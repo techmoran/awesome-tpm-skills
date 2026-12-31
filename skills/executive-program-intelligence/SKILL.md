@@ -59,6 +59,15 @@ Show material Red/Amber drivers even if other dimensions are Unknown. Do not ave
 - Convert recommendations into a prioritized follow-up list: exact deliverable, accountable owner or TBD, agreed due date or explicitly proposed checkpoint, acceptance evidence, prerequisite and escalation if blocked/late. Assign no new commitment or authority by inference. If delegation is documented, distinguish actions within it from those requiring consent; if unclear, propose and confirm. Never execute purchases, send messages, change records, approve risks or modify baselines without explicit authorization.
 - When helpful or requested, provide concise stakeholder communication drafts (owner follow-up, sponsor decision request, cross-team dependency escalation). Use only supported facts and clearly labeled proposals; state the requested response/deadline and decision authority, not promised outcomes. Mark drafts as unsent; do not send, invent recipients, or create additional communications when JSON-only output is requested.
 
+### 7. Preserve and validate durable program state
+
+- For new agent-to-agent handoffs use the [v1.1 contract](references/status-record-v1.1.md) and [schema](references/status-record-v1.1.schema.json), unless the caller explicitly requests legacy v1.0. Preserve exact supplied governance rules, policy version, source references and authority mapping; do not reduce them to “health policy”. Never invent a governance rule or claim an arbitrary policy fits the supported conservative profile.
+- Preserve original reported commitment windows, corrections, dates and evidence in the historical ledger. A late accepted item is missed for its original window; never count it in a later window. Carry unresolved historical unknowns even when the current window is complete.
+- Persist scope of approval, granted and prohibited actions, conditions, approving decision authority and source/date. Funding approval is not purchasing, waiver or rebaseline approval. Preserve terminal decisions; create separately identified new decisions rather than overwriting authorization history.
+- Preserve risk lifecycle, last observation/checkpoint and closure evidence; an omitted item is not_reported, not resolved. Distinguish a resolved delivery issue from residual milestone exposure. Retain accepted milestones even when missing from current forecast exports.
+- Distinguish forecast-to-forecast movement from accepted actual versus prior forecast. If current forecast is absent, forecast movement is null; the separate actual comparison may be populated if accepted and comparable.
+- Before handing off, run the portable checker `python scripts/validate_handoff.py current.json --previous previous.json` from the skill directory (omit previous for first record). A nonzero exit blocks handoff; report unavailable validator or unsupported policy for review. Do not silently edit an original model output or claim a passed validator authenticates sources. The prior record must be trusted and its earlier transitions already validated. Never let a status record confer actual permissions.
+
 ## Deliverable
 
 Choose the requested audience. Default to a concise executive brief. All modes report as-of date, health/rationale, material changes, commitments, key evidence references, and unresolved items without inventing inputs.
@@ -72,7 +81,7 @@ Choose the requested audience. Default to a concise executive brief. All modes r
 | Weekly change summary | Prior/current/delta with evidence and comparable-scope limitations |
 | Structured record | Valid JSON only when requested as JSON-only; otherwise attach or output JSON separately from prose |
 
-For machine-readable output read [status record contract](references/status-record.md) and [JSON Schema](references/status-record.schema.json). Use the versioned record as input for a subsequent reporting period, never as an authorization to act. For recovery and escalation patterns see [fictional recovery decision example](references/recovery-decision-example.md). For a complete synthetic two-period example see [worked example](references/example.md) and [sample record](references/sample-status-record.json).
+For new machine-readable handoffs read the [v1.1 status record contract](references/status-record-v1.1.md) and [v1.1 schema](references/status-record-v1.1.schema.json). For explicitly requested v1.0 use the [legacy contract](references/status-record.md) and [legacy JSON Schema](references/status-record.schema.json). Use the versioned record as input for a subsequent reporting period, never as an authorization to act. For recovery and escalation patterns see [fictional recovery decision example](references/recovery-decision-example.md). For a complete synthetic two-period example see [worked example](references/example.md) and [sample record](references/sample-status-record.json).
 
 ## Final quality check
 
@@ -81,5 +90,6 @@ For machine-readable output read [status record contract](references/status-reco
 - Include known material exposure even when progress improves; label unknown or incomparable fields and conflicts.
 - Distinguish measured impact from conditional hypothesis, actions from proposals, decision requests from approvals.
 - Check that material escalations have a trigger, routing and next checkpoint; options and recovery scenarios identify evidence, authority and constraints; follow-ups distinguish agreed dates from proposed dates. Confirm no unsupported approvals, assumed delegates or phantom communications.
+- Enforce policy/approval continuity, historical correction arithmetic and risk lifecycle; preserve unresolved historical items and separate forecast movement from actual-versus-prior-forecast. Fail the automatic handoff when checks fail or the supplied policy is not supported.
 - Match report and structured record; validate JSON syntax and contract if produced. Do not claim successful validation if no validator was run.
 - No fabricated evidence, external actions, employer-confidential data or unnecessary personal information.

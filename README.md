@@ -25,7 +25,7 @@ TPMs spend time reconciling information, identifying dependencies and translatin
 | [Program health assessment](skills/program-health-assessment/SKILL.md) | Evidence-based RAG and recovery plan |
 | [Supplier commitment tracker](skills/supplier-commitment-tracker/SKILL.md) | Promise changes, timely coverage and escalation plan |
 
-The flagship skill includes a [versioned portable status record](skills/executive-program-intelligence/references/status-record.md), a JSON Schema, worked example and [recovery decision walkthrough](skills/executive-program-intelligence/references/recovery-decision-example.md). The former `executive-status-report` name is replaced by `executive-program-intelligence`; if you installed the old review candidate, remove its old directory before installing the new one.
+The flagship skill includes a [versioned portable status record](skills/executive-program-intelligence/references/status-record.md), a JSON Schema, [v1.1 governance and handoff contract](skills/executive-program-intelligence/references/status-record-v1.1.md), worked example and [recovery decision walkthrough](skills/executive-program-intelligence/references/recovery-decision-example.md). The former `executive-status-report` name is replaced by `executive-program-intelligence`; if you installed the old review candidate, remove its old directory before installing the new one.
 
 ## Quick start
 
@@ -56,10 +56,12 @@ docs/                        Compatibility, evaluation, governance and release
 ```sh
 python3 scripts/validate.py
 python3 scripts/validate_status_record.py
+python3 -m pip install -r requirements-validation.txt
+python3 scripts/test_handoff.py
 python3 scripts/package_skills.py
 ```
 
-Validation checks structure and fixture integrity; it does **not** establish model accuracy. Behavioral fixtures require running the agent and reviewing responses before claiming compatibility or performance.
+The v1.1 handoff gate checks supported policy invariants and history against a previous validated record, not source truth or action permissions. Validation checks structure and fixture integrity; it does **not** establish model accuracy. Behavioral fixtures require running the agent and reviewing responses before claiming compatibility or performance.
 
 ## Principles
 
