@@ -12,6 +12,10 @@ Turn scattered program information into decision-ready artifacts: leadership upd
 
 TPMs spend time reconciling information, identifying dependencies and translating technical details into decisions. These skills encode repeatable workflows rather than generic prompts: structured outputs, input requirements, formulas where relevant, explicit uncertainty and human approval boundaries.
 
+## Project direction
+
+The longer-term goal is to explore TPM as a Service: specialized skills working with a human TPM lead and a shared, evidence-backed program state. See the [proposed roadmap](docs/roadmap.md), [dependency intelligence design](docs/dependency-intelligence-design.md) and [planned synthetic scenarios](docs/dependency-intelligence-scenarios.md). These are design proposals, not implemented features or test results.
+
 ## Benchmark
 
 In one paired synthetic Gemini scenario, the flagship v1.2 workflow with the skill accepted 3/3 proposals on the first attempt, versus 2/3 for the same workflow without the skill. The rejected proposal and original files are retained. See the [frozen benchmark](benchmarks/atlas-v12/BENCHMARK_RESULTS.md) and [release notes](RELEASE_NOTES.md). The risk pilot below has a different, narrower evaluation design; the other eight skills have not received equivalent multi-period evaluation.
