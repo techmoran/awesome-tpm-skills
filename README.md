@@ -6,7 +6,7 @@
 
 Turn scattered program information into decision-ready artifacts: leadership updates, risks, dependencies, capacity plans, readiness reviews and more. Built for technical program managers, engineering leaders, infrastructure teams and product operations.
 
-> **Experimental baseline (v0.1.0; v0.2.0 in development)** — independent open-source project. Not endorsed or certified by any employer or platform. All examples are synthetic.
+> **Experimental release (v0.2.0)** — independent open-source project. Not endorsed or certified by any employer or platform. All examples are synthetic.
 
 ## Why this exists
 
@@ -14,7 +14,7 @@ TPMs spend time reconciling information, identifying dependencies and translatin
 
 ## Benchmark
 
-In one paired synthetic Gemini scenario, the flagship v1.2 workflow with the skill accepted 3/3 proposals on the first attempt, versus 2/3 for the same workflow without the skill. The rejected proposal and original files are retained. See the [frozen benchmark](benchmarks/atlas-v12/BENCHMARK_RESULTS.md) and [release notes](RELEASE_NOTES.md). Other skills have not been evaluated to the same depth.
+In one paired synthetic Gemini scenario, the flagship v1.2 workflow with the skill accepted 3/3 proposals on the first attempt, versus 2/3 for the same workflow without the skill. The rejected proposal and original files are retained. See the [frozen benchmark](benchmarks/atlas-v12/BENCHMARK_RESULTS.md) and [release notes](RELEASE_NOTES.md). The risk pilot below has a different, narrower evaluation design; the other eight skills have not received equivalent multi-period evaluation.
 
 ## Skill catalog
 
