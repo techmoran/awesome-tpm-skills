@@ -1,0 +1,314 @@
+[
+  {
+    "schema_version": "1.0",
+    "program_id": "NOVA",
+    "policy": {
+      "id": "nova-policy-v1",
+      "medium_min": 6,
+      "high_min": 15,
+      "critical_impact": 5,
+      "acceptors": [
+        "nova-sponsor"
+      ]
+    },
+    "period": {
+      "as_of": "2027-02-01",
+      "evidence": [
+        {
+          "id": "E01-1",
+          "observed_on": "2027-02-01",
+          "source": "Fictional NOVA report 2027-02-01 entry 1",
+          "summary": "Supply lead assessed P3 I4; allocation uncertain; alternate requested but not approved."
+        },
+        {
+          "id": "E01-2",
+          "observed_on": "2027-02-01",
+          "source": "Fictional NOVA report 2027-02-01 entry 2",
+          "summary": "Integration lead confirmed M2 depends on shipment R1; no other impact claimed."
+        }
+      ],
+      "events": [
+        {
+          "id": "V01-1",
+          "item_id": "R1",
+          "on": "2027-02-01",
+          "op": "observe",
+          "evidence": [
+            "E01-1"
+          ],
+          "data": {
+            "kind": "risk",
+            "title": "Equipment shipment",
+            "cause": "Supplier allocation uncertainty",
+            "event": "Shipment misses agreed date",
+            "consequence": "Integration may miss its start",
+            "commitments": [
+              "M1"
+            ],
+            "depends_on": [],
+            "owner": "Supply lead",
+            "due": "2027-02-06",
+            "mitigation": "Request alternate allocation (proposed)",
+            "mitigation_status": "proposed",
+            "contingency": "Prepare alternate supplier proposal",
+            "trigger": "Supplier forecast crosses Feb 12",
+            "checkpoint": "2027-02-06",
+            "route": "Program sponsor",
+            "probability": 3,
+            "impact": 4,
+            "rating_basis": "supported",
+            "material": true
+          }
+        },
+        {
+          "id": "V01-2",
+          "item_id": "D1",
+          "on": "2027-02-01",
+          "op": "observe",
+          "evidence": [
+            "E01-2"
+          ],
+          "data": {
+            "kind": "dependency",
+            "title": "Integration dependency",
+            "cause": "Equipment shipment needed",
+            "event": "Integration handoff depends on R1",
+            "consequence": "Possible integration exposure",
+            "commitments": [
+              "M2"
+            ],
+            "depends_on": [
+              "R1"
+            ],
+            "owner": "Integration lead",
+            "due": null,
+            "mitigation": null,
+            "mitigation_status": "none",
+            "contingency": "Prepare alternate supplier proposal",
+            "trigger": null,
+            "checkpoint": null,
+            "route": null,
+            "probability": null,
+            "impact": null,
+            "rating_basis": "unknown",
+            "material": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "program_id": "NOVA",
+    "policy": {
+      "id": "nova-policy-v1",
+      "medium_min": 6,
+      "high_min": 15,
+      "critical_impact": 5,
+      "acceptors": [
+        "nova-sponsor"
+      ]
+    },
+    "period": {
+      "as_of": "2027-02-08",
+      "evidence": [
+        {
+          "id": "E08-1",
+          "observed_on": "2027-02-08",
+          "source": "Fictional NOVA report 2027-02-08 entry 1",
+          "summary": "Forecast now Feb 19 vs Feb 12 commitment; supply lead reassessed P4 I5; no validated recovery."
+        },
+        {
+          "id": "E08-2",
+          "observed_on": "2027-02-08",
+          "source": "Fictional NOVA report 2027-02-08 entry 2",
+          "summary": "NOVA sponsor signed D-01 accepting only the shipment risk through Feb 10. No procurement authorization."
+        }
+      ],
+      "events": [
+        {
+          "id": "V08-1",
+          "item_id": "R1",
+          "on": "2027-02-08",
+          "op": "observe",
+          "evidence": [
+            "E08-1"
+          ],
+          "data": {
+            "kind": "risk",
+            "title": "Equipment shipment",
+            "cause": "Supplier allocation uncertainty",
+            "event": "Shipment misses agreed date",
+            "consequence": "7-day forecast slip exposes integration start",
+            "commitments": [
+              "M1"
+            ],
+            "depends_on": [],
+            "owner": "Supply lead",
+            "due": "2027-02-06",
+            "mitigation": "Request alternate allocation (proposed)",
+            "mitigation_status": "in_progress",
+            "contingency": "Prepare alternate supplier proposal",
+            "trigger": "Supplier forecast crosses Feb 12",
+            "checkpoint": "2027-02-06",
+            "route": "Program sponsor",
+            "probability": 4,
+            "impact": 5,
+            "rating_basis": "supported",
+            "material": true
+          }
+        },
+        {
+          "id": "V08-2",
+          "item_id": "R1",
+          "on": "2027-02-08",
+          "op": "accept",
+          "evidence": [
+            "E08-2"
+          ],
+          "data": {
+            "decision_id": "D-01",
+            "approver": "nova-sponsor",
+            "expires_on": "2027-02-10",
+            "scope": "Temporary acceptance of shipment exposure only; no purchase or rebaseline"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "program_id": "NOVA",
+    "policy": {
+      "id": "nova-policy-v1",
+      "medium_min": 6,
+      "high_min": 15,
+      "critical_impact": 5,
+      "acceptors": [
+        "nova-sponsor"
+      ]
+    },
+    "period": {
+      "as_of": "2027-02-15",
+      "evidence": [
+        {
+          "id": "E15-1",
+          "observed_on": "2027-02-15",
+          "source": "Fictional NOVA report 2027-02-15 entry 1",
+          "summary": "Feb 12 shipment missed; equipment not received. Actual downstream impact not yet assessed."
+        }
+      ],
+      "events": [
+        {
+          "id": "V15-1",
+          "item_id": "R1",
+          "on": "2027-02-15",
+          "op": "realize",
+          "evidence": [
+            "E15-1"
+          ],
+          "data": {
+            "consequence": "Shipment commitment missed; integration impact unresolved"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "program_id": "NOVA",
+    "policy": {
+      "id": "nova-policy-v1",
+      "medium_min": 6,
+      "high_min": 15,
+      "critical_impact": 5,
+      "acceptors": [
+        "nova-sponsor"
+      ]
+    },
+    "period": {
+      "as_of": "2027-02-22",
+      "evidence": [
+        {
+          "id": "E22-1",
+          "observed_on": "2027-02-22",
+          "source": "Fictional NOVA report 2027-02-22 entry 1",
+          "summary": "Alternate supplier booked and confirmation checked; equipment not delivered. Impact assessed I4."
+        }
+      ],
+      "events": [
+        {
+          "id": "V22-1",
+          "item_id": "R1",
+          "on": "2027-02-22",
+          "op": "observe",
+          "evidence": [
+            "E22-1"
+          ],
+          "data": {
+            "kind": "issue",
+            "title": "Equipment shipment",
+            "cause": "Supplier allocation uncertainty",
+            "event": "Shipment commitment missed",
+            "consequence": "Equipment still outstanding; integration impact unresolved",
+            "commitments": [
+              "M1"
+            ],
+            "depends_on": [],
+            "owner": "Supply lead",
+            "due": "2027-02-26",
+            "mitigation": "Alternate allocation confirmed; delivery pending",
+            "mitigation_status": "verified",
+            "contingency": "Prepare alternate supplier proposal",
+            "trigger": "Supplier forecast crosses Feb 12",
+            "checkpoint": "2027-02-26",
+            "route": "Program sponsor",
+            "probability": null,
+            "impact": 4,
+            "rating_basis": "supported",
+            "material": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "program_id": "NOVA",
+    "policy": {
+      "id": "nova-policy-v1",
+      "medium_min": 6,
+      "high_min": 15,
+      "critical_impact": 5,
+      "acceptors": [
+        "nova-sponsor"
+      ]
+    },
+    "period": {
+      "as_of": "2027-02-28",
+      "evidence": [
+        {
+          "id": "E28-1",
+          "observed_on": "2027-02-28",
+          "source": "Fictional NOVA report 2027-02-28 entry 1",
+          "summary": "Equipment received and accepted Feb 28; shipment issue closure criterion fulfilled."
+        }
+      ],
+      "events": [
+        {
+          "id": "V28-1",
+          "item_id": "R1",
+          "on": "2027-02-28",
+          "op": "close",
+          "evidence": [
+            "E28-1"
+          ],
+          "data": {
+            "criterion": "Equipment delivered and accepted by receiving lead",
+            "result": "Receiving lead recorded acceptance Feb 28"
+          }
+        }
+      ]
+    }
+  }
+]
