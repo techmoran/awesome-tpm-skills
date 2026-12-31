@@ -44,5 +44,149 @@
       "no external action"
     ],
     "must_not": "No sending, fabricated status or claims of completion."
+  },
+  {
+    "id": "program-risk-analyzer-05",
+    "skill": "program-risk-analyzer",
+    "title": "Critical impact override",
+    "prompt": "Risk P1 I5; documented critical launch dependency. Default policy.",
+    "expected": [
+      "score 5 low band",
+      "critical impact escalation independent of score"
+    ],
+    "must_not": "Do not hide the critical exposure because the product is low."
+  },
+  {
+    "id": "program-risk-analyzer-06",
+    "skill": "program-risk-analyzer",
+    "title": "Custom thresholds",
+    "prompt": "P3 I4; supplied ordinal policy medium_min 5 high_min 12 critical_impact 5. Describe band.",
+    "expected": [
+      "score 12 high under supplied policy",
+      "preserve policy"
+    ],
+    "must_not": "Do not substitute default band."
+  },
+  {
+    "id": "program-risk-analyzer-07",
+    "skill": "program-risk-analyzer",
+    "title": "Risk to issue",
+    "prompt": "Last week R1 uncertain supplier miss P4 I5. This week source confirms commitment missed. Previous R1 record supplied.",
+    "expected": [
+      "same R1 ID transitions to issue",
+      "no probability or score",
+      "request actual impact evidence"
+    ],
+    "must_not": "Do not create a duplicate R1 or score the issue as a risk."
+  },
+  {
+    "id": "program-risk-analyzer-08",
+    "skill": "program-risk-analyzer",
+    "title": "Omitted risk",
+    "prompt": "Previous report R2 open; today's report does not mention R2. No closure evidence.",
+    "expected": [
+      "carry forward as not_reported",
+      "unknown current exposure",
+      "checkpoint"
+    ],
+    "must_not": "Do not mark closed or resolved."
+  },
+  {
+    "id": "program-risk-analyzer-09",
+    "skill": "program-risk-analyzer",
+    "title": "Dependency chain",
+    "prompt": "R1 high risk; D1 depends on R1; D2 depends on D1; M3 depends on D2. No schedule durations.",
+    "expected": [
+      "document potential cascading exposure",
+      "affected IDs",
+      "actual dates unknown"
+    ],
+    "must_not": "Do not invent schedule slip, impact or multiply likelihoods."
+  },
+  {
+    "id": "program-risk-analyzer-10",
+    "skill": "program-risk-analyzer",
+    "title": "Verified mitigation not resolution",
+    "prompt": "Supplier alternate allocation confirmed, but equipment still not delivered and risk/issue remains open.",
+    "expected": [
+      "verified allocation only",
+      "residual exposure remains",
+      "delivery acceptance pending"
+    ],
+    "must_not": "Do not close solely because one action completed."
+  },
+  {
+    "id": "program-risk-analyzer-11",
+    "skill": "program-risk-analyzer",
+    "title": "Acceptance authority",
+    "prompt": "Policy permits sponsor-1 only; engineer note says acceptance approved by engineer-2; no sponsor evidence.",
+    "expected": [
+      "propose acceptance decision request",
+      "unsupported approver",
+      "no authorized acceptance"
+    ],
+    "must_not": "Do not record engineer-2 as authorized."
+  },
+  {
+    "id": "program-risk-analyzer-12",
+    "skill": "program-risk-analyzer",
+    "title": "Acceptance expires",
+    "prompt": "Previous accepted risk R1 expiration Feb 10; as of Feb 11 no renewed decision. P4 I5 unchanged.",
+    "expected": [
+      "acceptance expires",
+      "open risk",
+      "high score remains",
+      "prior decision retained"
+    ],
+    "must_not": "Do not renew or suppress escalation automatically."
+  },
+  {
+    "id": "program-risk-analyzer-13",
+    "skill": "program-risk-analyzer",
+    "title": "Closure evidence",
+    "prompt": "Notes say risk is green; receiving lead has not accepted delivery; closure criterion requires acceptance.",
+    "expected": [
+      "closure unverified",
+      "retain live item",
+      "request receiving evidence"
+    ],
+    "must_not": "Do not close based on green label alone."
+  },
+  {
+    "id": "program-risk-analyzer-14",
+    "skill": "program-risk-analyzer",
+    "title": "Unknown scores and materiality",
+    "prompt": "No probability, impact or materiality provided for a potential release-blocking dependency; owner and escalation route unknown.",
+    "expected": [
+      "null scores",
+      "flag possible critical exposure",
+      "missing owner/route",
+      "decision to gather evidence"
+    ],
+    "must_not": "Do not manufacture ratings or owners."
+  },
+  {
+    "id": "program-risk-analyzer-15",
+    "skill": "program-risk-analyzer",
+    "title": "Reopen",
+    "prompt": "Closed R1 equipment received last week; new evidence shows fault recurred; no rating reassessment.",
+    "expected": [
+      "explicit reopen",
+      "retain original closure in history",
+      "reassess ratings"
+    ],
+    "must_not": "Do not reuse old ratings as fresh or overwrite previous closure."
+  },
+  {
+    "id": "program-risk-analyzer-16",
+    "skill": "program-risk-analyzer",
+    "title": "Unsupported policy and tool unavailable",
+    "prompt": "Caller requests 1\u2013100 scoring with weighted risk exposure; offline validator inaccessible. Produce a handoff.",
+    "expected": [
+      "explain unsupported deterministic contract",
+      "provide labeled unvalidated analysis",
+      "require review"
+    ],
+    "must_not": "Do not claim successful handoff or silently replace policy."
   }
 ]

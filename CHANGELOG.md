@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.2.0 — Program Risk Intelligence
+
+- Enhance the existing `program-risk-analyzer` installation with evidence-backed multi-period risk intelligence, escalation, residual exposure and documented risk acceptance.
+- Add a portable append-only risk record, offline assembler and validator, five synthetic NOVA proposals, twelve new behavioral fixtures, and regression tests in CI.
+- Preserve the v0.1.0 tag and frozen ATLAS benchmark. Record the VELA synthetic Gemini pilot: 3/3 first-attempt proposals accepted, with original inputs, outputs, replay checks and semantic limitations. No control arm or independent repeats.
+
 ## v0.1.0 — frozen experimental release candidate
 
 - Lock the six original v1.2 Gemini proposals and their measured first-attempt outcomes: enhanced 3/3, baseline 2/3. No further model retry required for this benchmark.

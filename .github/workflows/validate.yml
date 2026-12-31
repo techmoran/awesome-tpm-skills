@@ -21,5 +21,9 @@ jobs:
         run: python3 scripts/test_state_merge.py
       - name: Replay frozen v1.2 benchmark
         run: python3 scripts/test_frozen_benchmark.py
+      - name: Validate Program Risk Intelligence state and regression cases
+        run: python3 scripts/test_risk_state.py
+      - name: Replay frozen VELA risk pilot
+        run: python3 scripts/test_vela_replay.py
       - name: Package individual skills
         run: python3 scripts/package_skills.py
