@@ -1,5 +1,7 @@
 # awesome-tpm-skills
 
+![awesome-tpm-skills — evidence-first AI for technical program management](assets/branding/readme-banner.png)
+
 **Practical, evidence-first AI agent skills for technical program management.**
 
 Turn scattered program information into decision-ready artifacts: leadership updates, risks, dependencies, capacity plans, readiness reviews and more. Built for technical program managers, engineering leaders, infrastructure teams and product operations.
@@ -18,16 +20,16 @@ In one paired synthetic Gemini scenario, the flagship v1.2 workflow with the ski
 
 | Skill | Output |
 | --- | --- |
-| [Executive Program Intelligence](skills/executive-program-intelligence/SKILL.md) | Executive brief, comparative KPIs, commitment tracking, decision options, recovery scenarios, escalation triggers and portable status record |
-| [Program risk analyzer](skills/program-risk-analyzer/SKILL.md) | Prioritized RAID log, mitigations and escalation triggers |
-| [Capacity planning](skills/capacity-planning/SKILL.md) | Demand/supply scenarios, headroom and shortage analysis |
-| [Dependency and critical path mapper](skills/dependency-mapper/SKILL.md) | Dependency graph, critical path and slack |
-| [Incident postmortem](skills/incident-postmortem/SKILL.md) | Blameless timeline, impact and corrective actions |
-| [Launch readiness review](skills/launch-readiness-review/SKILL.md) | Gate evidence matrix and go/no-go recommendation |
-| [Meeting to action](skills/meeting-to-action/SKILL.md) | Decisions, commitments and unresolved questions |
-| [OKR generator](skills/okr-generator/SKILL.md) | Outcome-focused KRs, measurement and guardrails |
-| [Program health assessment](skills/program-health-assessment/SKILL.md) | Evidence-based RAG and recovery plan |
-| [Supplier commitment tracker](skills/supplier-commitment-tracker/SKILL.md) | Promise changes, timely coverage and escalation plan |
+| <img src="assets/branding/icon-executive-program-intelligence.svg" alt="" width="28"> [Executive Program Intelligence](skills/executive-program-intelligence/SKILL.md) | Executive brief, comparative KPIs, commitment tracking, decision options, recovery scenarios, escalation triggers and portable status record |
+| <img src="assets/branding/icon-program-risk-analyzer.svg" alt="" width="28"> [Program risk analyzer](skills/program-risk-analyzer/SKILL.md) | Prioritized RAID log, mitigations and escalation triggers |
+| <img src="assets/branding/icon-capacity-planning.svg" alt="" width="28"> [Capacity planning](skills/capacity-planning/SKILL.md) | Demand/supply scenarios, headroom and shortage analysis |
+| <img src="assets/branding/icon-dependency-mapper.svg" alt="" width="28"> [Dependency and critical path mapper](skills/dependency-mapper/SKILL.md) | Dependency graph, critical path and slack |
+| <img src="assets/branding/icon-incident-postmortem.svg" alt="" width="28"> [Incident postmortem](skills/incident-postmortem/SKILL.md) | Blameless timeline, impact and corrective actions |
+| <img src="assets/branding/icon-launch-readiness-review.svg" alt="" width="28"> [Launch readiness review](skills/launch-readiness-review/SKILL.md) | Gate evidence matrix and go/no-go recommendation |
+| <img src="assets/branding/icon-meeting-to-action.svg" alt="" width="28"> [Meeting to action](skills/meeting-to-action/SKILL.md) | Decisions, commitments and unresolved questions |
+| <img src="assets/branding/icon-okr-generator.svg" alt="" width="28"> [OKR generator](skills/okr-generator/SKILL.md) | Outcome-focused KRs, measurement and guardrails |
+| <img src="assets/branding/icon-program-health-assessment.svg" alt="" width="28"> [Program health assessment](skills/program-health-assessment/SKILL.md) | Evidence-based RAG and recovery plan |
+| <img src="assets/branding/icon-supplier-commitment-tracker.svg" alt="" width="28"> [Supplier commitment tracker](skills/supplier-commitment-tracker/SKILL.md) | Promise changes, timely coverage and escalation plan |
 
 The flagship skill includes a [versioned portable status record](skills/executive-program-intelligence/references/status-record.md), a JSON Schema, [v1.1 governance and handoff contract](skills/executive-program-intelligence/references/status-record-v1.1.md), [v1.2 deterministic assembly workflow](skills/executive-program-intelligence/references/status-record-v1.2.md), worked example and [recovery decision walkthrough](skills/executive-program-intelligence/references/recovery-decision-example.md). The former `executive-status-report` name is replaced by `executive-program-intelligence`; if you installed the old review candidate, remove its old directory before installing the new one.
 
