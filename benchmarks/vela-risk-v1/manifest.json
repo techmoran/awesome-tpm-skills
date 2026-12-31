@@ -1,0 +1,24 @@
+{
+  "scenario": "VELA synthetic risk management pilot",
+  "model": "Gemini (user-operated; exact model ID and settings not recorded)",
+  "date": "2026-12-30",
+  "skill_commit": "9b8479dbccee140132c6be68ba5a0798ed590979",
+  "first_attempts": {
+    "executed": 3,
+    "accepted": 3,
+    "rejected": 0,
+    "retries": 0
+  },
+  "files": {
+    "w1-accepted.json": "be20714af68d9596bd7505b1540c5518fc5a97d4b7fdb8820dde9190ec4379f2",
+    "w1-input.txt": "546a53049d05bdfbd4bab899184a78bfafb43b39bb425e9ad99cdd63dbf36dde",
+    "w1-proposal.json": "8db74c0d876adb981befbf2188116653d1ea880495b99ae792c05a8fffe4b7fb",
+    "w2-accepted.json": "d6554113d04a5d25977687f1893a7524d9d2c78fc293e8a41625dafa1c95d814",
+    "w2-input.txt": "aeeddf79de274964554f5d55bc51a6606987f2ce19af0878746e0bb8dd9a8f0d",
+    "w2-proposal.json": "00807c975d6c2fb856121932973e6191b70053d764840f14de9e9fa966fe22c0",
+    "w3-accepted.json": "64ddf9b6ed59460b547d9a33e4625a54490b8d076f25ce82e035e532259ece1c",
+    "w3-input.txt": "807a6a7601390eb3ce156d9c8a0b77f97f4e7a6741b3cf3f10dda161dc3cd6f5",
+    "w3-proposal.json": "66891817fa0f5175ec95e085612f3eb2907edda7aefbe6f5d513949a3cf7f452"
+  },
+  "notes": "Single conversation, three sequential periods, supplied skill and contract; no control arm or fresh independent sessions. Original user-returned proposal files preserved verbatim. Input packets originally supplied as Markdown are archived as text without changing bytes, so embedded relative links are not treated as repository documentation links."
+}
