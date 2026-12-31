@@ -33,7 +33,7 @@ In one paired synthetic Gemini scenario, the flagship v1.2 workflow with the ski
 
 The flagship skill includes a [versioned portable status record](skills/executive-program-intelligence/references/status-record.md), a JSON Schema, [v1.1 governance and handoff contract](skills/executive-program-intelligence/references/status-record-v1.1.md), [v1.2 deterministic assembly workflow](skills/executive-program-intelligence/references/status-record-v1.2.md), worked example and [recovery decision walkthrough](skills/executive-program-intelligence/references/recovery-decision-example.md). The former `executive-status-report` name is replaced by `executive-program-intelligence`; if you installed the old review candidate, remove its old directory before installing the new one.
 
-The enhanced Program Risk Intelligence skill (installation name `program-risk-analyzer`) adds a [portable risk record](skills/program-risk-analyzer/references/risk-record.md) and [NOVA synthetic walkthrough](skills/program-risk-analyzer/references/example.md). See [offline regression results](docs/risk-intelligence-validation.md). No new model benchmark has been run.
+The enhanced Program Risk Intelligence skill (installation name `program-risk-analyzer`) adds a [portable risk record](skills/program-risk-analyzer/references/risk-record.md) and [NOVA synthetic walkthrough](skills/program-risk-analyzer/references/example.md). See [offline regression results](docs/risk-intelligence-validation.md). A small [VELA Gemini pilot](benchmarks/vela-risk-v1/BENCHMARK_RESULTS.md) accepted 3/3 sequential first-attempt proposals; no control arm or independent repeats.
 
 ## Quick start
 
@@ -69,6 +69,7 @@ python3 scripts/test_handoff.py
 python3 scripts/test_state_merge.py
 python3 scripts/test_frozen_benchmark.py
 python3 scripts/test_risk_state.py
+python3 scripts/test_vela_replay.py
 python3 scripts/package_skills.py
 ```
 
