@@ -9,7 +9,7 @@ import re
 import sys
 from pathlib import Path
 
-VERSION = "1.0"
+VERSION = "1.1"
 
 
 class Invalid(ValueError):
@@ -175,7 +175,7 @@ def assemble(program_id, policy, periods):
             # even when they also cite historical evidence.
             check(bool(new_ids.intersection(refs)), "event lacks newly supplied evidence")
             actors = {evidence[r]["actor"] for r in refs if r in new_ids}
-            enum(op, {"task", "handoff", "observe", "confirm", "transfer", "accept",
+            enum(op, {"task", "handoff", "observe", "no_update", "confirm", "transfer", "accept",
                       "resolve_gap", "retire", "reopen", "baseline", "status"}, "operation")
             if op == "task":
                 keys(data, "task_id title duration", "task")
@@ -210,7 +210,6 @@ def assemble(program_id, policy, periods):
             hid = data.get("handoff_id")
             token(hid, "handoff ID")
             row = handoffs.get(hid)
-            touched.add(hid)
             if op == "handoff":
                 keys(data, "handoff_id deliverable predecessor successor provider consumer owner "
                            "need_by acceptance_criterion state question target_role requires_acceptance", "handoff")
@@ -241,12 +240,21 @@ def assemble(program_id, policy, periods):
                 check(row is not None, "unknown handoff ID")
                 live = row["state"] in {"confirmed", "suspected", "unknown"}
                 if op == "observe":
-                    keys(data, "handoff_id reported_owner forecast_need_by question target_role", "observe")
+                    keys(data, "handoff_id reported_owner forecast_need_by acceptance_observation question target_role", "observe")
                     check(live, "reopen inactive handoff before observation")
                     token(data["reported_owner"], "reported owner", True)
                     date(data["forecast_need_by"], "forecast need-by", True)
                     string(data["question"], "question", True)
                     token(data["target_role"], "target role", True)
+                    check(data["acceptance_observation"] in (None, "not_accepted"),
+                          "unsupported acceptance observation")
+                    check(any(data[k] is not None for k in
+                              ("reported_owner", "forecast_need_by", "acceptance_observation")),
+                          "observe requires substantive evidence; use no_update")
+                    if data["acceptance_observation"] == "not_accepted":
+                        check(row["requires_acceptance"] and row["acceptance"] is None and
+                              row["consumer"] is not None and row["consumer"] in actors,
+                              "not-accepted observation lacks receiving-party evidence")
                     # Null means no reported update, not a change or conflict resolution.
                     if data["reported_owner"] is not None:
                         row["reported_owner"] = data["reported_owner"]
@@ -254,6 +262,12 @@ def assemble(program_id, policy, periods):
                         row["forecast_need_by"] = data["forecast_need_by"]
                     if data["question"] is not None:
                         row["question"], row["target_role"] = data["question"], data["target_role"]
+                elif op == "no_update":
+                    keys(data, "handoff_id", "no_update")
+                    check(live, "inactive handoff cannot record no_update")
+                    row["last_reported_on"] = on
+                    row["reporting_evidence"] = list(refs)
+                    continue
                 elif op == "confirm":
                     keys(data, "handoff_id predecessor successor provider consumer acceptance_criterion", "confirm")
                     check(row["state"] in {"suspected", "unknown"}, "only unresolved handoff can be confirmed")
@@ -268,13 +282,20 @@ def assemble(program_id, policy, periods):
                                                     "consumer", "acceptance_criterion")})
                     row.update(state="confirmed", question=None, target_role=None)
                 elif op == "transfer":
-                    keys(data, "handoff_id new_owner approver", "transfer")
+                    keys(data, "handoff_id new_owner approver approval_evidence acknowledgment_evidence", "transfer")
                     check(live, "inactive handoff cannot transfer")
                     token(data["new_owner"], "new owner")
                     token(data["approver"], "approver")
                     check(data["new_owner"] != row["owner"], "owner unchanged")
-                    check(data["approver"] in policy["approvers"] and data["approver"] in actors and
-                          data["new_owner"] in actors, "transfer lacks authorized decision or acknowledgment")
+                    approval, ack = data["approval_evidence"], data["acknowledgment_evidence"]
+                    token(approval, "approval evidence ID")
+                    token(ack, "acknowledgment evidence ID")
+                    check(approval != ack and approval in refs and ack in refs and
+                          approval in new_ids and ack in new_ids and
+                          data["approver"] in policy["approvers"] and
+                          evidence[approval]["actor"] == data["approver"] and
+                          evidence[ack]["actor"] == data["new_owner"],
+                          "transfer lacks distinct authorized approval and acknowledgment evidence")
                     row["owner"] = row["reported_owner"] = data["new_owner"]
                     row["transfer"] = {**data, "on": on, "evidence": list(refs)}
                 elif op == "accept":
@@ -311,6 +332,9 @@ def assemble(program_id, policy, periods):
                         row["question"] = data["reason"]
                         row["target_role"] = row["consumer"]
                     row["resolution"] = {"op": op, **data, "on": on, "evidence": list(refs)}
+            touched.add(hid)
+            row["last_reported_on"] = on
+            row["reporting_evidence"] = list(refs)
             row["last_observed"] = on
             row["observation_evidence"] = list(refs)
         for hid, row in handoffs.items():
@@ -401,7 +425,39 @@ def assemble(program_id, policy, periods):
                         "comparison": comparison}}
 
 
-def extend(proposal, previous=None):
+def check_expected_graph(actual, expected, label):
+    """Compare an independently supplied graph; never infer source completeness."""
+    keys(expected, "tasks edges", label)
+    nodes, edges = expected["tasks"], expected["edges"]
+    check(isinstance(nodes, dict) and isinstance(edges, list), "invalid expected graph")
+    for tid, value in nodes.items():
+        token(tid, "expected task ID")
+        duration(value)
+    pairs = []
+    for edge in edges:
+        check(isinstance(edge, list) and len(edge) == 2, "invalid expected edge")
+        a, b = edge
+        token(a, "expected predecessor")
+        token(b, "expected successor")
+        check(a in nodes and b in nodes and a != b, "invalid expected edge endpoints")
+        pairs.append((a, b))
+    check(len(set(pairs)) == len(pairs), "duplicate expected edge")
+    normalized = {"tasks": nodes, "edges": [list(p) for p in sorted(pairs)]}
+    check(actual is not None and canonical(actual) == canonical(normalized),
+          f"{label} does not match independently supplied graph")
+
+
+def check_graphs(record, expected_baseline=None, expected_forecast=None):
+    if expected_baseline is not None:
+        check_expected_graph(record["baseline"]["graph"] if record["baseline"] else None,
+                             expected_baseline, "baseline graph")
+    if expected_forecast is not None:
+        graph = snapshot({r["task_id"]: r for r in record["tasks"]},
+                         {r["handoff_id"]: r for r in record["handoffs"]})
+        check_expected_graph(graph, expected_forecast, "forecast graph")
+
+
+def extend(proposal, previous=None, *, expected_baseline=None, expected_forecast=None):
     keys(proposal, "schema_version program_id policy period", "proposal")
     check(proposal["schema_version"] == VERSION, "unsupported schema version")
     history = []
@@ -410,14 +466,16 @@ def extend(proposal, previous=None):
         check(proposal["program_id"] == previous["program_id"] and
               proposal["policy"] == previous["policy"], "program or policy changed")
         history = previous["periods"]
-    return assemble(proposal["program_id"], proposal["policy"], history + [proposal["period"]])
+    record = assemble(proposal["program_id"], proposal["policy"], history + [proposal["period"]])
+    check_graphs(record, expected_baseline, expected_forecast)
+    return record
 
 
 def canonical(value):
     return json.dumps(value, sort_keys=True, ensure_ascii=False, allow_nan=False)
 
 
-def validate(record, previous=None):
+def validate(record, previous=None, *, expected_baseline=None, expected_forecast=None):
     keys(record, "schema_version program_id policy periods tasks handoffs baseline derived", "record")
     check(record["schema_version"] == VERSION, "unsupported schema version")
     expected = assemble(record["program_id"], record["policy"], record["periods"])
@@ -428,6 +486,7 @@ def validate(record, previous=None):
               len(record["periods"]) == len(previous["periods"]) + 1 and
               canonical(record["periods"][:-1]) == canonical(previous["periods"]),
               "history is not exact trusted prior prefix")
+    check_graphs(expected, expected_baseline, expected_forecast)
     return expected
 
 
@@ -452,17 +511,27 @@ def main():
     verify = sub.add_parser("validate")
     verify.add_argument("record")
     verify.add_argument("--previous")
+    for command in (merge, verify):
+        command.add_argument("--expected-baseline-graph")
+        command.add_argument("--expected-forecast-graph")
     args = parser.parse_args()
     try:
         prior = load(args.previous) if args.previous else None
+        graphs = dict(expected_baseline=load(args.expected_baseline_graph) if args.expected_baseline_graph else None,
+                      expected_forecast=load(args.expected_forecast_graph) if args.expected_forecast_graph else None)
+        for path, graph in ((args.expected_baseline_graph, graphs["expected_baseline"]),
+                            (args.expected_forecast_graph, graphs["expected_forecast"])):
+            check(not path or isinstance(graph, dict), "expected graph must be an object")
         if args.command == "merge":
-            record = extend(load(args.proposal), prior)
+            record = extend(load(args.proposal), prior, **graphs)
             with Path(args.out).open("x", encoding="utf-8") as out:
                 json.dump(record, out, indent=2, ensure_ascii=False, allow_nan=False)
                 out.write("\n")
         else:
-            validate(load(args.record), prior)
+            validate(load(args.record), prior, **graphs)
         print("PASS: deterministic dependency state; source truth and authority not authenticated.")
+        if not args.expected_baseline_graph or not args.expected_forecast_graph:
+            print("NOTE: graph coverage is unchecked for any graph without independent expected input.")
     except (Invalid, OSError, ValueError, TypeError, KeyError) as exc:
         print(f"FAIL: {exc}", file=sys.stderr)
         return 1
