@@ -14,6 +14,7 @@ sys.path.insert(0, str(SKILL / "scripts"))
 import dependency_state as ds
 
 FIXTURE = SKILL / "references" / "lumen-proposals.json"
+GRAPHS = ds.load(SKILL / "references" / "lumen-expected-graphs.json")
 
 
 def cloned():
@@ -23,9 +24,9 @@ def cloned():
 def chain():
     r = None
     records = []
-    for p in cloned():
-        new = ds.extend(p, r)
-        ds.validate(new, r)
+    for i, p in enumerate(cloned()):
+        new = ds.extend(p, r, expected_baseline=GRAPHS[0], expected_forecast=GRAPHS[i])
+        ds.validate(new, r, expected_baseline=GRAPHS[0], expected_forecast=GRAPHS[i])
         records.append(new)
         r = new
     return records
@@ -60,6 +61,12 @@ class DependencyTests(unittest.TestCase):
         self.assertEqual(h["promise_status"], "overdue_unaccepted")
         self.assertEqual(d["ownership_conflicts"], ["H1"])
         self.assertEqual(by_id(w, "G1")["reporting"], "not_reported")
+        g = by_id(w, "G1")
+        self.assertEqual(g["last_observed"], "2027-02-05")
+        self.assertEqual(g["observation_evidence"], ["E3"])
+        self.assertEqual(g["last_reported_on"], "2027-02-12")
+        self.assertEqual(g["reporting_evidence"], ["E8"])
+        self.assertIn("G1", d["stale_handoffs"])
         self.assertTrue(d["green_requires_review"])
         self.assertEqual(d["potential_downstream_exposure"]["H1"], ["B", "D"])
 
@@ -87,7 +94,7 @@ class DependencyTests(unittest.TestCase):
             dict(id="E9", observed_on="2027-02-12", actor="program-lead", source="fictional decision", summary="Approve transfer"),
             dict(id="EA", observed_on="2027-02-12", actor="blair", source="fictional acknowledgment", summary="Accept ownership")]
         p["period"]["events"].append(dict(id="EV-X",on="2027-02-12",op="transfer",evidence=["E9","EA"],
-                                           data=dict(handoff_id="H1",new_owner="blair",approver="program-lead")))
+                                           data=dict(handoff_id="H1",new_owner="blair",approver="program-lead",approval_evidence="E9",acknowledgment_evidence="EA")))
         w = ds.extend(p,ds.extend(a))
         self.assertEqual(by_id(w,"H1")["owner"],"blair")
         self.assertEqual(w["derived"]["ownership_conflicts"],[])
@@ -211,6 +218,51 @@ class DependencyTests(unittest.TestCase):
         ds.validate(rewritten)
         with self.assertRaises(ds.Invalid):ds.validate(rewritten,b)
 
+    def test_independent_graph_coverage(self):
+        a,b,c = cloned()
+        # Approved A->B can be confirmed even while consumer acceptance is pending.
+        w1 = ds.extend(a, expected_baseline=GRAPHS[0], expected_forecast=GRAPHS[0])
+        self.assertIsNone(by_id(w1,"H1")["acceptance"])
+        for omitted in ("EV-H1", "EV-AC", "EV-BD", "EV-CD"):
+            p = copy.deepcopy(a)
+            p["period"]["events"] = [e for e in p["period"]["events"] if e["id"] != omitted]
+            with self.subTest(omitted=omitted):
+                with self.assertRaisesRegex(ds.Invalid, "baseline graph"):
+                    ds.extend(p, expected_baseline=GRAPHS[0])
+        w2 = ds.extend(b,w1)
+        c["period"]["events"] = [e for e in c["period"]["events"] if e["op"] != "confirm"]
+        with self.assertRaisesRegex(ds.Invalid, "forecast graph"):
+            ds.extend(c,w2,expected_forecast=GRAPHS[2])
+        for change in ("extra_edge","duration","duplicate"):
+            graph = copy.deepcopy(GRAPHS[0])
+            if change == "extra_edge": graph["edges"].append(["A","D"])
+            if change == "duration": graph["tasks"]["B"] = 7
+            if change == "duplicate": graph["edges"].append(["A","B"])
+            with self.subTest(change=change), self.assertRaises(ds.Invalid):
+                ds.validate(w1,expected_forecast=graph)
+
+    def test_no_update_cannot_masquerade_as_observation(self):
+        a,b,_ = cloned()
+        event = next(e for e in b["period"]["events"] if e["op"] == "no_update")
+        event.update(op="observe",data=dict(handoff_id="G1", reported_owner=None,
+                     forecast_need_by=None, acceptance_observation=None,
+                     question="What is the security owner?",target_role="security-lead"))
+        with self.assertRaisesRegex(ds.Invalid,"substantive evidence"):
+            ds.extend(b,ds.extend(a))
+        event["data"]["acceptance_observation"] = "not_accepted"
+        with self.assertRaisesRegex(ds.Invalid,"receiving-party evidence"):
+            ds.extend(b,ds.extend(a))
+
+    def test_distinct_transfer_sources(self):
+        a,b,c = cloned()
+        prior = ds.extend(b,ds.extend(a))
+        for approval,ack in (("E9","E9"), ("E9ACK","E9"), ("E9","E1")):
+            p=copy.deepcopy(c)
+            e=p["period"]["events"][0]
+            e["data"].update(approval_evidence=approval,acknowledgment_evidence=ack)
+            with self.subTest(approval=approval,ack=ack),self.assertRaisesRegex(ds.Invalid,"distinct"):
+                ds.extend(p,prior)
+
     def test_baseline_cannot_reapprove_and_cli(self):
         a,b,c=cloned()
         c["period"]["events"].append(dict(id="EV-BASE2",on="2027-02-19",op="baseline",evidence=["E11APP"],data=dict(approver="program-lead")))
@@ -220,14 +272,22 @@ class DependencyTests(unittest.TestCase):
             path=Path(tmp)
             p=path/"proposal.json";p.write_text(json.dumps(a))
             out=path/"accepted.json"
-            args=cmd+["merge",str(p),"--out",str(out)]
+            graph=path/"graph.json";graph.write_text(json.dumps(GRAPHS[0]))
+            args=cmd+["merge",str(p),"--out",str(out),"--expected-baseline-graph",str(graph),"--expected-forecast-graph",str(graph)]
             self.assertEqual(subprocess.run(args,capture_output=True).returncode,0)
             original=out.read_bytes()
             self.assertNotEqual(subprocess.run(args,capture_output=True).returncode,0)
             self.assertEqual(out.read_bytes(),original)
             self.assertEqual(subprocess.run(cmd+["validate",str(out)],capture_output=True).returncode,0)
-            p.write_text('{"schema_version":"1.0","schema_version":"1.0"}')
+            p.write_text('{"schema_version":"1.1","schema_version":"1.1"}')
             self.assertNotEqual(subprocess.run(cmd+["merge",str(p),"--out",str(path/"bad.json")],capture_output=True).returncode,0)
+            for raw in ('{"x":NaN}', '{"x":"unescaped "quote""}', '```json\n{}\n```'):
+                p.write_text(raw)
+                self.assertNotEqual(subprocess.run(cmd+["merge",str(p),"--out",str(path/"bad.json")],capture_output=True).returncode,0)
+                self.assertFalse((path/"bad.json").exists())
+            p.write_text(json.dumps(a))
+            graph.write_text("null")
+            self.assertNotEqual(subprocess.run(cmd+["merge",str(p),"--out",str(path/"bad.json"),"--expected-baseline-graph",str(graph)],capture_output=True).returncode,0)
 
 
 if __name__=="__main__":
