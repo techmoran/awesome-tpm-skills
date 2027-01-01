@@ -1,0 +1,468 @@
+[
+  {
+    "schema_version": "1.0",
+    "program_id": "LUMEN",
+    "policy": {
+      "id": "lumen-v1",
+      "approvers": [
+        "program-lead"
+      ],
+      "schedule": {
+        "unit": "days",
+        "method": "relative_fs_zero_lag_unconstrained",
+        "origin": "relative-zero"
+      }
+    },
+    "period": {
+      "as_of": "2027-02-05",
+      "evidence": [
+        {
+          "id": "E1",
+          "observed_on": "2027-02-05",
+          "actor": "program-lead",
+          "source": "Synthetic LUMEN E1",
+          "summary": "Approved baseline graph A API contract (3), B integration (5) after A, C user guide (2) after A, D rehearsal (2) after B and C."
+        },
+        {
+          "id": "E2",
+          "observed_on": "2027-02-05",
+          "actor": "alex",
+          "source": "Synthetic LUMEN E2",
+          "summary": "Alex owns H1 API contract to integration-lead by Feb 12; approved versioned specification required by receiving lead."
+        },
+        {
+          "id": "E3",
+          "observed_on": "2027-02-05",
+          "actor": null,
+          "source": "Synthetic LUMEN E3",
+          "summary": "Release checklist says rehearsal needs security credentials; no task, owner, duration or approval."
+        },
+        {
+          "id": "E4",
+          "observed_on": "2027-02-05",
+          "actor": "program-lead",
+          "source": "Synthetic LUMEN E4",
+          "summary": "On track."
+        }
+      ],
+      "events": [
+        {
+          "id": "EV-TA",
+          "on": "2027-02-05",
+          "op": "task",
+          "evidence": [
+            "E1"
+          ],
+          "data": {
+            "task_id": "A",
+            "title": "API contract",
+            "duration": 3
+          }
+        },
+        {
+          "id": "EV-TB",
+          "on": "2027-02-05",
+          "op": "task",
+          "evidence": [
+            "E1"
+          ],
+          "data": {
+            "task_id": "B",
+            "title": "Integration",
+            "duration": 5
+          }
+        },
+        {
+          "id": "EV-TC",
+          "on": "2027-02-05",
+          "op": "task",
+          "evidence": [
+            "E1"
+          ],
+          "data": {
+            "task_id": "C",
+            "title": "User guide",
+            "duration": 2
+          }
+        },
+        {
+          "id": "EV-TD",
+          "on": "2027-02-05",
+          "op": "task",
+          "evidence": [
+            "E1"
+          ],
+          "data": {
+            "task_id": "D",
+            "title": "Rehearsal",
+            "duration": 2
+          }
+        },
+        {
+          "id": "EV-H1",
+          "on": "2027-02-05",
+          "op": "handoff",
+          "evidence": [
+            "E2"
+          ],
+          "data": {
+            "handoff_id": "H1",
+            "deliverable": "API specification",
+            "predecessor": "A",
+            "successor": "B",
+            "provider": "platform-lead",
+            "consumer": "integration-lead",
+            "owner": "alex",
+            "need_by": "2027-02-12",
+            "acceptance_criterion": "Approved versioned specification",
+            "state": "confirmed",
+            "question": null,
+            "target_role": null,
+            "requires_acceptance": true
+          }
+        },
+        {
+          "id": "EV-AC",
+          "on": "2027-02-05",
+          "op": "handoff",
+          "evidence": [
+            "E1"
+          ],
+          "data": {
+            "handoff_id": "AC",
+            "deliverable": "Schedule relationship A to C",
+            "predecessor": "A",
+            "successor": "C",
+            "provider": null,
+            "consumer": null,
+            "owner": null,
+            "need_by": null,
+            "acceptance_criterion": null,
+            "state": "confirmed",
+            "question": null,
+            "target_role": null,
+            "requires_acceptance": false
+          }
+        },
+        {
+          "id": "EV-BD",
+          "on": "2027-02-05",
+          "op": "handoff",
+          "evidence": [
+            "E1"
+          ],
+          "data": {
+            "handoff_id": "BD",
+            "deliverable": "Schedule relationship B to D",
+            "predecessor": "B",
+            "successor": "D",
+            "provider": null,
+            "consumer": null,
+            "owner": null,
+            "need_by": null,
+            "acceptance_criterion": null,
+            "state": "confirmed",
+            "question": null,
+            "target_role": null,
+            "requires_acceptance": false
+          }
+        },
+        {
+          "id": "EV-CD",
+          "on": "2027-02-05",
+          "op": "handoff",
+          "evidence": [
+            "E1"
+          ],
+          "data": {
+            "handoff_id": "CD",
+            "deliverable": "Schedule relationship C to D",
+            "predecessor": "C",
+            "successor": "D",
+            "provider": null,
+            "consumer": null,
+            "owner": null,
+            "need_by": null,
+            "acceptance_criterion": null,
+            "state": "confirmed",
+            "question": null,
+            "target_role": null,
+            "requires_acceptance": false
+          }
+        },
+        {
+          "id": "EV-G1",
+          "on": "2027-02-05",
+          "op": "handoff",
+          "evidence": [
+            "E3"
+          ],
+          "data": {
+            "handoff_id": "G1",
+            "deliverable": "Security credentials",
+            "predecessor": null,
+            "successor": "D",
+            "provider": null,
+            "consumer": null,
+            "owner": null,
+            "need_by": null,
+            "acceptance_criterion": null,
+            "state": "suspected",
+            "question": "What security credential task, owner, needed-by date and acceptance condition are required for rehearsal?",
+            "target_role": "security-lead",
+            "requires_acceptance": true
+          }
+        },
+        {
+          "id": "EV-BASE",
+          "on": "2027-02-05",
+          "op": "baseline",
+          "evidence": [
+            "E1"
+          ],
+          "data": {
+            "approver": "program-lead"
+          }
+        },
+        {
+          "id": "EV-STATUS1",
+          "on": "2027-02-05",
+          "op": "status",
+          "evidence": [
+            "E4"
+          ],
+          "data": {
+            "reported_status": "green",
+            "statement": "On track."
+          }
+        }
+      ]
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "program_id": "LUMEN",
+    "policy": {
+      "id": "lumen-v1",
+      "approvers": [
+        "program-lead"
+      ],
+      "schedule": {
+        "unit": "days",
+        "method": "relative_fs_zero_lag_unconstrained",
+        "origin": "relative-zero"
+      }
+    },
+    "period": {
+      "as_of": "2027-02-12",
+      "evidence": [
+        {
+          "id": "E5",
+          "observed_on": "2027-02-12",
+          "actor": "program-lead",
+          "source": "Synthetic LUMEN E5",
+          "summary": "B forecast 7 days, same scope and assumptions, no rebaseline."
+        },
+        {
+          "id": "E6",
+          "observed_on": "2027-02-12",
+          "actor": null,
+          "source": "Synthetic LUMEN E6",
+          "summary": "Summary names Blair H1 owner; on track; no transfer authorization or acknowledgment."
+        },
+        {
+          "id": "E7",
+          "observed_on": "2027-02-12",
+          "actor": "integration-lead",
+          "source": "Synthetic LUMEN E7",
+          "summary": "API contract not accepted as of Feb 12; no later handoff forecast."
+        },
+        {
+          "id": "E8",
+          "observed_on": "2027-02-12",
+          "actor": null,
+          "source": "Synthetic LUMEN E8",
+          "summary": "No security credential update."
+        }
+      ],
+      "events": [
+        {
+          "id": "EV-TB2",
+          "on": "2027-02-12",
+          "op": "task",
+          "evidence": [
+            "E5"
+          ],
+          "data": {
+            "task_id": "B",
+            "title": "Integration",
+            "duration": 7
+          }
+        },
+        {
+          "id": "EV-H1-OBS",
+          "on": "2027-02-12",
+          "op": "observe",
+          "evidence": [
+            "E6",
+            "E7"
+          ],
+          "data": {
+            "handoff_id": "H1",
+            "reported_owner": "blair",
+            "forecast_need_by": null,
+            "question": "Who approved the ownership change, and when will integration accept?",
+            "target_role": "program-lead"
+          }
+        },
+        {
+          "id": "EV-STATUS2",
+          "on": "2027-02-12",
+          "op": "status",
+          "evidence": [
+            "E6"
+          ],
+          "data": {
+            "reported_status": "green",
+            "statement": "On track."
+          }
+        }
+      ]
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "program_id": "LUMEN",
+    "policy": {
+      "id": "lumen-v1",
+      "approvers": [
+        "program-lead"
+      ],
+      "schedule": {
+        "unit": "days",
+        "method": "relative_fs_zero_lag_unconstrained",
+        "origin": "relative-zero"
+      }
+    },
+    "period": {
+      "as_of": "2027-02-19",
+      "evidence": [
+        {
+          "id": "E9",
+          "observed_on": "2027-02-16",
+          "actor": "program-lead",
+          "source": "Synthetic LUMEN E9",
+          "summary": "Signed decision: transfer H1 to Blair; original promise stays Feb 12."
+        },
+        {
+          "id": "E9ACK",
+          "observed_on": "2027-02-16",
+          "actor": "blair",
+          "source": "Synthetic LUMEN E9ACK",
+          "summary": "Acknowledged owning API specification delivery."
+        },
+        {
+          "id": "E10",
+          "observed_on": "2027-02-17",
+          "actor": "integration-lead",
+          "source": "Synthetic LUMEN E10",
+          "summary": "Accepted versioned specification Feb 17."
+        },
+        {
+          "id": "E11",
+          "observed_on": "2027-02-19",
+          "actor": "security-lead",
+          "source": "Synthetic LUMEN E11",
+          "summary": "Task S four days, no predecessor; S supplies credentials before D."
+        },
+        {
+          "id": "E11APP",
+          "observed_on": "2027-02-19",
+          "actor": "program-lead",
+          "source": "Synthetic LUMEN E11APP",
+          "summary": "Approve S to D forecast edge only; not baseline."
+        },
+        {
+          "id": "E12",
+          "observed_on": "2027-02-19",
+          "actor": "program-lead",
+          "source": "Synthetic LUMEN E12",
+          "summary": "B forecast remains 7 days; no other actual dates."
+        }
+      ],
+      "events": [
+        {
+          "id": "EV-H1-TRANSFER",
+          "on": "2027-02-16",
+          "op": "transfer",
+          "evidence": [
+            "E9",
+            "E9ACK"
+          ],
+          "data": {
+            "handoff_id": "H1",
+            "new_owner": "blair",
+            "approver": "program-lead"
+          }
+        },
+        {
+          "id": "EV-H1-ACCEPT",
+          "on": "2027-02-17",
+          "op": "accept",
+          "evidence": [
+            "E10"
+          ],
+          "data": {
+            "handoff_id": "H1",
+            "consumer": "integration-lead",
+            "accepted_on": "2027-02-17",
+            "result": "Accepted versioned specification"
+          }
+        },
+        {
+          "id": "EV-TS",
+          "on": "2027-02-19",
+          "op": "task",
+          "evidence": [
+            "E11"
+          ],
+          "data": {
+            "task_id": "S",
+            "title": "Security credentials",
+            "duration": 4
+          }
+        },
+        {
+          "id": "EV-G1-CONFIRM",
+          "on": "2027-02-19",
+          "op": "confirm",
+          "evidence": [
+            "E11",
+            "E11APP"
+          ],
+          "data": {
+            "handoff_id": "G1",
+            "predecessor": "S",
+            "successor": "D",
+            "provider": "security-lead",
+            "consumer": null,
+            "acceptance_criterion": null
+          }
+        },
+        {
+          "id": "EV-TB3",
+          "on": "2027-02-19",
+          "op": "task",
+          "evidence": [
+            "E12"
+          ],
+          "data": {
+            "task_id": "B",
+            "title": "Integration",
+            "duration": 7
+          }
+        }
+      ]
+    }
+  }
+]
