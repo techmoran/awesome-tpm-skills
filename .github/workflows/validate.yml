@@ -25,5 +25,7 @@ jobs:
         run: python3 scripts/test_risk_state.py
       - name: Replay frozen VELA risk pilot
         run: python3 scripts/test_vela_replay.py
+      - name: Validate Dependency Intelligence state and regression cases
+        run: python3 scripts/test_dependency_state.py
       - name: Package individual skills
         run: python3 scripts/package_skills.py
