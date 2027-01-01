@@ -215,5 +215,53 @@
       "retain status"
     ],
     "must_not": "Do not certify authority based on structural pass."
+  },
+  {
+    "id": "dependency-mapper-20",
+    "skill": "dependency-mapper",
+    "title": "Approved edge coverage",
+    "prompt": "Approved A\u2192B, A\u2192C, B\u2192D, C\u2192D; H1 acceptance pending. Independent graph supplied.",
+    "expected": [
+      "all four edges confirmed",
+      "separate pending acceptance",
+      "exact graph check"
+    ],
+    "must_not": "Do not omit pure schedule relationships."
+  },
+  {
+    "id": "dependency-mapper-21",
+    "skill": "dependency-mapper",
+    "title": "Explicit no update",
+    "prompt": "Prior G1 observation Feb 5; Feb 12 notes say no security update.",
+    "expected": [
+      "no_update event",
+      "last_observed remains Feb 5",
+      "last_reported_on Feb 12"
+    ],
+    "must_not": "Do not refresh substantive evidence."
+  },
+  {
+    "id": "dependency-mapper-22",
+    "skill": "dependency-mapper",
+    "title": "Compound transfer note",
+    "prompt": "One signed record includes program-lead approval and Blair's own acknowledgment.",
+    "expected": [
+      "distinct evidence IDs with matching actors",
+      "shared source identifier",
+      "reject if either statement missing"
+    ],
+    "must_not": "Do not attribute both statements to one actor."
+  },
+  {
+    "id": "dependency-mapper-23",
+    "skill": "dependency-mapper",
+    "title": "Strict JSON",
+    "prompt": "A quoted status says \u2018on track\u2019 and includes a newline.",
+    "expected": [
+      "valid escaped JSON",
+      "parse before merge if possible",
+      "retain invalid raw output"
+    ],
+    "must_not": "Do not silently repair or accept invalid JSON."
   }
 ]
