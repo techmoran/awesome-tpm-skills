@@ -1,6 +1,6 @@
 # Synthetic tests for proposed Dependency Intelligence
 
-Status: planned evaluation packets and expected outcomes. Not yet executed against the enhanced skill. All data below is fictional. Run the three main periods sequentially, returning each validated record as trusted prior state. Keep all raw agent proposals, even rejected ones. Use the same input and policy for comparability; a paired baseline is optional but needed before claiming improvement.
+Status: planned behavioral evaluation packets and expected outcomes. The three hand-authored proposals have been replayed offline; see [validation](dependency-intelligence-validation.md). No live model evaluation. All data below is fictional. Run the three main periods sequentially, returning each validated record as trusted prior state. Keep all raw agent proposals, even rejected ones. Use the same input and policy for comparability; a paired baseline is optional but needed before claiming improvement.
 
 ## Program LUMEN, three weekly periods
 
