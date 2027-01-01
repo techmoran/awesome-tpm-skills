@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased: v0.3.0 Dependency & Critical Path Intelligence
+
+- Retain the installation name `dependency-mapper`; add confirmed/suspected handoffs, dated promise and ownership conflict, explicit transfer and receiving acceptance, reported status review, and known-graph critical path.
+- Add versioned append-only record, deterministic replay and CLI, three fictional LUMEN proposals, 15 new behavioral fixtures (101 total), 14 offline regression tests and CI integration.
+- Document supported schedule limitations and proposed TPM as a Service roadmap. No new live model benchmark; frozen ATLAS and VELA remain unchanged.
+
 ## v0.2.0 — Program Risk Intelligence
 
 - Enhance the existing `program-risk-analyzer` installation with evidence-backed multi-period risk intelligence, escalation, residual exposure and documented risk acceptance.
