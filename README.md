@@ -6,7 +6,7 @@
 
 Turn scattered program information into decision-ready artifacts: leadership updates, risks, dependencies, capacity plans, readiness reviews and more. Built for technical program managers, engineering leaders, infrastructure teams and product operations.
 
-> **Experimental release (v0.2.0; v0.3.0 in development)** — independent open-source project. Not endorsed or certified by any employer or platform. All examples are synthetic.
+> **Experimental pre-release (v0.3.0)** — independent open-source project. Not endorsed or certified by any employer or platform. All examples are synthetic.
 
 ## Why this exists
 
@@ -14,7 +14,7 @@ TPMs spend time reconciling information, identifying dependencies and translatin
 
 ## Project direction
 
-The longer-term goal is to explore TPM as a Service: specialized skills working with a human TPM lead and a shared, evidence-backed program state. See the [proposed roadmap](docs/roadmap.md), [dependency intelligence design](docs/dependency-intelligence-design.md) and [planned synthetic scenarios](docs/dependency-intelligence-scenarios.md). The longer-term orchestration is a design proposal; the dependency implementation is a review candidate, with offline results reported separately.
+The longer-term goal is to explore TPM as a Service: specialized skills working with a human TPM lead and a shared, evidence-backed program state. See the [proposed roadmap](docs/roadmap.md), [dependency intelligence design](docs/dependency-intelligence-design.md) and [planned synthetic scenarios](docs/dependency-intelligence-scenarios.md). The longer-term orchestration is a design proposal; the dependency implementation is an experimental pre-release, with offline results reported separately.
 
 ## Benchmark
 
