@@ -1,3 +1,16 @@
+# v0.3.0 — Dependency & Critical Path Intelligence (experimental pre-release)
+
+December 31, 2026. This release enhances the existing `dependency-mapper` skill while retaining its installation name. Earlier release tags and frozen ATLAS and VELA benchmarks remain unchanged.
+
+- Confirmed, suspected and unknown dependencies; evidence-backed ownership, dated commitments, receiving-party acceptance, escalation questions and known-graph critical path.
+- Version 1.1 dependency record and standard-library Python assembler/validator. Independently supplied baseline and forecast graphs can be checked for exact task and edge coverage; explicit no-update notes preserve prior substantive observation; transfers require distinct approval and acknowledgment evidence. Invalid JSON is rejected, not silently repaired. Version 1.0 dependency records are not silently migrated.
+- Offline validation: 17 dependency regression methods, 2 frozen LUMEN replay methods, previous regression suites and all ten skill ZIP packaging checks passed. The collection includes 105 behavioral fixtures, not 105 executed model evaluations.
+- Frozen Gemini LUMEN v1.0 pilot: 1/3 first-attempt proposals accepted structurally, 0/3 semantic full passes. W2 used a curated W1 fallback; W3 failed. No uninterrupted autonomous chain, no retries, and no new live-model evaluation after the fixes. See [original results](benchmarks/lumen-pilot-v1/LUMEN_Pilot_Results.md) and [v1.1 offline checks](docs/dependency-intelligence-validation.md).
+
+This is experimental, not production-ready or a general model accuracy claim. Schedule arithmetic is restricted to relative, whole-unit finish-to-start zero-lag unconstrained graphs. Independent graph coverage requires operator-supplied source normalization; source truth, authority and semantic judgment remain subject to human review. No external action authorization. All examples are fictional.
+
+---
+
 # v0.2.0 — Program Risk Intelligence (experimental)
 
 This release enhances the existing `program-risk-analyzer` skill without changing its installation name. The v0.1.0 tag and frozen ATLAS benchmark remain unchanged.
