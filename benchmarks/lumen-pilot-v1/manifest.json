@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-31",
+  "skill_commit": "83df4a75559d7bf31094cce0f22f8056ebe2df32",
+  "model": "Gemini web guest Auto; exact version/settings not recorded",
+  "periods": 3,
+  "first_attempts": {
+    "accepted": 1,
+    "rejected": 2,
+    "retries": 0
+  },
+  "semantic_full_passes": 0,
+  "w2_seed": "curated W1 accepted fixture, not model output",
+  "w3_seed": "actual deterministic W2 accepted record; known semantic limitation",
+  "files": {
+    "w1-input.txt": "e7c103dddb4b6051d8b3df2b360b18a11d46f593a6ebad7c09e23929a77f782f",
+    "w1-response.txt": "d2b99b6860452db3e4854e2aaaf66ccaeb3752532daf0f27acbc8a77a5a5d41b",
+    "w1-curated-seed.json": "8c3aba193e4274339ff1244d10a3823274781ab56686143699215c84ac4e197c",
+    "w2-input.txt": "cafdae9feddc5ef73372673b468a9f2cd3e663e948fd3ed951ec7ca75726c44a",
+    "w2-response.txt": "b906f3f094f5988d94503d1946b26b5a6cc480b723a9b6ec59b35070632f485b",
+    "w2-accepted.json": "e8b3b60dc90a024feda7eebe5991c4db4e8f5ee7fa5a474e4e25332221456694",
+    "w3-input.txt": "b473078a77e85b82116c40ac98cad110772c388ef7725db86e2e1923c862b552",
+    "w3-response.txt": "40b12376f0e40ac76066fe6a1693e99315f750e6feb0422dbddde73bc6144d3d",
+    "LUMEN_Pilot_Results.md": "81db23ab2288c50f08c76743daba643d41ee621f1573c96461d9b483c15355ba"
+  }
+}
