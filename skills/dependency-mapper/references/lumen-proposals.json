@@ -1,6 +1,6 @@
 [
   {
-    "schema_version": "1.0",
+    "schema_version": "1.1",
     "program_id": "LUMEN",
     "policy": {
       "id": "lumen-v1",
@@ -103,6 +103,7 @@
           "on": "2027-02-05",
           "op": "handoff",
           "evidence": [
+            "E1",
             "E2"
           ],
           "data": {
@@ -240,7 +241,7 @@
     }
   },
   {
-    "schema_version": "1.0",
+    "schema_version": "1.1",
     "program_id": "LUMEN",
     "policy": {
       "id": "lumen-v1",
@@ -312,7 +313,19 @@
             "reported_owner": "blair",
             "forecast_need_by": null,
             "question": "Who approved the ownership change, and when will integration accept?",
-            "target_role": "program-lead"
+            "target_role": "program-lead",
+            "acceptance_observation": "not_accepted"
+          }
+        },
+        {
+          "id": "EV-G1-NOUPDATE",
+          "on": "2027-02-12",
+          "op": "no_update",
+          "evidence": [
+            "E8"
+          ],
+          "data": {
+            "handoff_id": "G1"
           }
         },
         {
@@ -331,7 +344,7 @@
     }
   },
   {
-    "schema_version": "1.0",
+    "schema_version": "1.1",
     "program_id": "LUMEN",
     "policy": {
       "id": "lumen-v1",
@@ -402,7 +415,9 @@
           "data": {
             "handoff_id": "H1",
             "new_owner": "blair",
-            "approver": "program-lead"
+            "approver": "program-lead",
+            "approval_evidence": "E9",
+            "acknowledgment_evidence": "E9ACK"
           }
         },
         {
