@@ -1,6 +1,6 @@
 # Dependency & Critical Path Intelligence — proposed v0.3.0 design
 
-Status: design for review, not implemented or benchmarked. Retain the installation name `dependency-mapper` for portability. This extends the existing simple critical path workflow, rather than replacing it. See [synthetic evaluation scenarios](dependency-intelligence-scenarios.md).
+Status: implementation review candidate; deterministic offline results are documented in [validation](dependency-intelligence-validation.md). No live model benchmark. Retain the installation name `dependency-mapper` for portability. This extends the existing simple critical path workflow, rather than replacing it. See [synthetic evaluation scenarios](dependency-intelligence-scenarios.md).
 
 ## What the enhanced skill should do
 
@@ -27,7 +27,7 @@ The prior record must come from trusted storage. Proposals contain only new evid
 
 ## Supported schedule calculation for first implementation
 
-Use a directed acyclic graph with nonnegative durations in a shared unit, finish-to-start relationships, zero lag, a common relative origin, no resource limits, no calendar or external date constraints. The graph uses confirmed edges only. A forward and backward pass computes ES/EF/LS/LF/slack. Zero-slack edges must connect zero-slack tasks and be tight (predecessor EF equals successor ES). Report the critical subgraph with ties, not an arbitrary single path. Avoid enumerating exponentially many paths; provide the subgraph and examples only if useful.
+Use a directed acyclic graph with nonnegative whole durations in a shared unit, finish-to-start relationships, zero lag, a common relative origin, no resource limits, no calendar or external date constraints. The graph uses confirmed edges only. A forward and backward pass computes ES/EF/LS/LF/slack. Zero-slack edges must connect zero-slack tasks and be tight (predecessor EF equals successor ES). Report the critical subgraph with ties, not an arbitrary single path. Avoid enumerating exponentially many paths; provide the subgraph and examples only if useful.
 
 If unknown edges may change the critical path, label the result as conditional on the known graph, not a validated program-wide prediction. If required durations/references are missing or the known graph is cyclic, withhold unsupported exact results. Relative duration is not a calendar date. Quantify baseline-to-forecast deltas only when scope, units, method and comparison origin are compatible. Never infer probability or criticality from reachability alone.
 
