@@ -18,7 +18,7 @@ The longer-term goal is to explore TPM as a Service: specialized skills working 
 
 ## Benchmark
 
-In one paired synthetic Gemini scenario, the flagship v1.2 workflow with the skill accepted 3/3 proposals on the first attempt, versus 2/3 for the same workflow without the skill. The rejected proposal and original files are retained. See the [frozen benchmark](benchmarks/atlas-v12/BENCHMARK_RESULTS.md) and [release notes](RELEASE_NOTES.md). The risk pilot below has a different, narrower evaluation design. The dependency workflow has offline regression results only; no new model evaluation has been performed.
+In one paired synthetic Gemini scenario, the flagship v1.2 workflow with the skill accepted 3/3 proposals on the first attempt, versus 2/3 for the same workflow without the skill. The rejected proposal and original files are retained. See the [frozen benchmark](benchmarks/atlas-v12/BENCHMARK_RESULTS.md) and [release notes](RELEASE_NOTES.md). The risk pilot below has a different, narrower evaluation design. The dependency workflow has one [frozen Gemini pilot](benchmarks/lumen-pilot-v1/LUMEN_Pilot_Results.md): 1/3 first-attempt proposals accepted, 0/3 fully correct on semantic review. Subsequent fixes have offline regression results only.
 
 ## Skill catalog
 
@@ -39,7 +39,7 @@ The flagship skill includes a [versioned portable status record](skills/executiv
 
 The enhanced Program Risk Intelligence skill (installation name `program-risk-analyzer`) adds a [portable risk record](skills/program-risk-analyzer/references/risk-record.md) and [NOVA synthetic walkthrough](skills/program-risk-analyzer/references/example.md). See [offline regression results](docs/risk-intelligence-validation.md). A small [VELA Gemini pilot](benchmarks/vela-risk-v1/BENCHMARK_RESULTS.md) accepted 3/3 sequential first-attempt proposals; no control arm or independent repeats.
 
-The enhanced Dependency Intelligence skill (installation name `dependency-mapper`) adds a [portable record](skills/dependency-mapper/references/dependency-record.md), [LUMEN synthetic walkthrough](skills/dependency-mapper/references/example.md) and [offline validation results](docs/dependency-intelligence-validation.md). It has no live model benchmark yet.
+The enhanced Dependency Intelligence skill (installation name `dependency-mapper`) adds a [portable record](skills/dependency-mapper/references/dependency-record.md), [LUMEN synthetic walkthrough](skills/dependency-mapper/references/example.md) and [offline validation results](docs/dependency-intelligence-validation.md). See the [original pilot archive](benchmarks/lumen-pilot-v1/README.md) for observed failures and reproduction. The v1.1 fixes have not been re-evaluated against a live model.
 
 ## Quick start
 
@@ -77,6 +77,7 @@ python3 scripts/test_frozen_benchmark.py
 python3 scripts/test_risk_state.py
 python3 scripts/test_vela_replay.py
 python3 scripts/test_dependency_state.py
+python3 scripts/test_lumen_replay.py
 python3 scripts/package_skills.py
 ```
 
