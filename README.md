@@ -6,7 +6,7 @@
 
 Turn scattered program information into decision-ready artifacts: leadership updates, risks, dependencies, capacity plans, readiness reviews and more. Built for technical program managers, engineering leaders, infrastructure teams and product operations.
 
-> **Experimental release (v0.2.0)** — independent open-source project. Not endorsed or certified by any employer or platform. All examples are synthetic.
+> **Experimental release (v0.2.0; v0.3.0 in development)** — independent open-source project. Not endorsed or certified by any employer or platform. All examples are synthetic.
 
 ## Why this exists
 
@@ -14,11 +14,11 @@ TPMs spend time reconciling information, identifying dependencies and translatin
 
 ## Project direction
 
-The longer-term goal is to explore TPM as a Service: specialized skills working with a human TPM lead and a shared, evidence-backed program state. See the [proposed roadmap](docs/roadmap.md), [dependency intelligence design](docs/dependency-intelligence-design.md) and [planned synthetic scenarios](docs/dependency-intelligence-scenarios.md). These are design proposals, not implemented features or test results.
+The longer-term goal is to explore TPM as a Service: specialized skills working with a human TPM lead and a shared, evidence-backed program state. See the [proposed roadmap](docs/roadmap.md), [dependency intelligence design](docs/dependency-intelligence-design.md) and [planned synthetic scenarios](docs/dependency-intelligence-scenarios.md). The longer-term orchestration is a design proposal; the dependency implementation is a review candidate, with offline results reported separately.
 
 ## Benchmark
 
-In one paired synthetic Gemini scenario, the flagship v1.2 workflow with the skill accepted 3/3 proposals on the first attempt, versus 2/3 for the same workflow without the skill. The rejected proposal and original files are retained. See the [frozen benchmark](benchmarks/atlas-v12/BENCHMARK_RESULTS.md) and [release notes](RELEASE_NOTES.md). The risk pilot below has a different, narrower evaluation design; the other eight skills have not received equivalent multi-period evaluation.
+In one paired synthetic Gemini scenario, the flagship v1.2 workflow with the skill accepted 3/3 proposals on the first attempt, versus 2/3 for the same workflow without the skill. The rejected proposal and original files are retained. See the [frozen benchmark](benchmarks/atlas-v12/BENCHMARK_RESULTS.md) and [release notes](RELEASE_NOTES.md). The risk pilot below has a different, narrower evaluation design. The dependency workflow has offline regression results only; no new model evaluation has been performed.
 
 ## Skill catalog
 
@@ -27,7 +27,7 @@ In one paired synthetic Gemini scenario, the flagship v1.2 workflow with the ski
 | <img src="assets/branding/icon-executive-program-intelligence.svg" alt="" width="28"> [Executive Program Intelligence](skills/executive-program-intelligence/SKILL.md) | Executive brief, comparative KPIs, commitment tracking, decision options, recovery scenarios, escalation triggers and portable status record |
 | <img src="assets/branding/icon-program-risk-analyzer.svg" alt="" width="28"> [Program Risk Intelligence](skills/program-risk-analyzer/SKILL.md) | Prioritized RAID log, risk lifecycle, mitigation and residual exposure, dependency cascades, escalation and portable risk record |
 | <img src="assets/branding/icon-capacity-planning.svg" alt="" width="28"> [Capacity planning](skills/capacity-planning/SKILL.md) | Demand/supply scenarios, headroom and shortage analysis |
-| <img src="assets/branding/icon-dependency-mapper.svg" alt="" width="28"> [Dependency and critical path mapper](skills/dependency-mapper/SKILL.md) | Dependency graph, critical path and slack |
+| <img src="assets/branding/icon-dependency-mapper.svg" alt="" width="28"> [Dependency & Critical Path Intelligence](skills/dependency-mapper/SKILL.md) | Confirmed/suspected handoffs, ownership conflict, schedule exposure, portable dependency record |
 | <img src="assets/branding/icon-incident-postmortem.svg" alt="" width="28"> [Incident postmortem](skills/incident-postmortem/SKILL.md) | Blameless timeline, impact and corrective actions |
 | <img src="assets/branding/icon-launch-readiness-review.svg" alt="" width="28"> [Launch readiness review](skills/launch-readiness-review/SKILL.md) | Gate evidence matrix and go/no-go recommendation |
 | <img src="assets/branding/icon-meeting-to-action.svg" alt="" width="28"> [Meeting to action](skills/meeting-to-action/SKILL.md) | Decisions, commitments and unresolved questions |
@@ -38,6 +38,8 @@ In one paired synthetic Gemini scenario, the flagship v1.2 workflow with the ski
 The flagship skill includes a [versioned portable status record](skills/executive-program-intelligence/references/status-record.md), a JSON Schema, [v1.1 governance and handoff contract](skills/executive-program-intelligence/references/status-record-v1.1.md), [v1.2 deterministic assembly workflow](skills/executive-program-intelligence/references/status-record-v1.2.md), worked example and [recovery decision walkthrough](skills/executive-program-intelligence/references/recovery-decision-example.md). The former `executive-status-report` name is replaced by `executive-program-intelligence`; if you installed the old review candidate, remove its old directory before installing the new one.
 
 The enhanced Program Risk Intelligence skill (installation name `program-risk-analyzer`) adds a [portable risk record](skills/program-risk-analyzer/references/risk-record.md) and [NOVA synthetic walkthrough](skills/program-risk-analyzer/references/example.md). See [offline regression results](docs/risk-intelligence-validation.md). A small [VELA Gemini pilot](benchmarks/vela-risk-v1/BENCHMARK_RESULTS.md) accepted 3/3 sequential first-attempt proposals; no control arm or independent repeats.
+
+The enhanced Dependency Intelligence skill (installation name `dependency-mapper`) adds a [portable record](skills/dependency-mapper/references/dependency-record.md), [LUMEN synthetic walkthrough](skills/dependency-mapper/references/example.md) and [offline validation results](docs/dependency-intelligence-validation.md). It has no live model benchmark yet.
 
 ## Quick start
 
@@ -74,6 +76,7 @@ python3 scripts/test_state_merge.py
 python3 scripts/test_frozen_benchmark.py
 python3 scripts/test_risk_state.py
 python3 scripts/test_vela_replay.py
+python3 scripts/test_dependency_state.py
 python3 scripts/package_skills.py
 ```
 
