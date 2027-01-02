@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.5.0 — Program Data Integrity (experimental pre-release)
+
+- Read-only shared normalized dependency intake with explicit source coverage, missing versus unverified tracking, conflicts, freshness and evidence references.
+- Synthetic HARBOR snapshot, expected report, deterministic CLI and offline regression tests. No live source integrations.
+- Add a public improvement backlog of 23 proposed improvements with version targets, acceptance criteria and contribution opportunities.
+- HARBOR downstream pilot: Gemini first response 7/10 and user-supplied Claude response 9/10 on the frozen rubric. Both missed the explicit provisional-only requirement; Gemini also confused unverified with absence. Claude overstated acceptable-source requirements (additional semantic observation). No comparative reliability claim.
+
 ## v0.4.0 — Persistent Commitment Intelligence (experimental pre-release)
 
 - Add the standalone eleventh skill, independent append-only record and CLI, distinct requests/promises, ownership and date changes, explicit authorized transfers/revisions, delivery claims versus receiving acceptance, and original/current due outcomes.

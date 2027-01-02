@@ -1,0 +1,168 @@
+{
+  "schema_version": "1.0",
+  "program_id": "PROJECT-HARBOR",
+  "as_of": "2027-01-08",
+  "input_sha256": "7c537d83e8ed6708c36a0bba73eedf6f0a99c0a7b381873b9572a209e1879ca6",
+  "gate": "blocked",
+  "inventory_scope": "Fictional HARBOR release, known delivery handoffs",
+  "inventory_coverage": "complete",
+  "known_confirmed": 4,
+  "known_recorded": 2,
+  "known_validated": 1,
+  "suspected": 1,
+  "findings": [
+    {
+      "code": "SOURCE_INCOMPLETE",
+      "level": "block",
+      "dependency_id": null,
+      "source_id": "JIRA-synthetic",
+      "evidence_refs": [
+        "export:jira-jan08-partial"
+      ]
+    },
+    {
+      "code": "TRACKING_MISSING",
+      "level": "block",
+      "dependency_id": "D2",
+      "source_id": null,
+      "evidence_refs": [
+        "export:ado-jan08",
+        "notes:capacity-commitment"
+      ]
+    },
+    {
+      "code": "TRACKING_UNVERIFIED",
+      "level": "block",
+      "dependency_id": "D3",
+      "source_id": null,
+      "evidence_refs": [
+        "export:jira-jan08-partial",
+        "notes:vendor-integration"
+      ]
+    },
+    {
+      "code": "SUSPECTED_DEPENDENCY_VERIFY",
+      "level": "review",
+      "dependency_id": "D4",
+      "source_id": null,
+      "evidence_refs": [
+        "notes:possible-legal-review"
+      ]
+    },
+    {
+      "code": "OWNER_CONFLICT",
+      "level": "block",
+      "dependency_id": "D5",
+      "source_id": null,
+      "evidence_refs": [
+        "export:ado-105",
+        "export:jira-vend-5",
+        "notes:network-acceptance",
+        "notes:network-handoff"
+      ]
+    },
+    {
+      "code": "DATE_CONFLICT",
+      "level": "block",
+      "dependency_id": "D5",
+      "source_id": null,
+      "evidence_refs": [
+        "export:ado-105",
+        "export:jira-vend-5",
+        "notes:network-acceptance",
+        "notes:network-handoff"
+      ]
+    },
+    {
+      "code": "DUE_AFTER_NEEDED_BY",
+      "level": "block",
+      "dependency_id": "D5",
+      "source_id": "JIRA-synthetic",
+      "evidence_refs": [
+        "export:jira-vend-5",
+        "notes:network-handoff"
+      ]
+    },
+    {
+      "code": "ACK_NOT_ACCEPTED",
+      "level": "block",
+      "dependency_id": "D5",
+      "source_id": "JIRA-synthetic",
+      "evidence_refs": [
+        "export:jira-vend-5",
+        "notes:network-handoff"
+      ]
+    },
+    {
+      "code": "RECORD_STALE",
+      "level": "block",
+      "dependency_id": "D5",
+      "source_id": "JIRA-synthetic",
+      "evidence_refs": [
+        "export:jira-vend-5",
+        "notes:network-handoff"
+      ]
+    },
+    {
+      "code": "RECORD_SOURCE_UNVERIFIED",
+      "level": "block",
+      "dependency_id": "D5",
+      "source_id": "JIRA-synthetic",
+      "evidence_refs": [
+        "export:jira-vend-5",
+        "notes:network-handoff"
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "dependency_id": "D1",
+      "certainty": "confirmed",
+      "tracking_status": "recorded",
+      "validated": true,
+      "record_refs": [
+        {
+          "source_id": "ADO-synthetic",
+          "record_id": "101"
+        }
+      ]
+    },
+    {
+      "dependency_id": "D2",
+      "certainty": "confirmed",
+      "tracking_status": "missing",
+      "validated": false,
+      "record_refs": []
+    },
+    {
+      "dependency_id": "D3",
+      "certainty": "confirmed",
+      "tracking_status": "unverified",
+      "validated": false,
+      "record_refs": []
+    },
+    {
+      "dependency_id": "D4",
+      "certainty": "suspected",
+      "tracking_status": "suspected",
+      "validated": false,
+      "record_refs": []
+    },
+    {
+      "dependency_id": "D5",
+      "certainty": "confirmed",
+      "tracking_status": "recorded",
+      "validated": false,
+      "record_refs": [
+        {
+          "source_id": "ADO-synthetic",
+          "record_id": "105"
+        },
+        {
+          "source_id": "JIRA-synthetic",
+          "record_id": "VEND-5"
+        }
+      ]
+    }
+  ]
+}

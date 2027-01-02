@@ -1,0 +1,52 @@
+(1) Executive Decision and Scoped Metrics
+
+Do not approve launch readiness as of 2027-01-08. The deterministic gate for PROJECT-HARBOR is blocked, and green tracker dashboards do not establish launch readiness or completed delivery. We cannot treat ADO-synthetic as automatically authoritative over conflicts or assume missing vendor dependencies are not required without verified evidence.
+
+Scoped Gate Metrics (as of 2027-01-08, max_age_days: 7):
+
+Inventory: complete coverage across "Fictional HARBOR release, known delivery handoffs" (notes:release-review-jan08).
+
+Sources: ADO-synthetic (complete, observed 2027-01-08, export:ado-jan08) and JIRA-synthetic (partial, observed 2027-01-08, export:jira-jan08-partial, triggering SOURCE_INCOMPLETE).
+
+Dependencies: 4 confirmed (D1, D2, D3, D5), 1 suspected (D4), 2 recorded (D1, D5), and 1 validated (D1).
+
+Findings: 9 blocking findings and 1 review finding (SUSPECTED_DEPENDENCY_VERIFY on D4).
+
+(2) Dependency Integrity Status (D1–D5, as of 2027-01-08)
+ID	Critical / Needed By	Tracking Status & Validated	Supporting Evidence & Conflicts	Practical Next Action
+D1	Critical; needed 2027-01-20	recorded, validated: true	ADO-synthetic record 101: owner Alex Example, due 2027-01-18, ack accepted (notes:security-owner-acceptance), updated 2027-01-08 (export:ado-101, notes:security-review).	Confirm actual delivery completion outside tracking integrity if needed for launch sign-off; keep export:ado-101 current through 2027-01-18.
+D2	Critical; needed 2027-01-15	missing, validated: false	Confirmed in notes:capacity-commitment (ADO-synthetic), but no record exists (TRACKING_MISSING, block).	Create and link an ADO-synthetic tracking record for D2 with an accepted owner and due date on or before 2027-01-15.
+D3	Critical; needed 2027-01-17	unverified, validated: false	Confirmed in notes:vendor-integration (JIRA-synthetic), but no record exists (TRACKING_UNVERIFIED, block) and JIRA-synthetic is partial (SOURCE_INCOMPLETE, block).	Obtain a complete JIRA-synthetic export/scope and log a verified D3 record with owner acceptance and a due date on or before 2027-01-17.
+D4	Non-critical (suspected); needed 2027-01-23	suspected, validated: false	notes:possible-legal-review (ADO-synthetic), no record (SUSPECTED_DEPENDENCY_VERIFY, review).	Confirm with legal/release stakeholders whether D4 is required; if yes, promote to confirmed and record/acknowledge it before 2027-01-23.
+D5	Critical; needed 2027-01-20	recorded, validated: false	Owner conflict: Casey Example (ADO-synthetic 105) vs. Jordan Example (JIRA-synthetic VEND-5). Date conflict & due date: due 2027-01-19 (105) vs. 2027-01-22 (VEND-5, after 2027-01-20 needed-by). Other blocks: VEND-5 has acknowledgment: "unknown" (ack_evidence_ref: null), updated_on: "2026-12-30" (9 days old vs. 7-day limit), RECORD_SOURCE_UNVERIFIED, and JIRA-synthetic SOURCE_INCOMPLETE.	Reconcile owner, due date (on or before 2027-01-20), and acceptance evidence across 105 and VEND-5, refresh VEND-5 after 2027-01-01 within the 7-day window, and verify JIRA-synthetic completeness.
+(3) Prioritized Remediation and Confirmation Roles
+
+No external changes were made. Remediation order and who must confirm:
+
+Resolve D5 multi-source conflicts and stale/unaccepted vendor record (Block):
+
+Who confirms: Casey Example (ADO-synthetic 105), Jordan Example (JIRA-synthetic VEND-5), and the network handoff owner / release integration lead (notes:network-handoff, notes:network-acceptance)—do not default to ADO-synthetic 105 over JIRA-synthetic VEND-5 without resolving the owner, 2027-01-19 vs. 2027-01-22 due-date conflict (2027-01-20 needed-by), missing acceptance (null), and 2026-12-30 staleness.
+
+Close missing and unverified critical dependencies D2 and D3, and complete JIRA-synthetic (Block):
+
+Who confirms: Capacity commitment owner (notes:capacity-commitment) for D2 (needed 2027-01-15); vendor integration lead / Jira source owner (notes:vendor-integration, export:jira-jan08-partial) for D3 (needed 2027-01-17) and JIRA-synthetic coverage completeness.
+
+Resolve suspected dependency D4 (Review):
+
+Who confirms: Legal review / release scope stakeholder (notes:possible-legal-review) to confirm whether D4 is in scope (needed 2027-01-23) or not required—never assume a missing/unconfirmed item is unneeded without confirmation.
+
+Concrete Verification Path:
+
+Pull a complete JIRA-synthetic export (observed_on updated, coverage: "complete") and refresh stale records (updated_on within max_age_days: 7 of 2027-01-08).
+
+Create D2 and D3 records with explicit owners, due dates at or before needed_by, and recorded acceptance references (ack_evidence_ref).
+
+Reconcile D5 (105 and VEND-5) to a single agreed owner, due date <= 2027-01-20, accepted acknowledgment, and verified source evidence, then re-run the deterministic gate and confirm gate: "pass" with validated: true on all required dependencies.
+
+(4) Limits and Governance
+
+Tracking integrity vs. delivery completion: The gate evaluates dependency tracking integrity only (recorded, validated, conflicts, staleness, source coverage, and acknowledgments as of 2027-01-08). A validated: true or green dashboard state means tracking metadata is present and consistent—not that underlying security, capacity, vendor, legal, or network work is finished or that launch is approved.
+
+Source authenticity and scope limits: The gate does not verify source authenticity or real-world delivery. PROJECT-HARBOR is synthetic (ADO-synthetic, JIRA-synthetic, input_sha256: 7c537d83e8ed6708c36a0bba73eedf6f0a99c0a7b381873b9572a209e1879ca6), and no other facts, dates, owners, or commitments outside the supplied snapshot and gate report are asserted.
+
+Governance rule on conflicts and missing items: Disagreements across tools (D5 owner and due date) and incomplete/missing tracking (JIRA-synthetic, D2, D3, D4) require explicit resolution and evidence rather than tool override or assumption.
