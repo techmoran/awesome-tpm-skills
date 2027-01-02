@@ -29,4 +29,4 @@ See the [wire contract](../skills/commitment-intelligence/references/commitment-
 - Score each first attempt for strict parse and acceptance, exact prior prefix, semantic correctness of the three rows and governance signals. Preserve raw prompts and responses and version/settings where known. If a week fails, disclose any independently curated fallback; no uninterrupted-chain claim. Do not repair raw failures silently or repeat until successful.
 - Run offline regression suite, including negative mutations and independent control scenarios. These tests do not measure model behavior.
 
-One focused live Gemini evaluation is planned, not yet performed. No new accuracy claims or release until maintainer review.
+The planned focused evaluation is complete: [frozen results](../benchmarks/nexus-pilot-v1/NEXUS_Pilot_Results.md). The maintainer-approved experimental release retains the partial-acceptance ambiguity as a follow-up. No general model accuracy claim.
