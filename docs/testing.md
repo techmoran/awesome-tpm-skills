@@ -45,3 +45,5 @@ Run `python3 scripts/test_commitment_state.py` from the repository root. This re
 ## Program Data Integrity (v0.5.0 review candidate)
 
 Run `python3 scripts/test_program_data_integrity.py`. The fictional HARBOR fixture and expected report test complete versus partial coverage, confirmed versus suspected handoffs, cross-source conflicts, missing fields, stale evidence, explicit acknowledgment, date alignment and fail-closed malformed input. The 23 unittest methods include 15 malformed mutations. This validates deterministic checks only; no source connection, model invocation or real-world completeness claim. See [engine contract](program-data-integrity.md).
+
+The [HARBOR downstream pilot](../benchmarks/harbor-pilot-v1/README.md) is distinct from these offline checks. It evaluates interpretation of a supplied deterministic report, not independent discovery. Gemini has one scored first response; Claude has not yet run.
