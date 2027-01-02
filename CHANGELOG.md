@@ -3,7 +3,9 @@
 ## Unreleased: v0.5.0 Program Data Integrity
 
 - Read-only shared normalized dependency intake with explicit source coverage, missing versus unverified tracking, conflicts, freshness and evidence references.
-- Synthetic HARBOR snapshot, expected report, deterministic CLI and offline regression tests. No live source integrations or new model results.
+- Synthetic HARBOR snapshot, expected report, deterministic CLI and offline regression tests. No live source integrations.
+- Add a public improvement backlog with proposed version targets and acceptance criteria.
+- Interim HARBOR downstream pilot: Gemini first response scored 7/10 on the predeclared rubric, including a critical failure to preserve unverified versus missing in prose. Claude pending sign-in; no comparative claim.
 
 ## v0.4.0 — Persistent Commitment Intelligence (experimental pre-release)
 
