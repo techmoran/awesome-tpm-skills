@@ -13,7 +13,7 @@ Small product teams and startups often have a TPM lead but limited capacity for 
 | v0.1.0 | Executive Program Intelligence | Frozen ATLAS benchmark and tagged baseline |
 | v0.2.0 | Program Risk Intelligence | Frozen VELA pilot, offline replay, maintainer-approved release |
 | v0.3.0 | Dependency & Critical Path Intelligence | Distinguish confirmed and suspected handoffs; replay dependency state and supported schedule calculations |
-| v0.4.0 | Commitment Intelligence | Dated promise and owner ledger, explicit transfers, unresolved ownership conflicts |
+| v0.4.0 | [Commitment Intelligence](commitment-intelligence-design.md) | Dated promise and owner ledger, explicit transfers/revisions, distinct delivery and receiving acceptance, unresolved conflicts |
 | v0.5.0 | Shared Program State | Cross-skill stable identifiers, versioned contracts, evidence provenance and conflict resolution |
 | v0.6.0 | TPM Orchestrator | Combine skill proposals in a synthetic multi-period workflow without overriding trusted state |
 | v1.0.0 | TPM as a Service prototype | Human-reviewed integrated prototype; scope and pilot criteria to be agreed based on evidence |

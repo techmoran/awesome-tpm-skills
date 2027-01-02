@@ -6,7 +6,7 @@
 
 Turn scattered program information into decision-ready artifacts: leadership updates, risks, dependencies, capacity plans, readiness reviews and more. Built for technical program managers, engineering leaders, infrastructure teams and product operations.
 
-> **Experimental pre-release (v0.3.0)** — independent open-source project. Not endorsed or certified by any employer or platform. All examples are synthetic.
+> **Experimental pre-release (v0.4.0)** — independent open-source project. Not endorsed or certified by any employer or platform. All examples are synthetic.
 
 ## Why this exists
 
@@ -26,6 +26,7 @@ In one paired synthetic Gemini scenario, the flagship v1.2 workflow with the ski
 | --- | --- |
 | <img src="assets/branding/icon-executive-program-intelligence.svg" alt="" width="28"> [Executive Program Intelligence](skills/executive-program-intelligence/SKILL.md) | Executive brief, comparative KPIs, commitment tracking, decision options, recovery scenarios, escalation triggers and portable status record |
 | <img src="assets/branding/icon-program-risk-analyzer.svg" alt="" width="28"> [Program Risk Intelligence](skills/program-risk-analyzer/SKILL.md) | Prioritized RAID log, risk lifecycle, mitigation and residual exposure, dependency cascades, escalation and portable risk record |
+| [Persistent Commitment Intelligence](skills/commitment-intelligence/SKILL.md) | Dated promises, ownership/date conflicts, explicit approvals, delivery and receiving acceptance, portable commitment ledger |
 | <img src="assets/branding/icon-capacity-planning.svg" alt="" width="28"> [Capacity planning](skills/capacity-planning/SKILL.md) | Demand/supply scenarios, headroom and shortage analysis |
 | <img src="assets/branding/icon-dependency-mapper.svg" alt="" width="28"> [Dependency & Critical Path Intelligence](skills/dependency-mapper/SKILL.md) | Confirmed/suspected handoffs, ownership conflict, schedule exposure, portable dependency record |
 | <img src="assets/branding/icon-incident-postmortem.svg" alt="" width="28"> [Incident postmortem](skills/incident-postmortem/SKILL.md) | Blameless timeline, impact and corrective actions |
@@ -40,6 +41,8 @@ The flagship skill includes a [versioned portable status record](skills/executiv
 The enhanced Program Risk Intelligence skill (installation name `program-risk-analyzer`) adds a [portable risk record](skills/program-risk-analyzer/references/risk-record.md) and [NOVA synthetic walkthrough](skills/program-risk-analyzer/references/example.md). See [offline regression results](docs/risk-intelligence-validation.md). A small [VELA Gemini pilot](benchmarks/vela-risk-v1/BENCHMARK_RESULTS.md) accepted 3/3 sequential first-attempt proposals; no control arm or independent repeats.
 
 The enhanced Dependency Intelligence skill (installation name `dependency-mapper`) adds a [portable record](skills/dependency-mapper/references/dependency-record.md), [LUMEN synthetic walkthrough](skills/dependency-mapper/references/example.md) and [offline validation results](docs/dependency-intelligence-validation.md). See the [original pilot archive](benchmarks/lumen-pilot-v1/README.md) for observed failures and reproduction. The v1.1 fixes have not been re-evaluated against a live model.
+
+The standalone Commitment Intelligence skill adds a [portable ledger](skills/commitment-intelligence/references/commitment-record.md), [NEXUS walkthrough](skills/commitment-intelligence/references/example.md), [design](docs/commitment-intelligence-design.md) and [offline validation](docs/commitment-intelligence-validation.md). The [frozen NEXUS Gemini pilot](benchmarks/nexus-pilot-v1/README.md) accepted 3/3 first-attempt final JSON proposals and met all three planned scenario checks; conservative semantic review found 2 full passes and 1 partial (draft receipt versus explicit partial acceptance). No evaluator retries or fallback. This was one synthetic conversation, not proof of model reliability.
 
 ## Quick start
 
@@ -56,7 +59,7 @@ See [platform compatibility](docs/compatibility.md) for exact instructions and l
 ## Repository layout
 
 ```
-skills/                     Ten portable skill directories
+skills/                     Eleven portable skill directories
   <skill>/SKILL.md           Agent workflow and output contract
   <skill>/references/        Synthetic worked example
 tests/                       Behavioral fixtures for each skill
@@ -78,6 +81,8 @@ python3 scripts/test_risk_state.py
 python3 scripts/test_vela_replay.py
 python3 scripts/test_dependency_state.py
 python3 scripts/test_lumen_replay.py
+python3 scripts/test_commitment_state.py
+python3 benchmarks/nexus-pilot-v1/replay_nexus.py
 python3 scripts/package_skills.py
 ```
 

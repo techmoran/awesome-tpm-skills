@@ -1,0 +1,69 @@
+{
+  "date": "2027-01-01",
+  "skill_commit": "8e541fd31b179ba77b924d11b15f6b7ee17bea2d",
+  "model": "Gemini web, signed out, Auto, exact model version/settings unrecorded",
+  "first_attempt_final_answers": {
+    "accepted": 3,
+    "rejected": 0,
+    "evaluator_retries": 0,
+    "fallbacks": 0
+  },
+  "planned_scenario_passes": 3,
+  "conservative_semantic_full_passes": 2,
+  "conservative_semantic_partial_passes": 1,
+  "browser_captures": {
+    "w1-input.txt": {
+      "length": 10311,
+      "fnv1a": "9c37e636"
+    },
+    "w2-input.txt": {
+      "length": 4725,
+      "fnv1a": "06a6a645"
+    },
+    "w3-input.txt": {
+      "length": 5743,
+      "fnv1a": "c05fa491"
+    },
+    "w1-response.txt": {
+      "length": 1553,
+      "fnv1a": "aa23bc17"
+    },
+    "w2-response.txt": {
+      "length": 778,
+      "fnv1a": "a6f7803f"
+    },
+    "w3-response.txt": {
+      "length": 2323,
+      "fnv1a": "bd3953cf"
+    },
+    "w1-full-copy.txt": {
+      "length": 8556,
+      "fnv1a": "e2b79510"
+    },
+    "w2-full-copy.txt": {
+      "length": 3161,
+      "fnv1a": "6e544016"
+    },
+    "w3-full-copy.txt": {
+      "length": 9170,
+      "fnv1a": "ac41c157"
+    }
+  },
+  "files": {
+    "NEXUS_Pilot_Results.md": "bb63b85a5d8aaaf754550c8d3a047ca74860536a90b34503a2c98326aa936740",
+    "commitment_state_v1_0.py": "1b8bace49a71d61247303cfb45702d6cb1dcd52ecd6a19d629ffbb038357d2ba",
+    "replay_nexus.py": "68d1fad5fb6d3fedae8f147d75426d5e7743d1381baac3c92e42f2e3dc13c9ef",
+    "w1-accepted.json": "2aa41a5bb7202e4451eb80d03deeb15d64f7c75b614ab104d08250df1718e188",
+    "w1-full-copy.txt": "1242d34c13455f96aca52da600f37905ed66738aa894e943730156099fec87ef",
+    "w1-input.txt": "367171612a9989715bbbbde86be96d3074e0313b0b271a34adfbd13292d7e4f1",
+    "w1-response.txt": "4a8719324c85a5c8d95b43ef547ae63884a9b0bf023dd26fae6998688daec06d",
+    "w2-accepted.json": "45c24432c934d7cdb1159ff62a7bd5d341d993e1de48fe3c8303a17a085dc67b",
+    "w2-full-copy.txt": "b978cf52782b57b5e45ba58c4c0a911f2edf7cc0768c9537a17f296d1973a776",
+    "w2-input.txt": "108f40898a0d9741a1d06067c1d45ecc9114fb65c7e3911b651c505db3ef056e",
+    "w2-response.txt": "0e95073eceaa524b40d10c47d511c3a0b5f9810b556d25aaaa7b4ff77c80eab6",
+    "w3-accepted.json": "88d298db780e73beb8ca04cdf46ee7f25d36e52e9f1a3a50c32fb751424006a4",
+    "w3-full-copy.txt": "db2776171dbf0c2651333e918d659b7caa331aa2bff7c4d43c6095d3f49316e8",
+    "w3-input.txt": "ecd85fed7b7b6350c9b928ce9eb5f3cf07de329d9abcc7390d4285bdb6cd2486",
+    "w3-response.txt": "ee0fb78d5e4efb5d07267f2868a125d3b7d4c1236b8110996aa7ac4940a305ec"
+  }
+}

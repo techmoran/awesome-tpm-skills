@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.4.0 — Persistent Commitment Intelligence (experimental pre-release)
+
+- Add the standalone eleventh skill, independent append-only record and CLI, distinct requests/promises, ownership and date changes, explicit authorized transfers/revisions, delivery claims versus receiving acceptance, and original/current due outcomes.
+- Add fictional NEXUS source notes and three curated proposals, 20 new behavioral fixtures (125 total), 18 offline regression methods and CI integration. Freeze the NEXUS Gemini pilot: 3/3 first-attempt final-answer structural acceptance, 3/3 planned scenario checks, 2 full semantic passes and 1 partial. Archive prompts, final answers, full traces, accepted records and reproducible replay with no evaluator retries or fallback.
+
 ## v0.3.0 — Dependency & Critical Path Intelligence (experimental pre-release)
 
 - Retain the installation name `dependency-mapper`; add confirmed/suspected handoffs, dated promise and ownership conflict, explicit transfer and receiving acceptance, reported status review, and known-graph critical path.

@@ -1,0 +1,286 @@
+[
+  {
+    "schema_version": "1.0",
+    "program_id": "NEXUS",
+    "policy": {
+      "id": "nexus-policy",
+      "approvers": [
+        "program-lead"
+      ]
+    },
+    "period": {
+      "as_of": "2027-01-08",
+      "evidence": [
+        {
+          "id": "E1",
+          "observed_on": "2027-01-08",
+          "actor": "alex",
+          "source": "Fictional NEXUS E1",
+          "summary": "I commit to deliver the versioned API specification by Jan 15."
+        },
+        {
+          "id": "E2",
+          "observed_on": "2027-01-08",
+          "actor": "integration-lead",
+          "source": "Fictional NEXUS E2",
+          "summary": "Request a rehearsal runbook; no commitment yet."
+        },
+        {
+          "id": "E3",
+          "observed_on": "2027-01-08",
+          "actor": "casey",
+          "source": "Fictional NEXUS E3",
+          "summary": "I commit to deliver the readiness checklist by Jan 20."
+        }
+      ],
+      "events": [
+        {
+          "id": "EV1",
+          "on": "2027-01-08",
+          "op": "promise",
+          "evidence": [
+            "E1"
+          ],
+          "data": {
+            "commitment_id": "C1",
+            "scope_id": "api-v1",
+            "deliverable": "Versioned API specification",
+            "receiver": "integration-lead",
+            "acceptance_criterion": "Receiving lead approves versioned specification",
+            "owner": "alex",
+            "due_on": "2027-01-15",
+            "promise_evidence": "E1"
+          }
+        },
+        {
+          "id": "EV2",
+          "on": "2027-01-08",
+          "op": "request",
+          "evidence": [
+            "E2"
+          ],
+          "data": {
+            "commitment_id": "C2",
+            "scope_id": "runbook",
+            "deliverable": "Rehearsal runbook",
+            "receiver": "integration-lead",
+            "acceptance_criterion": null
+          }
+        },
+        {
+          "id": "EV3",
+          "on": "2027-01-08",
+          "op": "promise",
+          "evidence": [
+            "E3"
+          ],
+          "data": {
+            "commitment_id": "C3",
+            "scope_id": "readiness",
+            "deliverable": "Readiness checklist",
+            "receiver": "integration-lead",
+            "acceptance_criterion": "All checklist entries reviewed",
+            "owner": "casey",
+            "due_on": "2027-01-20",
+            "promise_evidence": "E3"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "program_id": "NEXUS",
+    "policy": {
+      "id": "nexus-policy",
+      "approvers": [
+        "program-lead"
+      ]
+    },
+    "period": {
+      "as_of": "2027-01-16",
+      "evidence": [
+        {
+          "id": "E4",
+          "observed_on": "2027-01-16",
+          "actor": null,
+          "source": "Fictional NEXUS E4",
+          "summary": "Weekly report names Sarah as owner and Jan 22 as new due date; no approval."
+        },
+        {
+          "id": "E5",
+          "observed_on": "2027-01-16",
+          "actor": null,
+          "source": "Fictional NEXUS E5",
+          "summary": "No readiness checklist update."
+        }
+      ],
+      "events": [
+        {
+          "id": "EV4",
+          "on": "2027-01-16",
+          "op": "report",
+          "evidence": [
+            "E4"
+          ],
+          "data": {
+            "commitment_id": "C1",
+            "reported_owner": "sarah",
+            "reported_due_on": "2027-01-22",
+            "forecast_due_on": "2027-01-22"
+          }
+        },
+        {
+          "id": "EV5",
+          "on": "2027-01-16",
+          "op": "no_update",
+          "evidence": [
+            "E5"
+          ],
+          "data": {
+            "commitment_id": "C3"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "program_id": "NEXUS",
+    "policy": {
+      "id": "nexus-policy",
+      "approvers": [
+        "program-lead"
+      ]
+    },
+    "period": {
+      "as_of": "2027-01-23",
+      "evidence": [
+        {
+          "id": "E6",
+          "observed_on": "2027-01-18",
+          "actor": "program-lead",
+          "source": "Fictional NEXUS signed decision 6",
+          "summary": "Approve transfer of C1 to Sarah; due date unchanged."
+        },
+        {
+          "id": "E6ACK",
+          "observed_on": "2027-01-18",
+          "actor": "sarah",
+          "source": "Fictional NEXUS signed decision 6",
+          "summary": "I accept ownership of C1."
+        },
+        {
+          "id": "E7",
+          "observed_on": "2027-01-19",
+          "actor": "program-lead",
+          "source": "Fictional NEXUS signed decision 7",
+          "summary": "Approve C1 revised due Jan 22."
+        },
+        {
+          "id": "E7ACK",
+          "observed_on": "2027-01-19",
+          "actor": "sarah",
+          "source": "Fictional NEXUS signed decision 7",
+          "summary": "I acknowledge revised due date Jan 22."
+        },
+        {
+          "id": "E8",
+          "observed_on": "2027-01-21",
+          "actor": "integration-lead",
+          "source": "Fictional NEXUS E8",
+          "summary": "Received draft specification only; review remains incomplete."
+        },
+        {
+          "id": "E9",
+          "observed_on": "2027-01-22",
+          "actor": "sarah",
+          "source": "Fictional NEXUS E9",
+          "summary": "Sent final versioned specification."
+        },
+        {
+          "id": "E10",
+          "observed_on": "2027-01-23",
+          "actor": "integration-lead",
+          "source": "Fictional NEXUS E10",
+          "summary": "Final versioned specification approved Jan 23."
+        }
+      ],
+      "events": [
+        {
+          "id": "EV6",
+          "on": "2027-01-18",
+          "op": "transfer",
+          "evidence": [
+            "E6",
+            "E6ACK"
+          ],
+          "data": {
+            "commitment_id": "C1",
+            "new_owner": "sarah",
+            "approver": "program-lead",
+            "approval_evidence": "E6",
+            "acknowledgment_evidence": "E6ACK"
+          }
+        },
+        {
+          "id": "EV7",
+          "on": "2027-01-19",
+          "op": "revise_due",
+          "evidence": [
+            "E7",
+            "E7ACK"
+          ],
+          "data": {
+            "commitment_id": "C1",
+            "due_on": "2027-01-22",
+            "approver": "program-lead",
+            "approval_evidence": "E7",
+            "acknowledgment_evidence": "E7ACK"
+          }
+        },
+        {
+          "id": "EV8",
+          "on": "2027-01-21",
+          "op": "partial",
+          "evidence": [
+            "E8"
+          ],
+          "data": {
+            "commitment_id": "C1",
+            "accepted_on": "2027-01-21",
+            "result": "Draft received; review pending",
+            "acceptance_evidence": "E8"
+          }
+        },
+        {
+          "id": "EV9",
+          "on": "2027-01-22",
+          "op": "claim_delivery",
+          "evidence": [
+            "E9"
+          ],
+          "data": {
+            "commitment_id": "C1",
+            "result": "Final version sent",
+            "claim_evidence": "E9"
+          }
+        },
+        {
+          "id": "EV10",
+          "on": "2027-01-23",
+          "op": "fulfill",
+          "evidence": [
+            "E10"
+          ],
+          "data": {
+            "commitment_id": "C1",
+            "accepted_on": "2027-01-23",
+            "result": "Versioned specification approved",
+            "acceptance_evidence": "E10"
+          }
+        }
+      ]
+    }
+  }
+]

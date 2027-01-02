@@ -1,3 +1,16 @@
+# v0.4.0 — Persistent Commitment Intelligence (experimental pre-release)
+
+January 1, 2027 (Pacific). Adds the standalone eleventh skill, `commitment-intelligence`. Existing skills, frozen benchmarks and earlier tags remain unchanged.
+
+- Evidence-backed dated commitment ledger: distinguish requests from promises, original and approved dates from forecasts, reported from accountable owners, and delivery claims, partial receipts and full receiving acceptance.
+- Separate authorization and acknowledgment evidence for ownership transfers and due revisions. Preserve history, omissions and no-update freshness. Deterministic standard-library Python assembler, validator and exact trusted-prior prefix checks.
+- 18 offline commitment regression methods, including 21 rejected mutation subcases, prior frozen benchmark replays, and verified packaging for all 11 skills. 125 behavioral fixtures are criteria, not 125 executed model evaluations.
+- [Frozen NEXUS pilot](benchmarks/nexus-pilot-v1/README.md): one signed-out Gemini Auto conversation; 3/3 first-attempt final JSON proposals accepted, all three planned scenario checks passed, no evaluator retry or fallback. Conservative semantic review: 2 full passes and 1 partial. W3 receipt of a draft did not explicitly establish partial acceptance; full acceptance was correctly withheld until explicit approval on Jan 23. W1 internal serializer encountered an error before producing valid final JSON. Raw full traces and final JSON preserved separately.
+
+The evaluator supplied accepted prior state between periods. No independent repeats, control arm, native skill install, general model accuracy claim or production readiness. The validator cannot authenticate source truth or authority, infer actual acceptance from prose, or authorize external action. Cross-skill state integration is deferred. All examples are fictional. Apache-2.0.
+
+---
+
 # v0.3.0 — Dependency & Critical Path Intelligence (experimental pre-release)
 
 December 31, 2026. This release enhances the existing `dependency-mapper` skill while retaining its installation name. Earlier release tags and frozen ATLAS and VELA benchmarks remain unchanged.
