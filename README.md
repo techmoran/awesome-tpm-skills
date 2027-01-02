@@ -18,6 +18,8 @@ The longer-term goal is to explore TPM as a Service: specialized skills working 
 
 v0.5.0 adds a shared [Program Data Integrity Engine](docs/program-data-integrity.md): a read-only offline gate for normalized dependency data that distinguishes missing tracking from unverified coverage, flags conflicts and preserves evidence. No live connectors are implemented yet. The [HARBOR pilot](benchmarks/harbor-pilot-v1/README.md) documents the two model responses and their limitations.
 
+The v0.6.0 review candidate adds [read-only ADO and Jira export adapters](docs/source-adapters.md), with coverage receipts, explicit mapping, link observations and a downstream boundary. They use fictional vendor-shaped exports locally; no live transport or authentication is implemented.
+
 ## Benchmark
 
 In one paired synthetic Gemini scenario, the flagship v1.2 workflow with the skill accepted 3/3 proposals on the first attempt, versus 2/3 for the same workflow without the skill. The rejected proposal and original files are retained. See the [frozen benchmark](benchmarks/atlas-v12/BENCHMARK_RESULTS.md) and [release notes](RELEASE_NOTES.md). The risk pilot below has a different, narrower evaluation design. The dependency workflow has one [frozen Gemini pilot](benchmarks/lumen-pilot-v1/LUMEN_Pilot_Results.md): 1/3 first-attempt proposals accepted, 0/3 fully correct on semantic review. Subsequent fixes have offline regression results only.
@@ -86,6 +88,7 @@ python3 scripts/test_lumen_replay.py
 python3 scripts/test_commitment_state.py
 python3 benchmarks/nexus-pilot-v1/replay_nexus.py
 python3 scripts/test_program_data_integrity.py
+python3 scripts/test_source_adapters.py
 python3 scripts/package_skills.py
 ```
 
