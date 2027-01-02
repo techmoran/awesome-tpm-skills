@@ -4,7 +4,7 @@
 
 - Common versioned local export-to-integrity adapter with ADO flat query ID manifest and batch checks, Jira enhanced-search pagination checks, declared project/scope, capture receipts and coverage errors.
 - Explicit revision-bound mapping and owner/acknowledgment evidence, candidate dependency link observations and reviewed link mapping, combined gate with provisional-only downstream boundary and acceptable-source semantics.
-- Fictional RIDGE fixture and frozen expected result, 32 offline methods (including 20 malformed mutations). No live retrieval, credentials, external writes or model evaluations.
+- Fictional RIDGE fixture and frozen expected result, 32 offline methods (including 20 malformed mutations). Bounded read-only sandbox collector, local credential prompts, data minimization and setup guide; 26 mocked transport tests. No actual live retrieval or model evaluations, no external writes.
 
 ## v0.5.0 — Program Data Integrity (experimental pre-release)
 
