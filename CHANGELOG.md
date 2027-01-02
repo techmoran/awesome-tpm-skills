@@ -4,7 +4,7 @@
 
 - Local stdio MCP server over one explicitly selected immutable fictional adapter bundle; five minimized evidence and reconciliation methods, no network listener, refresh, credential access, arbitrary files or tracker writes.
 - Exclusive local receipt per admitted supported invocation, input/result hashes and offline successful-receipt replay; no signed provenance or full agent audit claim. Pinned optional SDK, protocol demo and client configuration examples.
-- 22 offline tests including real SDK stdio handshake, scope refusal, privacy projections, receipt replay and failure boundaries. No actual model/desktop client evaluation yet.
+- 22 offline tests including real SDK stdio handshake, scope refusal, privacy projections, receipt replay and failure boundaries. One [native Claude Desktop RIDGE pilot](benchmarks/ridge-mcp-pilot-v1/README.md) on macOS: all five classifications and 16 proposals correctly interpreted; seven of seven successful local receipt replays reported by the maintainer. Initial connector unavailable in chat; resolved before completing assessment. No live refresh; model version unrecorded; no independent repeat, Codex or enterprise validation.
 - [Post-release Windows credential lifecycle smoke](benchmarks/ridge-connector-pilot-v1/WINDOWS_SMOKE.md): maintainer-reported 30 local tests and synthetic native save/retrieve/remove passed. v0.7 tag and archived evidence unchanged.
 
 ## v0.7.0 — Connector Onboarding and Dependency Reconciliation (experimental pre-release)

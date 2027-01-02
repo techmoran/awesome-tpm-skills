@@ -1,3 +1,16 @@
+# v0.8.0 — Local MCP Agent Connectivity and Audit Receipts (unreleased review candidate)
+
+- Local stdio server exposes five scoped evidence and assessment tools over an explicitly selected fictional dependency snapshot. No live source refresh, credential access, arbitrary-file agent access, external mutations or launch authorization.
+- Minimized evidence projections, preserved integrity rules, bounded pagination and call budget, local per-call receipts and deterministic successful-receipt replay. Receipts are not signed or proof of agent identity or behavior.
+- 22 new offline tests, including actual SDK stdio negotiation/tool calls/refusals and receipt replay; prior 155 focused regression tests and frozen benchmarks remain unchanged. No-account MCP demo and configuration examples.
+- [RIDGE native MCP pilot](benchmarks/ridge-mcp-pilot-v1/README.md): one completed Claude Desktop macOS synthetic assessment, all five classifications and all 16 reconciliation proposals addressed, 7/7 local receipt content replays reported. Initial chat connector availability issue resolved before completion. Raw receipts not independently inspected, model version not recorded, no live sources, no claim of enterprise or general model reliability.
+- [Windows native-store smoke addendum](benchmarks/ridge-connector-pilot-v1/WINDOWS_SMOKE.md) reports successful disposable credential save/retrieve/remove and 30 local regression tests on one Windows machine; no live Windows tracker or agent client evaluation.
+- [Backlog](docs/backlog.md): operator-authorized source refresh, versioned as-of wording and receipt replay, dated crosswalk corrections, guided setup, Codex/Windows client compatibility and broader governance.
+
+Pending maintainer release approval. Apache-2.0. Only fictional, minimized project evidence; no private raw receipts, personal account identifiers or employer information.
+
+---
+
 # v0.7.0 — Connector Onboarding and Dependency Reconciliation (experimental pre-release)
 
 - Generic credential-free configuration and guided ADO/Jira field/link selection, targeted authenticated metadata GET requests and explicit source/scope review. Local CLI, not an enterprise connector service.
