@@ -1,4 +1,4 @@
-# Program Data Integrity Engine (v0.5.0 review candidate)
+# Program Data Integrity Engine (v0.5.0 experimental pre-release)
 
 ## Problem and scope
 
@@ -74,4 +74,4 @@ ADO, Jira, Rally and GitHub are candidate sources, not tested integrations. Buil
 
 ## Downstream usage
 
-An orchestrator can call the engine before dependency, risk, launch readiness, commitment or executive status analysis and pass the gate plus findings alongside source evidence. Skills must not treat the gate as evidence that a dependency has been delivered, an owner has accepted a changed commitment, a risk is closed or a launch is approved. This release candidate does not modify the individual skill runtime or require all existing users to use this gate. The integrated workflow and vendor adapters will be evaluated separately.
+An orchestrator can call the engine before dependency, risk, launch readiness, commitment or executive status analysis and pass the gate plus findings alongside source evidence. Skills must not treat the gate as evidence that a dependency has been delivered, an owner has accepted a changed commitment, a risk is closed or a launch is approved. This experimental pre-release does not modify the individual skill runtime or require all existing users to use this gate. The integrated workflow and vendor adapters will be evaluated separately.
