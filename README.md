@@ -6,7 +6,7 @@
 
 Turn scattered program information into decision-ready artifacts: leadership updates, risks, dependencies, capacity plans, readiness reviews and more. Built for technical program managers, engineering leaders, infrastructure teams and product operations.
 
-> **Experimental pre-release (v0.4.0)** — independent open-source project. Not endorsed or certified by any employer or platform. All examples are synthetic.
+> **Experimental pre-release (v0.5.0)** — independent open-source project. Not endorsed or certified by any employer or platform. All examples are synthetic.
 
 ## Why this exists
 
@@ -16,7 +16,7 @@ TPMs spend time reconciling information, identifying dependencies and translatin
 
 The longer-term goal is to explore TPM as a Service: specialized skills working with a human TPM lead and a shared, evidence-backed program state. See the [proposed roadmap](docs/roadmap.md) and [public improvement backlog](docs/backlog.md) for upcoming work and contribution opportunities. See the [dependency intelligence design](docs/dependency-intelligence-design.md) and [planned synthetic scenarios](docs/dependency-intelligence-scenarios.md). The longer-term orchestration is a design proposal; the dependency implementation is an experimental pre-release, with offline results reported separately.
 
-The v0.5.0 review candidate adds a shared [Program Data Integrity Engine](docs/program-data-integrity.md): a read-only offline gate for normalized dependency data that distinguishes missing tracking from unverified coverage, flags conflicts and preserves evidence. No live connectors are implemented yet.
+v0.5.0 adds a shared [Program Data Integrity Engine](docs/program-data-integrity.md): a read-only offline gate for normalized dependency data that distinguishes missing tracking from unverified coverage, flags conflicts and preserves evidence. No live connectors are implemented yet. The [HARBOR pilot](benchmarks/harbor-pilot-v1/README.md) documents the two model responses and their limitations.
 
 ## Benchmark
 
