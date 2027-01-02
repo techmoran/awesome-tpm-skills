@@ -47,5 +47,9 @@ jobs:
         run: python3 scripts/test_credential_store.py
       - name: Validate read-only reconciliation proposals
         run: python3 scripts/test_reconcile_sources.py
+      - name: Install optional MCP SDK for offline protocol tests
+        run: python3 -m pip install -r requirements-mcp.txt
+      - name: Validate MCP boundary, stdio handshake and receipt replay
+        run: python3 scripts/test_tpm_mcp.py
       - name: Package individual skills
         run: python3 scripts/package_skills.py

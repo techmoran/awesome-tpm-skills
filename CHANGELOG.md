@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased: v0.8.0 local MCP interface (slice 1)
+
+- Local stdio MCP server over one explicitly selected immutable fictional adapter bundle; five minimized evidence and reconciliation methods, no network listener, refresh, credential access, arbitrary files or tracker writes.
+- Exclusive local receipt per admitted supported invocation, input/result hashes and offline successful-receipt replay; no signed provenance or full agent audit claim. Pinned optional SDK, protocol demo and client configuration examples.
+- 22 offline tests including real SDK stdio handshake, scope refusal, privacy projections, receipt replay and failure boundaries. No actual model/desktop client evaluation yet.
+- [Post-release Windows credential lifecycle smoke](benchmarks/ridge-connector-pilot-v1/WINDOWS_SMOKE.md): maintainer-reported 30 local tests and synthetic native save/retrieve/remove passed. v0.7 tag and archived evidence unchanged.
+
 ## v0.7.0 — Connector Onboarding and Dependency Reconciliation (experimental pre-release)
 
 - Generic credential-free configuration, local wizard, strict target and source validation, independent inventory composition and minimized local status.
