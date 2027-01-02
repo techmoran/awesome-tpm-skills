@@ -1,0 +1,502 @@
+{
+  "schema_version": "1.0",
+  "input_sha256": "06400489ef178471822e9c0c2069cea1d914c35bca8725590d4e7d87275e70d8",
+  "snapshot": {
+    "schema_version": "1.0",
+    "program_id": "PROJECT-RIDGE",
+    "as_of": "2027-01-08",
+    "max_age_days": 7,
+    "inventory": {
+      "coverage": "complete",
+      "scope": "Fictional RIDGE known handoffs",
+      "evidence_ref": "notes:ridge-jan08"
+    },
+    "expectations": [
+      {
+        "dependency_id": "D1",
+        "certainty": "confirmed",
+        "critical": true,
+        "needed_by": "2027-01-20",
+        "tracking_sources": [
+          "ado-ridge",
+          "jira-ridge"
+        ],
+        "evidence_ref": "notes:security"
+      },
+      {
+        "dependency_id": "D2",
+        "certainty": "confirmed",
+        "critical": true,
+        "needed_by": "2027-01-15",
+        "tracking_sources": [
+          "ado-ridge"
+        ],
+        "evidence_ref": "notes:capacity"
+      },
+      {
+        "dependency_id": "D3",
+        "certainty": "confirmed",
+        "critical": true,
+        "needed_by": "2027-01-17",
+        "tracking_sources": [
+          "jira-ridge"
+        ],
+        "evidence_ref": "notes:vendor"
+      },
+      {
+        "dependency_id": "D4",
+        "certainty": "suspected",
+        "critical": false,
+        "needed_by": "2027-01-23",
+        "tracking_sources": [
+          "ado-ridge"
+        ],
+        "evidence_ref": "notes:legal"
+      },
+      {
+        "dependency_id": "D5",
+        "certainty": "confirmed",
+        "critical": true,
+        "needed_by": "2027-01-20",
+        "tracking_sources": [
+          "ado-ridge",
+          "jira-ridge"
+        ],
+        "evidence_ref": "notes:network"
+      }
+    ],
+    "sources": [
+      {
+        "source_id": "ado-ridge",
+        "scope": "Fictional RIDGE scoped flat WIQL work items",
+        "coverage": "complete",
+        "observed_on": "2027-01-08",
+        "evidence_ref": "export:ado-ridge-jan08"
+      },
+      {
+        "source_id": "jira-ridge",
+        "scope": "Fictional RIDGE vendor scope",
+        "coverage": "partial",
+        "observed_on": "2027-01-08",
+        "evidence_ref": "export:jira-ridge-jan08"
+      }
+    ],
+    "records": [
+      {
+        "source_id": "ado-ridge",
+        "record_id": "101",
+        "dependency_id": "D1",
+        "owner": "Alex Example",
+        "due_on": "2027-01-18",
+        "acknowledgment": "accepted",
+        "ack_evidence_ref": "notes:security-ack",
+        "updated_on": "2027-01-08",
+        "evidence_ref": "export:ado-ridge-jan08:item:101:revision:7"
+      },
+      {
+        "source_id": "ado-ridge",
+        "record_id": "105",
+        "dependency_id": "D5",
+        "owner": "Casey Example",
+        "due_on": "2027-01-19",
+        "acknowledgment": "accepted",
+        "ack_evidence_ref": "notes:network-ack-ado",
+        "updated_on": "2027-01-07",
+        "evidence_ref": "export:ado-ridge-jan08:item:105:revision:4"
+      },
+      {
+        "source_id": "jira-ridge",
+        "record_id": "5005",
+        "dependency_id": "D5",
+        "owner": "Jordan Example",
+        "due_on": "2027-01-22",
+        "acknowledgment": "unknown",
+        "ack_evidence_ref": null,
+        "updated_on": "2026-12-30",
+        "evidence_ref": "export:jira-ridge-jan08:item:5005:revision:2026-12-30T12:00:00.000+0000"
+      }
+    ]
+  },
+  "source_receipts": [
+    {
+      "source_id": "ado-ridge",
+      "vendor": "ado",
+      "scope": "Fictional RIDGE scoped flat WIQL work items",
+      "tenant": "fictional-org",
+      "project": "RIDGE",
+      "due_field": "Microsoft.VSTS.Scheduling.DueDate",
+      "scope_attested": true,
+      "observed_at": "2027-01-08T18:00:00Z",
+      "coverage": "complete",
+      "evidence_ref": "export:ado-ridge-jan08",
+      "capture_sha256": "fac850ced323a5bb8ae55b5c432999d882eff22a6f3163c76337da7e14c1eb03",
+      "collection_findings": [],
+      "query_id_count": 3,
+      "retrieved_count": 3,
+      "unretrieved_native_ids": []
+    },
+    {
+      "source_id": "jira-ridge",
+      "vendor": "jira",
+      "scope": "Fictional RIDGE vendor scope",
+      "tenant": "fictional-jira",
+      "project": "700",
+      "due_field": "duedate",
+      "scope_attested": true,
+      "observed_at": "2027-01-08T18:00:00Z",
+      "coverage": "partial",
+      "evidence_ref": "export:jira-ridge-jan08",
+      "capture_sha256": "4ea8d1d9920ce457b95a8a2ab77f06c8175997994dddd0098286d18fba3985d1",
+      "collection_findings": [
+        "COLLECTION_TRUNCATED",
+        "PAGINATION_INCOMPLETE"
+      ],
+      "page_count": 1,
+      "terminal_page_seen": false,
+      "retrieved_count": 1
+    }
+  ],
+  "observations": [
+    {
+      "source_id": "ado-ridge",
+      "native_id": "101",
+      "revision": "7",
+      "updated_at": "2027-01-08T12:00:00+00:00",
+      "reported_assignee": "Alex Example",
+      "due_on": "2027-01-18",
+      "evidence_ref": "export:ado-ridge-jan08:item:101:revision:7",
+      "mapped_dependency_id": "D1",
+      "mapping_evidence_ref": "map:security",
+      "owner_evidence_ref": "notes:security-owner",
+      "ack_evidence_ref": "notes:security-ack",
+      "attestation_revision": "7",
+      "links": [
+        {
+          "direction": "outgoing",
+          "target_native_id": "105",
+          "type": "System.LinkTypes.Dependency-Forward",
+          "target_in_export": true,
+          "disposition": "mapped",
+          "dependency_id": "D5",
+          "review_evidence_ref": "notes:link-review-101-105"
+        }
+      ]
+    },
+    {
+      "source_id": "ado-ridge",
+      "native_id": "105",
+      "revision": "4",
+      "updated_at": "2027-01-07T12:00:00+00:00",
+      "reported_assignee": "Casey Example",
+      "due_on": "2027-01-19",
+      "evidence_ref": "export:ado-ridge-jan08:item:105:revision:4",
+      "mapped_dependency_id": "D5",
+      "mapping_evidence_ref": "map:network-ado",
+      "owner_evidence_ref": "notes:network-owner-ado",
+      "ack_evidence_ref": "notes:network-ack-ado",
+      "attestation_revision": "4",
+      "links": [
+        {
+          "direction": "incoming",
+          "target_native_id": "101",
+          "type": "System.LinkTypes.Dependency-Reverse",
+          "target_in_export": true,
+          "disposition": "mapped",
+          "dependency_id": "D5",
+          "review_evidence_ref": "notes:link-review-105-101"
+        }
+      ]
+    },
+    {
+      "source_id": "ado-ridge",
+      "native_id": "120",
+      "revision": "1",
+      "updated_at": "2027-01-08T11:00:00+00:00",
+      "reported_assignee": null,
+      "due_on": null,
+      "evidence_ref": "export:ado-ridge-jan08:item:120:revision:1",
+      "mapped_dependency_id": null,
+      "mapping_evidence_ref": null,
+      "owner_evidence_ref": null,
+      "ack_evidence_ref": null,
+      "attestation_revision": null,
+      "links": [
+        {
+          "direction": "outgoing",
+          "target_native_id": "999",
+          "type": "System.LinkTypes.Dependency-Forward",
+          "target_in_export": false,
+          "disposition": null,
+          "dependency_id": null,
+          "review_evidence_ref": null
+        }
+      ]
+    },
+    {
+      "source_id": "jira-ridge",
+      "native_id": "5005",
+      "revision": "2026-12-30T12:00:00.000+0000",
+      "updated_at": "2026-12-30T12:00:00+00:00",
+      "reported_assignee": "Jordan Example",
+      "due_on": "2027-01-22",
+      "evidence_ref": "export:jira-ridge-jan08:item:5005:revision:2026-12-30T12:00:00.000+0000",
+      "mapped_dependency_id": "D5",
+      "mapping_evidence_ref": "map:network-jira",
+      "owner_evidence_ref": "notes:network-owner-jira",
+      "ack_evidence_ref": null,
+      "attestation_revision": "2026-12-30T12:00:00.000+0000",
+      "links": [
+        {
+          "direction": "outwardIssue",
+          "target_native_id": "5999",
+          "type": "10000",
+          "target_in_export": false,
+          "disposition": null,
+          "dependency_id": null,
+          "review_evidence_ref": null
+        }
+      ]
+    }
+  ],
+  "intake_findings": [
+    {
+      "code": "LINK_REVIEW_REQUIRED",
+      "source_id": "ado-ridge",
+      "native_id": "120",
+      "target_native_id": "999",
+      "link_type": "System.LinkTypes.Dependency-Forward",
+      "direction": "outgoing",
+      "evidence_ref": "export:ado-ridge-jan08:item:120:revision:1"
+    },
+    {
+      "code": "UNMAPPED_LINKED_ITEM",
+      "source_id": "ado-ridge",
+      "native_id": "120",
+      "evidence_ref": "export:ado-ridge-jan08:item:120:revision:1"
+    },
+    {
+      "code": "LINK_TARGET_NOT_VERIFIED",
+      "source_id": "ado-ridge",
+      "native_id": "120",
+      "evidence_ref": "export:ado-ridge-jan08:item:120:revision:1"
+    },
+    {
+      "code": "LINK_REVIEW_REQUIRED",
+      "source_id": "jira-ridge",
+      "native_id": "5005",
+      "target_native_id": "5999",
+      "link_type": "10000",
+      "direction": "outwardIssue",
+      "evidence_ref": "export:jira-ridge-jan08:item:5005:revision:2026-12-30T12:00:00.000+0000"
+    },
+    {
+      "code": "LINK_TARGET_NOT_VERIFIED",
+      "source_id": "jira-ridge",
+      "native_id": "5005",
+      "evidence_ref": "export:jira-ridge-jan08:item:5005:revision:2026-12-30T12:00:00.000+0000"
+    }
+  ],
+  "integrity_report": {
+    "schema_version": "1.0",
+    "program_id": "PROJECT-RIDGE",
+    "as_of": "2027-01-08",
+    "input_sha256": "77b0442f239793532eec7bdf8c18f1312db76ba7271cbc2f1bed977e6ac58635",
+    "gate": "blocked",
+    "inventory_scope": "Fictional RIDGE known handoffs",
+    "inventory_coverage": "complete",
+    "known_confirmed": 4,
+    "known_recorded": 2,
+    "known_validated": 1,
+    "suspected": 1,
+    "findings": [
+      {
+        "code": "SOURCE_INCOMPLETE",
+        "level": "block",
+        "dependency_id": null,
+        "source_id": "jira-ridge",
+        "evidence_refs": [
+          "export:jira-ridge-jan08"
+        ]
+      },
+      {
+        "code": "TRACKING_MISSING",
+        "level": "block",
+        "dependency_id": "D2",
+        "source_id": null,
+        "evidence_refs": [
+          "export:ado-ridge-jan08",
+          "notes:capacity"
+        ]
+      },
+      {
+        "code": "TRACKING_UNVERIFIED",
+        "level": "block",
+        "dependency_id": "D3",
+        "source_id": null,
+        "evidence_refs": [
+          "export:jira-ridge-jan08",
+          "notes:vendor"
+        ]
+      },
+      {
+        "code": "SUSPECTED_DEPENDENCY_VERIFY",
+        "level": "review",
+        "dependency_id": "D4",
+        "source_id": null,
+        "evidence_refs": [
+          "notes:legal"
+        ]
+      },
+      {
+        "code": "OWNER_CONFLICT",
+        "level": "block",
+        "dependency_id": "D5",
+        "source_id": null,
+        "evidence_refs": [
+          "export:ado-ridge-jan08:item:105:revision:4",
+          "export:jira-ridge-jan08:item:5005:revision:2026-12-30T12:00:00.000+0000",
+          "notes:network",
+          "notes:network-ack-ado"
+        ]
+      },
+      {
+        "code": "DATE_CONFLICT",
+        "level": "block",
+        "dependency_id": "D5",
+        "source_id": null,
+        "evidence_refs": [
+          "export:ado-ridge-jan08:item:105:revision:4",
+          "export:jira-ridge-jan08:item:5005:revision:2026-12-30T12:00:00.000+0000",
+          "notes:network",
+          "notes:network-ack-ado"
+        ]
+      },
+      {
+        "code": "DUE_AFTER_NEEDED_BY",
+        "level": "block",
+        "dependency_id": "D5",
+        "source_id": "jira-ridge",
+        "evidence_refs": [
+          "export:jira-ridge-jan08:item:5005:revision:2026-12-30T12:00:00.000+0000",
+          "notes:network"
+        ]
+      },
+      {
+        "code": "ACK_NOT_ACCEPTED",
+        "level": "block",
+        "dependency_id": "D5",
+        "source_id": "jira-ridge",
+        "evidence_refs": [
+          "export:jira-ridge-jan08:item:5005:revision:2026-12-30T12:00:00.000+0000",
+          "notes:network"
+        ]
+      },
+      {
+        "code": "RECORD_STALE",
+        "level": "block",
+        "dependency_id": "D5",
+        "source_id": "jira-ridge",
+        "evidence_refs": [
+          "export:jira-ridge-jan08:item:5005:revision:2026-12-30T12:00:00.000+0000",
+          "notes:network"
+        ]
+      },
+      {
+        "code": "RECORD_SOURCE_UNVERIFIED",
+        "level": "block",
+        "dependency_id": "D5",
+        "source_id": "jira-ridge",
+        "evidence_refs": [
+          "export:jira-ridge-jan08:item:5005:revision:2026-12-30T12:00:00.000+0000",
+          "notes:network"
+        ]
+      }
+    ],
+    "dependencies": [
+      {
+        "dependency_id": "D1",
+        "certainty": "confirmed",
+        "tracking_status": "recorded",
+        "validated": true,
+        "record_refs": [
+          {
+            "source_id": "ado-ridge",
+            "record_id": "101"
+          }
+        ]
+      },
+      {
+        "dependency_id": "D2",
+        "certainty": "confirmed",
+        "tracking_status": "missing",
+        "validated": false,
+        "record_refs": []
+      },
+      {
+        "dependency_id": "D3",
+        "certainty": "confirmed",
+        "tracking_status": "unverified",
+        "validated": false,
+        "record_refs": []
+      },
+      {
+        "dependency_id": "D4",
+        "certainty": "suspected",
+        "tracking_status": "suspected",
+        "validated": false,
+        "record_refs": []
+      },
+      {
+        "dependency_id": "D5",
+        "certainty": "confirmed",
+        "tracking_status": "recorded",
+        "validated": false,
+        "record_refs": [
+          {
+            "source_id": "ado-ridge",
+            "record_id": "105"
+          },
+          {
+            "source_id": "jira-ridge",
+            "record_id": "5005"
+          }
+        ]
+      }
+    ]
+  },
+  "combined_gate": "blocked",
+  "downstream_boundary": {
+    "analysis_mode": "provisional_only",
+    "external_actions_authorized": false,
+    "launch_approval_authorized": false,
+    "coverage_rule": "Unverified is not missing. Verify coverage before proposing a new record.",
+    "tracking_rule": "At least one acceptable tracking source is sufficient; compare all observed eligible records. Required source coverage is separate.",
+    "dependency_language": [
+      {
+        "dependency_id": "D1",
+        "status": "recorded",
+        "permitted_statement": "Eligible record observed; delivery and approval are not established."
+      },
+      {
+        "dependency_id": "D2",
+        "status": "missing",
+        "permitted_statement": "No eligible record found within the declared complete fresh scopes."
+      },
+      {
+        "dependency_id": "D3",
+        "status": "unverified",
+        "permitted_statement": "Tracking could not be verified; absence is not established."
+      },
+      {
+        "dependency_id": "D4",
+        "status": "suspected",
+        "permitted_statement": "Suspected handoff; seek confirmation."
+      },
+      {
+        "dependency_id": "D5",
+        "status": "recorded",
+        "permitted_statement": "Eligible record observed; delivery and approval are not established."
+      }
+    ]
+  }
+}

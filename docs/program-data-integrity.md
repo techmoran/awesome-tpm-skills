@@ -66,7 +66,9 @@ python3 scripts/test_program_data_integrity.py
 
 Exit codes: 0 = pass, 1 = review or blocked (valid report on stdout), 2 = invalid input (error on stderr). [Expected report](../tests/program-data-integrity/expected-report.json) records the blocked HARBOR outcome: 4 known confirmed, 2 tracked, 1 locally validated, 1 suspected. One missing confirmed dependency, one unverified due to partial Jira export, one cross-source conflict. These are fictional tracker labels and handoffs, not retrieved real data.
 
-## Integration contract for future connectors (v0.6 proposal)
+## Integration contract for connectors
+
+See the [v0.6 offline source adapter review candidate](source-adapters.md) for the implemented local export-to-gate contract. Live connectors remain future work.
 
 Connectors should be replaceable, read-only input adapters. A connector should expose source and query scope, observation time/date and coverage status, return normalized work items and explicit native IDs, preserve evidence references, and report access failures, truncation, incomplete pagination and stale results. A failed query must not become an empty complete snapshot. A user-supplied crosswalk links tracker records to canonical dependency IDs. A connector must not decide what counts as a confirmed dependency independently of evidence review.
 

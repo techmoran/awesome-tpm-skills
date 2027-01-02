@@ -1,0 +1,279 @@
+{
+  "schema_version": "1.0",
+  "program": {
+    "program_id": "PROJECT-RIDGE",
+    "as_of": "2027-01-08",
+    "max_age_days": 7,
+    "inventory": {
+      "coverage": "complete",
+      "scope": "Fictional RIDGE known handoffs",
+      "evidence_ref": "notes:ridge-jan08"
+    },
+    "expectations": [
+      {
+        "dependency_id": "D1",
+        "certainty": "confirmed",
+        "critical": true,
+        "needed_by": "2027-01-20",
+        "tracking_sources": [
+          "ado-ridge",
+          "jira-ridge"
+        ],
+        "evidence_ref": "notes:security"
+      },
+      {
+        "dependency_id": "D2",
+        "certainty": "confirmed",
+        "critical": true,
+        "needed_by": "2027-01-15",
+        "tracking_sources": [
+          "ado-ridge"
+        ],
+        "evidence_ref": "notes:capacity"
+      },
+      {
+        "dependency_id": "D3",
+        "certainty": "confirmed",
+        "critical": true,
+        "needed_by": "2027-01-17",
+        "tracking_sources": [
+          "jira-ridge"
+        ],
+        "evidence_ref": "notes:vendor"
+      },
+      {
+        "dependency_id": "D4",
+        "certainty": "suspected",
+        "critical": false,
+        "needed_by": "2027-01-23",
+        "tracking_sources": [
+          "ado-ridge"
+        ],
+        "evidence_ref": "notes:legal"
+      },
+      {
+        "dependency_id": "D5",
+        "certainty": "confirmed",
+        "critical": true,
+        "needed_by": "2027-01-20",
+        "tracking_sources": [
+          "ado-ridge",
+          "jira-ridge"
+        ],
+        "evidence_ref": "notes:network"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "ado-ridge",
+      "vendor": "ado",
+      "tenant": "fictional-org",
+      "project": "RIDGE",
+      "query_scope": "Fictional RIDGE scoped flat WIQL work items",
+      "evidence_ref": "export:ado-ridge-jan08",
+      "due_field": "Microsoft.VSTS.Scheduling.DueDate",
+      "jira_dependency_type_ids": [],
+      "capture": {
+        "observed_at": "2027-01-08T18:00:00Z",
+        "scope_attested": true,
+        "error_codes": [],
+        "payload": {
+          "query_limited": false,
+          "query": {
+            "queryType": "flat",
+            "workItems": [
+              {
+                "id": 101
+              },
+              {
+                "id": 105
+              },
+              {
+                "id": 120
+              }
+            ]
+          },
+          "batches": [
+            {
+              "count": 3,
+              "value": [
+                {
+                  "id": 101,
+                  "rev": 7,
+                  "fields": {
+                    "System.TeamProject": "RIDGE",
+                    "System.AssignedTo": {
+                      "displayName": "Alex Example"
+                    },
+                    "System.ChangedDate": "2027-01-08T12:00:00Z",
+                    "Microsoft.VSTS.Scheduling.DueDate": "2027-01-18T00:00:00Z"
+                  },
+                  "relations": [
+                    {
+                      "rel": "System.LinkTypes.Dependency-Forward",
+                      "url": "https://dev.azure.com/fictional-org/_apis/wit/workItems/105"
+                    }
+                  ]
+                },
+                {
+                  "id": 105,
+                  "rev": 4,
+                  "fields": {
+                    "System.TeamProject": "RIDGE",
+                    "System.AssignedTo": {
+                      "displayName": "Casey Example"
+                    },
+                    "System.ChangedDate": "2027-01-07T12:00:00Z",
+                    "Microsoft.VSTS.Scheduling.DueDate": "2027-01-19T00:00:00Z"
+                  },
+                  "relations": [
+                    {
+                      "rel": "System.LinkTypes.Dependency-Reverse",
+                      "url": "https://dev.azure.com/fictional-org/_apis/wit/workItems/101"
+                    }
+                  ]
+                },
+                {
+                  "id": 120,
+                  "rev": 1,
+                  "fields": {
+                    "System.TeamProject": "RIDGE",
+                    "System.AssignedTo": null,
+                    "System.ChangedDate": "2027-01-08T11:00:00Z",
+                    "Microsoft.VSTS.Scheduling.DueDate": null
+                  },
+                  "relations": [
+                    {
+                      "rel": "System.LinkTypes.Dependency-Forward",
+                      "url": "https://dev.azure.com/fictional-org/_apis/wit/workItems/999"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "source_id": "jira-ridge",
+      "vendor": "jira",
+      "tenant": "fictional-jira",
+      "project": "700",
+      "query_scope": "Fictional RIDGE vendor scope",
+      "evidence_ref": "export:jira-ridge-jan08",
+      "due_field": "duedate",
+      "jira_dependency_type_ids": [
+        "10000"
+      ],
+      "capture": {
+        "observed_at": "2027-01-08T18:00:00Z",
+        "scope_attested": true,
+        "error_codes": [
+          "truncated"
+        ],
+        "payload": {
+          "pages": [
+            {
+              "request_token": null,
+              "response": {
+                "isLast": false,
+                "nextPageToken": "synthetic-next",
+                "issues": [
+                  {
+                    "id": "5005",
+                    "key": "VEND-5",
+                    "fields": {
+                      "project": {
+                        "id": "700"
+                      },
+                      "assignee": {
+                        "displayName": "Jordan Example"
+                      },
+                      "updated": "2026-12-30T12:00:00.000+0000",
+                      "duedate": "2027-01-22",
+                      "issuelinks": [
+                        {
+                          "type": {
+                            "id": "10000",
+                            "name": "Blocks",
+                            "inward": "is blocked by",
+                            "outward": "blocks"
+                          },
+                          "outwardIssue": {
+                            "id": "5999",
+                            "key": "OTHER-9"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "crosswalk": [
+    {
+      "source_id": "ado-ridge",
+      "native_id": "101",
+      "dependency_id": "D1",
+      "mapping_evidence_ref": "map:security",
+      "owner": "Alex Example",
+      "owner_evidence_ref": "notes:security-owner",
+      "acknowledgment": "accepted",
+      "ack_evidence_ref": "notes:security-ack",
+      "attested_revision": "7"
+    },
+    {
+      "source_id": "ado-ridge",
+      "native_id": "105",
+      "dependency_id": "D5",
+      "mapping_evidence_ref": "map:network-ado",
+      "owner": "Casey Example",
+      "owner_evidence_ref": "notes:network-owner-ado",
+      "acknowledgment": "accepted",
+      "ack_evidence_ref": "notes:network-ack-ado",
+      "attested_revision": "4"
+    },
+    {
+      "source_id": "jira-ridge",
+      "native_id": "5005",
+      "dependency_id": "D5",
+      "mapping_evidence_ref": "map:network-jira",
+      "owner": "Jordan Example",
+      "owner_evidence_ref": "notes:network-owner-jira",
+      "acknowledgment": "unknown",
+      "ack_evidence_ref": null,
+      "attested_revision": "2026-12-30T12:00:00.000+0000"
+    }
+  ],
+  "link_reviews": [
+    {
+      "source_id": "ado-ridge",
+      "origin_native_id": "101",
+      "origin_revision": "7",
+      "direction": "outgoing",
+      "target_native_id": "105",
+      "link_type": "System.LinkTypes.Dependency-Forward",
+      "disposition": "mapped",
+      "dependency_id": "D5",
+      "evidence_ref": "notes:link-review-101-105"
+    },
+    {
+      "source_id": "ado-ridge",
+      "origin_native_id": "105",
+      "origin_revision": "4",
+      "direction": "incoming",
+      "target_native_id": "101",
+      "link_type": "System.LinkTypes.Dependency-Reverse",
+      "disposition": "mapped",
+      "dependency_id": "D5",
+      "evidence_ref": "notes:link-review-105-101"
+    }
+  ]
+}

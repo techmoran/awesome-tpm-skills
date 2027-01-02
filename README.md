@@ -16,7 +16,9 @@ TPMs spend time reconciling information, identifying dependencies and translatin
 
 The longer-term goal is to explore TPM as a Service: specialized skills working with a human TPM lead and a shared, evidence-backed program state. See the [proposed roadmap](docs/roadmap.md) and [public improvement backlog](docs/backlog.md) for upcoming work and contribution opportunities. See the [dependency intelligence design](docs/dependency-intelligence-design.md) and [planned synthetic scenarios](docs/dependency-intelligence-scenarios.md). The longer-term orchestration is a design proposal; the dependency implementation is an experimental pre-release, with offline results reported separately.
 
-v0.5.0 adds a shared [Program Data Integrity Engine](docs/program-data-integrity.md): a read-only offline gate for normalized dependency data that distinguishes missing tracking from unverified coverage, flags conflicts and preserves evidence. No live connectors are implemented yet. The [HARBOR pilot](benchmarks/harbor-pilot-v1/README.md) documents the two model responses and their limitations.
+v0.5.0 adds a shared [Program Data Integrity Engine](docs/program-data-integrity.md): a read-only offline gate for normalized dependency data that distinguishes missing tracking from unverified coverage, flags conflicts and preserves evidence. That release did not include live connectors. The [HARBOR pilot](benchmarks/harbor-pilot-v1/README.md) documents the two model responses and their limitations.
+
+v0.6.0 (experimental) adds [read-only ADO and Jira export adapters](docs/source-adapters.md), with coverage receipts, explicit mapping, link observations and a downstream boundary. The [personal sandbox collector](docs/live-sandbox-pilot.md) supports bounded read-only retrieval with locally prompted credentials. The [RIDGE live pilot](benchmarks/ridge-live-pilot-v1/README.md) retrieved 2 ADO and 1 Jira records in two personal fictional sandboxes and matched all five expected dependency classifications; this is not production or enterprise-scale validation. Generic connector onboarding is planned for v0.7.
 
 ## Benchmark
 
@@ -86,6 +88,8 @@ python3 scripts/test_lumen_replay.py
 python3 scripts/test_commitment_state.py
 python3 benchmarks/nexus-pilot-v1/replay_nexus.py
 python3 scripts/test_program_data_integrity.py
+python3 scripts/test_source_adapters.py
+python3 scripts/test_collect_source.py
 python3 scripts/package_skills.py
 ```
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.6.0 — Read-only source adapters (experimental pre-release)
+
+- Common versioned local export-to-integrity adapter with ADO flat query ID manifest and batch checks, Jira enhanced-search pagination checks, declared project/scope, capture receipts and coverage errors.
+- Explicit revision-bound mapping and owner/acknowledgment evidence, candidate dependency link observations and reviewed link mapping, combined gate with provisional-only downstream boundary and acceptable-source semantics.
+- Fictional RIDGE fixture and frozen expected result, 32 offline methods (including 20 malformed mutations). Bounded read-only sandbox collector, local credential prompts, data minimization and setup guide; 28 mocked collector methods, including certificate-error classification and coverage rejection. No external writes by the collector.
+- [Controlled live RIDGE pilot](benchmarks/ridge-live-pilot-v1/README.md): 2 ADO and 1 Jira records, all five expected dependency classifications matched; 4 confirmed, 2 recorded, 1 validated, 1 suspected; correctly blocked with 8 blocking findings and 1 review. Initial partial-coverage result preserved; macOS certificate failure resolved with verified HTTPS intact. Operator-confirmed scope and fictional mappings; no new model evaluation or production claim.
+- Proposed v0.7 connector onboarding, configured field discovery and secure credential separation added to the public roadmap/backlog.
+
 ## v0.5.0 — Program Data Integrity (experimental pre-release)
 
 - Read-only shared normalized dependency intake with explicit source coverage, missing versus unverified tracking, conflicts, freshness and evidence references.

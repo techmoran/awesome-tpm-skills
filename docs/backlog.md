@@ -4,6 +4,8 @@ This is a proposed, contributor-facing list for awesome-tpm-skills. Each item de
 
 ## Next: source intake and integrity
 
+**v0.6 experimental:** [ADO/Jira adapter contract and RIDGE tests](source-adapters.md) address IN-02 and parts of IN-01, IN-03, IN-04, IN-06 and IN-09. The [controlled live pilot](../benchmarks/ridge-live-pilot-v1/README.md) verified narrow personal sandbox retrieval and integrity outcomes; broader connector compatibility, full reconciliation and downstream model evaluation remain open. The following items are proposed exit criteria, not completion claims.
+
 | ID | Improvement | Proposed target | Review criterion |
 | --- | --- | --- | --- |
 | IN-01 | Preserve missing vs unverified in downstream prose | v0.6 | A consuming agent never asserts absence or creates a replacement based on partial/unavailable/stale coverage. Blocked gate is explicitly provisional only; verify with HARBOR and negative fixtures. |
@@ -11,6 +13,8 @@ This is a proposed, contributor-facing list for awesome-tpm-skills. Each item de
 | IN-02 | Versioned adapter and normalized data contract | v0.6 | One source-independent snapshot; explicit project scope, stable native IDs, pagination and retrieval timestamps, freshness and completeness; failures cannot become empty complete results. |
 | IN-03 | Azure DevOps read-only adapter | v0.6 candidate | Map authorized work item and dependency links to the contract; fictional fixtures first, scoped permission review and documented controlled live pilot before claiming compatibility. |
 | IN-04 | Jira read-only adapter | v0.6 candidate | Same contract; capture cross-project issue links, pagination and inaccessible items without inferring coverage. |
+| IN-10 | Generic connector onboarding and management | v0.7 | Source-independent configuration, guided connection and project selection, field/link type discovery, read-only scope tests, explicit coverage review, external credential storage. No RIDGE-specific assumptions, credentials in configuration, or implied write access. |
+| IN-11 | Agent-facing connector access | v0.8 candidate | Optional MCP or equivalent interface exposing scoped minimized evidence and integrity receipts; no raw secrets, unrestricted access, unapproved external mutations or claimed model compliance. Keep local CLI and file import modes. |
 | IN-05 | Rally and GitHub adapter candidates | Later | Contributor-led fixture implementations that pass the common adapter tests; verify current vendor API and read-only permission scope before live use. |
 | IN-06 | Data freshness, scope and provenance | v0.6–v0.7 | Retain query scope, source record IDs and dates; surface missing evidence, incomplete retrieval, failed authorization and stale results as distinct findings. |
 | IN-07 | Cross-system canonical IDs and reconciliation | v0.7 | Explicit reviewed crosswalk; no fuzzy automatic merges, source precedence or dropped records; preserve conflicting claims and dated resolution. |
