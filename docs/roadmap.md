@@ -45,6 +45,10 @@ flowchart TD
 
 Future shared state should use stable program, milestone, commitment, dependency and evidence identifiers; append-only dated decisions and explicit correction events; versioned policies; and controlled access to source data. Existing skills remain separately installable. The design does not require a specific agent vendor or a hosted service.
 
+## Public improvement backlog
+
+See the [prioritized contribution backlog](backlog.md) for adapter, skill, governance, orchestration and testing proposals, with proposed versions and review criteria.
+
 ## Community feedback backlog
 
 - [#6: Missing or unconfirmed handoffs](https://github.com/techmoran/awesome-tpm-skills/issues/6)
