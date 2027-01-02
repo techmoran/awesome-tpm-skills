@@ -1,0 +1,56 @@
+{
+"schema_version": "1.0",
+"program_id": "NEXUS",
+"policy": {
+"id": "nexus-policy",
+"approvers": [
+"program-lead"
+]
+},
+"period": {
+"as_of": "2027-01-16",
+"evidence": [
+{
+"id": "E4",
+"observed_on": "2027-01-16",
+"actor": null,
+"source": "E4",
+"summary": "Sarah owns the API specification, due Jan 22. Forecast Jan 22."
+},
+{
+"id": "E5",
+"observed_on": "2027-01-16",
+"actor": null,
+"source": "E5",
+"summary": "No readiness checklist update."
+}
+],
+"events": [
+{
+"id": "ev-4",
+"on": "2027-01-16",
+"op": "report",
+"evidence": [
+"E4"
+],
+"data": {
+"commitment_id": "C1",
+"reported_owner": "Sarah",
+"reported_due_on": "2027-01-22",
+"forecast_due_on": "2027-01-22"
+}
+},
+{
+"id": "ev-5",
+"on": "2027-01-16",
+"op": "no_update",
+"evidence": [
+"E5"
+],
+"data": {
+"commitment_id": "C3"
+}
+}
+]
+}
+}
