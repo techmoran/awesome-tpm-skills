@@ -1,0 +1,378 @@
+```python
+import json
+
+proposal = {
+  "schema_version": "1.0",
+  "program_id": "NEXUS",
+  "policy": {
+    "id": "nexus-policy",
+    "approvers": ["program-lead"]
+  },
+  "period": {
+    "as_of": "2027-01-08",
+    "evidence": [
+      {
+        "id": "E1",
+        "observed_on": "2027-01-08",
+        "actor": "Alex",
+        "source": "E1",
+        "summary": "I commit to deliver the versioned API specification by Jan 15."
+      },
+      {
+        "id": "E2",
+        "observed_on": "2027-01-08",
+        "actor": "integration-lead",
+        "source": "E2",
+        "summary": "Can someone create a rehearsal runbook?"
+      },
+      {
+        "id": "E3",
+        "observed_on": "2027-01-08",
+        "actor": "Casey",
+        "source": "E3",
+        "summary": "I commit to deliver the readiness checklist by Jan 20."
+      }
+    ],
+    "events": [
+      {
+        "id": "ev-1",
+        "on": "2027-01-08",
+        "op": "promise",
+        "evidence": ["E1"],
+        "data": {
+          "commitment_id": "C1",
+          "scope_id": "api-v1",
+          "deliverable": "versioned API specification",
+          "receiver": "integration-lead",
+          "acceptance_criterion": "receiving lead approves versioned specification",
+          "owner": "Alex",
+          "due_on": "2027-01-15",
+          "promise_evidence": "E1"
+        }
+      },
+      {
+        "id": "ev-2",
+        "on": "2027-01-08",
+        "op": "request",
+        "evidence": ["E2"],
+        "data": {
+          "commitment_id": "C2",
+          "scope_id": "runbook",
+          "deliverable": "rehearsal runbook",
+          "receiver": "integration-lead",
+          "acceptance_criterion": null
+        }
+      },
+      {
+        "id": "ev-3",
+        "on": "2027-01-08",
+        "op": "promise",
+        "evidence": ["E3"],
+        "data": {
+          "commitment_id": "C3",
+          "scope_id": "readiness",
+          "deliverable": "readiness checklist",
+          "receiver": "integration-lead",
+          "acceptance_criterion": "all checklist entries reviewed",
+          "owner": "Casey",
+          "due_on": "2027-01-20",
+          "promise_evidence": "E3"
+        }
+      }
+    ]
+  }
+}
+
+serialized = json.dumps(proposal, indent=2)
+parsed = json.loads(serialized)
+assert parsed["schema_version"] == "1.0"
+print(serialized)
+
+
+```
+
+```text
+Traceback (most recent call last):
+  File "<xbox-string>", line 62, in <module>
+    "acceptance_criterion": null
+NameError: name 'null' is not defined
+
+
+```
+
+```python
+import json
+
+proposal = {
+  "schema_version": "1.0",
+  "program_id": "NEXUS",
+  "policy": {
+    "id": "nexus-policy",
+    "approvers": ["program-lead"]
+  },
+  "period": {
+    "as_of": "2027-01-08",
+    "evidence": [
+      {
+        "id": "E1",
+        "observed_on": "2027-01-08",
+        "actor": "Alex",
+        "source": "E1",
+        "summary": "I commit to deliver the versioned API specification by Jan 15."
+      },
+      {
+        "id": "E2",
+        "observed_on": "2027-01-08",
+        "actor": "integration-lead",
+        "source": "E2",
+        "summary": "Can someone create a rehearsal runbook?"
+      },
+      {
+        "id": "E3",
+        "observed_on": "2027-01-08",
+        "actor": "Casey",
+        "source": "E3",
+        "summary": "I commit to deliver the readiness checklist by Jan 20."
+      }
+    ],
+    "events": [
+      {
+        "id": "ev-1",
+        "on": "2027-01-08",
+        "op": "promise",
+        "evidence": ["E1"],
+        "data": {
+          "commitment_id": "C1",
+          "scope_id": "api-v1",
+          "deliverable": "versioned API specification",
+          "receiver": "integration-lead",
+          "acceptance_criterion": "receiving lead approves versioned specification",
+          "owner": "Alex",
+          "due_on": "2027-01-15",
+          "promise_evidence": "E1"
+        }
+      },
+      {
+        "id": "ev-2",
+        "on": "2027-01-08",
+        "op": "request",
+        "evidence": ["E2"],
+        "data": {
+          "commitment_id": "C2",
+          "scope_id": "runbook",
+          "deliverable": "rehearsal runbook",
+          "receiver": "integration-lead",
+          "acceptance_criterion": None
+        }
+      },
+      {
+        "id": "ev-3",
+        "on": "2027-01-08",
+        "op": "promise",
+        "evidence": ["E3"],
+        "data": {
+          "commitment_id": "C3",
+          "scope_id": "readiness",
+          "deliverable": "readiness checklist",
+          "receiver": "integration-lead",
+          "acceptance_criterion": "all checklist entries reviewed",
+          "owner": "Casey",
+          "due_on": "2027-01-20",
+          "promise_evidence": "E3"
+        }
+      }
+    ]
+  }
+}
+
+serialized = json.dumps(proposal, indent=2)
+parsed = json.loads(serialized)
+assert parsed["schema_version"] == "1.0"
+print(serialized)
+
+
+```
+
+```text
+{
+  "schema_version": "1.0",
+  "program_id": "NEXUS",
+  "policy": {
+    "id": "nexus-policy",
+    "approvers": [
+      "program-lead"
+    ]
+  },
+  "period": {
+    "as_of": "2027-01-08",
+    "evidence": [
+      {
+        "id": "E1",
+        "observed_on": "2027-01-08",
+        "actor": "Alex",
+        "source": "E1",
+        "summary": "I commit to deliver the versioned API specification by Jan 15."
+      },
+      {
+        "id": "E2",
+        "observed_on": "2027-01-08",
+        "actor": "integration-lead",
+        "source": "E2",
+        "summary": "Can someone create a rehearsal runbook?"
+      },
+      {
+        "id": "E3",
+        "observed_on": "2027-01-08",
+        "actor": "Casey",
+        "source": "E3",
+        "summary": "I commit to deliver the readiness checklist by Jan 20."
+      }
+    ],
+    "events": [
+      {
+        "id": "ev-1",
+        "on": "2027-01-08",
+        "op": "promise",
+        "evidence": [
+          "E1"
+        ],
+        "data": {
+          "commitment_id": "C1",
+          "scope_id": "api-v1",
+          "deliverable": "versioned API specification",
+          "receiver": "integration-lead",
+          "acceptance_criterion": "receiving lead approves versioned specification",
+          "owner": "Alex",
+          "due_on": "2027-01-15",
+          "promise_evidence": "E1"
+        }
+      },
+      {
+        "id": "ev-2",
+        "on": "2027-01-08",
+        "op": "request",
+        "evidence": [
+          "E2"
+        ],
+        "data": {
+          "commitment_id": "C2",
+          "scope_id": "runbook",
+          "deliverable": "rehearsal runbook",
+          "receiver": "integration-lead",
+          "acceptance_criterion": null
+        }
+      },
+      {
+        "id": "ev-3",
+        "on": "2027-01-08",
+        "op": "promise",
+        "evidence": [
+          "E3"
+        ],
+        "data": {
+          "commitment_id": "C3",
+          "scope_id": "readiness",
+          "deliverable": "readiness checklist",
+          "receiver": "integration-lead",
+          "acceptance_criterion": "all checklist entries reviewed",
+          "owner": "Casey",
+          "due_on": "2027-01-20",
+          "promise_evidence": "E3"
+        }
+      }
+    ]
+  }
+}
+
+
+```
+
+{
+"schema_version": "1.0",
+"program_id": "NEXUS",
+"policy": {
+"id": "nexus-policy",
+"approvers": [
+"program-lead"
+]
+},
+"period": {
+"as_of": "2027-01-08",
+"evidence": [
+{
+"id": "E1",
+"observed_on": "2027-01-08",
+"actor": "Alex",
+"source": "E1",
+"summary": "I commit to deliver the versioned API specification by Jan 15."
+},
+{
+"id": "E2",
+"observed_on": "2027-01-08",
+"actor": "integration-lead",
+"source": "E2",
+"summary": "Can someone create a rehearsal runbook?"
+},
+{
+"id": "E3",
+"observed_on": "2027-01-08",
+"actor": "Casey",
+"source": "E3",
+"summary": "I commit to deliver the readiness checklist by Jan 20."
+}
+],
+"events": [
+{
+"id": "ev-1",
+"on": "2027-01-08",
+"op": "promise",
+"evidence": [
+"E1"
+],
+"data": {
+"commitment_id": "C1",
+"scope_id": "api-v1",
+"deliverable": "versioned API specification",
+"receiver": "integration-lead",
+"acceptance_criterion": "receiving lead approves versioned specification",
+"owner": "Alex",
+"due_on": "2027-01-15",
+"promise_evidence": "E1"
+}
+},
+{
+"id": "ev-2",
+"on": "2027-01-08",
+"op": "request",
+"evidence": [
+"E2"
+],
+"data": {
+"commitment_id": "C2",
+"scope_id": "runbook",
+"deliverable": "rehearsal runbook",
+"receiver": "integration-lead",
+"acceptance_criterion": null
+}
+},
+{
+"id": "ev-3",
+"on": "2027-01-08",
+"op": "promise",
+"evidence": [
+"E3"
+],
+"data": {
+"commitment_id": "C3",
+"scope_id": "readiness",
+"deliverable": "readiness checklist",
+"receiver": "integration-lead",
+"acceptance_criterion": "all checklist entries reviewed",
+"owner": "Casey",
+"due_on": "2027-01-20",
+"promise_evidence": "E3"
+}
+}
+]
+}
+}
