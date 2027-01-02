@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "pilot": "RIDGE-MCP-v1",
+  "implementation_commit": "979186242bf1095c7660aefa7d5c9ddb53c97dd7",
+  "client": "Claude Desktop on macOS",
+  "model_version": null,
+  "run_date_pacific": "2027-01-02",
+  "snapshot_as_of": "2027-01-08",
+  "provenance": "maintainer-supplied response and terminal confirmations",
+  "raw_receipts_independently_inspected": false,
+  "setup_observation": "initial chat connector unavailable; no RIDGE calls reported; later enabled",
+  "completed_assessments": 1,
+  "sources": [
+    {"source_id": "ado-ridge", "coverage": "complete", "retrieved_count": 3},
+    {"source_id": "jira-ridge", "coverage": "partial", "retrieved_count": 1}
+  ],
+  "dependencies": [
+    {"dependency_id": "D1", "tracking_status": "recorded", "validated": true},
+    {"dependency_id": "D2", "tracking_status": "missing", "validated": false},
+    {"dependency_id": "D3", "tracking_status": "unverified", "validated": false},
+    {"dependency_id": "D4", "tracking_status": "suspected", "validated": false},
+    {"dependency_id": "D5", "tracking_status": "recorded", "validated": false}
+  ],
+  "combined_gate": "blocked",
+  "proposals": {"block": 14, "review": 2, "total": 16},
+  "receipts": {
+    "reported": 7,
+    "maintainer_reported_content_replays_passed": 7,
+    "operations": [
+      {"tool": "list_sources"},
+      {"tool": "get_program_assessment"},
+      {"tool": "list_source_records", "source_id": "ado-ridge", "page": 1},
+      {"tool": "get_dependency_evidence", "dependency_id": "D5"},
+      {"tool": "list_reconciliation_proposals", "page": 1},
+      {"tool": "get_dependency_evidence", "dependency_id": "D2"},
+      {"tool": "get_dependency_evidence", "dependency_id": "D3"}
+    ]
+  },
+  "external_actions_authorized": false,
+  "launch_approval_authorized": false,
+  "agent_identity_authenticated": false,
+  "live_source_calls": false,
+  "enterprise_validation": false
+}

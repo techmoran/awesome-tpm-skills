@@ -1,0 +1,2 @@
+# Tested against this exact MCP Python SDK version for the initial stdio interface.
+mcp==1.29.0
