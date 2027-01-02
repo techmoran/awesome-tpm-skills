@@ -4,7 +4,7 @@ This is a proposed, contributor-facing list for awesome-tpm-skills. Each item de
 
 ## Next: source intake and integrity
 
-**v0.6 experimental:** [ADO/Jira adapter contract and RIDGE tests](source-adapters.md) address IN-02 and parts of IN-01, IN-03, IN-04, IN-06 and IN-09. The [controlled live pilot](../benchmarks/ridge-live-pilot-v1/README.md) verified narrow personal sandbox retrieval and integrity outcomes; broader connector compatibility, full reconciliation and downstream model evaluation remain open. The following items are proposed exit criteria, not completion claims.
+**v0.6 experimental:** [ADO/Jira adapter contract and RIDGE tests](source-adapters.md) address IN-02 and parts of IN-01, IN-03, IN-04, IN-06 and IN-09. The [controlled live pilot](../benchmarks/ridge-live-pilot-v1/README.md) verified narrow personal sandbox retrieval and integrity outcomes; broader connector compatibility, full reconciliation and downstream model evaluation remain open. The following items are proposed exit criteria, not completion claims. The first [v0.7 configuration review slice](connector-configuration.md) addresses part of IN-10 with a generic wizard, local metadata membership checks, independent inventory composition and coverage status. Authenticated discovery, managed credentials and reconciliation remain open.
 
 | ID | Improvement | Proposed target | Review criterion |
 | --- | --- | --- | --- |

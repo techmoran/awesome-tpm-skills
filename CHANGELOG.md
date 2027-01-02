@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased: v0.7.0 connector configuration (first review slice)
+
+- Generic credential-free configuration, local wizard, strict target and source validation, independent inventory composition and minimized local status.
+- Offline ADO/Jira date-field candidate and Jira link-type catalog inspection/membership validation; operator semantic and scope review remain required. Fictional non-RIDGE ORBIT example and mocked custom-date-field collection tests. No new live API or model validation.
+- Live authenticated discovery, managed credential provider integration, reconciliation workflow and agent-facing access remain proposed work.
+
 ## v0.6.0 — Read-only source adapters (experimental pre-release)
 
 - Common versioned local export-to-integrity adapter with ADO flat query ID manifest and batch checks, Jira enhanced-search pagination checks, declared project/scope, capture receipts and coverage errors.

@@ -39,5 +39,7 @@ jobs:
         run: python3 scripts/test_source_adapters.py
       - name: Validate sandbox HTTP collector against mocked responses
         run: python3 scripts/test_collect_source.py
+      - name: Validate generic connector configuration and local metadata checks
+        run: python3 scripts/test_configure_sources.py
       - name: Package individual skills
         run: python3 scripts/package_skills.py
