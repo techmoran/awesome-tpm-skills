@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "program_id": "PROJECT-HARBOR",
+  "as_of": "2027-01-08",
+  "max_age_days": 7,
+  "inventory": {"coverage": "complete", "scope": "Fictional HARBOR release, known delivery handoffs", "evidence_ref": "notes:release-review-jan08"},
+  "sources": [
+    {"source_id": "ADO-synthetic", "scope": "HARBOR release work items", "coverage": "complete", "observed_on": "2027-01-08", "evidence_ref": "export:ado-jan08"},
+    {"source_id": "JIRA-synthetic", "scope": "HARBOR release vendor integration", "coverage": "partial", "observed_on": "2027-01-08", "evidence_ref": "export:jira-jan08-partial"}
+  ],
+  "expectations": [
+    {"dependency_id": "D1", "certainty": "confirmed", "critical": true, "needed_by": "2027-01-20", "tracking_sources": ["ADO-synthetic"], "evidence_ref": "notes:security-review"},
+    {"dependency_id": "D2", "certainty": "confirmed", "critical": true, "needed_by": "2027-01-15", "tracking_sources": ["ADO-synthetic"], "evidence_ref": "notes:capacity-commitment"},
+    {"dependency_id": "D3", "certainty": "confirmed", "critical": true, "needed_by": "2027-01-17", "tracking_sources": ["JIRA-synthetic"], "evidence_ref": "notes:vendor-integration"},
+    {"dependency_id": "D4", "certainty": "suspected", "critical": false, "needed_by": "2027-01-23", "tracking_sources": ["ADO-synthetic"], "evidence_ref": "notes:possible-legal-review"},
+    {"dependency_id": "D5", "certainty": "confirmed", "critical": true, "needed_by": "2027-01-20", "tracking_sources": ["ADO-synthetic", "JIRA-synthetic"], "evidence_ref": "notes:network-handoff"}
+  ],
+  "records": [
+    {"source_id": "ADO-synthetic", "record_id": "101", "dependency_id": "D1", "owner": "Alex Example", "due_on": "2027-01-18", "acknowledgment": "accepted", "ack_evidence_ref": "notes:security-owner-acceptance", "updated_on": "2027-01-08", "evidence_ref": "export:ado-101"},
+    {"source_id": "ADO-synthetic", "record_id": "105", "dependency_id": "D5", "owner": "Casey Example", "due_on": "2027-01-19", "acknowledgment": "accepted", "ack_evidence_ref": "notes:network-acceptance", "updated_on": "2027-01-07", "evidence_ref": "export:ado-105"},
+    {"source_id": "JIRA-synthetic", "record_id": "VEND-5", "dependency_id": "D5", "owner": "Jordan Example", "due_on": "2027-01-22", "acknowledgment": "unknown", "ack_evidence_ref": null, "updated_on": "2026-12-30", "evidence_ref": "export:jira-vend-5"}
+  ]
+}
