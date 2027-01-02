@@ -14,7 +14,7 @@ TPMs spend time reconciling information, identifying dependencies and translatin
 
 ## Project direction
 
-The longer-term goal is to explore TPM as a Service: specialized skills working with a human TPM lead and a shared, evidence-backed program state. See the [proposed roadmap](docs/roadmap.md), [dependency intelligence design](docs/dependency-intelligence-design.md) and [planned synthetic scenarios](docs/dependency-intelligence-scenarios.md). The longer-term orchestration is a design proposal; the dependency implementation is an experimental pre-release, with offline results reported separately.
+The longer-term goal is to explore TPM as a Service: specialized skills working with a human TPM lead and a shared, evidence-backed program state. See the [proposed roadmap](docs/roadmap.md) and [public improvement backlog](docs/backlog.md) for upcoming work and contribution opportunities. See the [dependency intelligence design](docs/dependency-intelligence-design.md) and [planned synthetic scenarios](docs/dependency-intelligence-scenarios.md). The longer-term orchestration is a design proposal; the dependency implementation is an experimental pre-release, with offline results reported separately.
 
 The v0.5.0 review candidate adds a shared [Program Data Integrity Engine](docs/program-data-integrity.md): a read-only offline gate for normalized dependency data that distinguishes missing tracking from unverified coverage, flags conflicts and preserves evidence. No live connectors are implemented yet.
 
