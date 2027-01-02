@@ -8,7 +8,7 @@ from pathlib import Path
 
 from collect_source import validate_source, write_new
 from program_data_integrity import items, need, obj, reject_duplicates, string
-from source_adapters import normalize, rows
+from source_adapters import normalize, rows, utc_timestamp
 
 CONFIG_VERSION = "1.0"
 MODE = "personal-sandbox-read-only"
@@ -25,14 +25,21 @@ def read_json(path):
     return json.loads(raw, object_pairs_hook=reject_duplicates)
 
 
-def safe_output(path, value):
-    """Never overwrite, and only write to ignored .local inside a Git checkout."""
+def validate_output(path):
+    """Only write to ignored .local inside a Git checkout."""
     path = Path(path).resolve()
     for parent in path.parents:
         if (parent / ".git").exists():
             need(".local" in path.relative_to(parent).parts[:-1], "use ignored .local directory")
             break
-    write_new(path, value)
+    if path.exists():
+        raise FileExistsError("output exists")
+    need(path.parent.is_dir(), "output directory must exist")
+    return path
+
+
+def safe_output(path, value):
+    write_new(validate_output(path), value)
 
 
 def source_spec(config):
@@ -184,6 +191,75 @@ def wizard(ask=input):
             return config
 
 
+def reviewed_discovery(receipt):
+    """Validate local receipt shape; this does not authenticate the saved receipt."""
+    from discover_source import target_spec
+    obj(receipt, {"schema_version", "mode", "target", "resolved_project", "observed_at",
+                  "errors", "candidates", "scope_verified"}, "metadata receipt")
+    need(receipt["schema_version"] == "1.0" and receipt["mode"] == MODE,
+         "unsupported discovery receipt")
+    need(receipt["scope_verified"] is False and receipt["errors"] == [], "successful unverified receipt required")
+    utc_timestamp(receipt["observed_at"], "metadata observation")
+    t = target_spec(receipt["target"])
+    project = receipt["resolved_project"]
+    if t["vendor"] == "ado":
+        need(project == t["project"], "ADO target mismatch")
+    else:
+        identifier(project, r"[1-9][0-9]*", "invalid resolved Jira project")
+        need(not t["project"].isdigit() or project == t["project"], "Jira target mismatch")
+    c = obj(receipt["candidates"], {"vendor", "date_fields", "link_types", "scope_verified",
+                                   "selection_required"}, "metadata candidates")
+    need(c["vendor"] == t["vendor"] and c["scope_verified"] is False and c["selection_required"] is True,
+         "candidate scope/selection mismatch")
+    dates, links = items(c["date_fields"], "date fields"), items(c["link_types"], "link types")
+    date_ids, link_ids = [], []
+    for f in dates:
+        obj(f, {"id", "name"}, "date candidate")
+        date_ids.append(identifier(f["id"], r"[A-Za-z][A-Za-z0-9_.]*", "invalid date ID"))
+        label(f["name"])
+    for link in links:
+        obj(link, {"id", "name", "inward", "outward"}, "link candidate")
+        link_ids.append(identifier(link["id"], r"[1-9][0-9]*", "invalid link ID"))
+        for k in ("name", "inward", "outward"):
+            label(link[k])
+    need(bool(date_ids) and len(date_ids) == len(set(date_ids)), "no unique date candidates")
+    need(len(link_ids) == len(set(link_ids)), "duplicate link candidates")
+    need((t["vendor"] == "ado" and not links) or (t["vendor"] == "jira" and bool(links)),
+         "missing or unexpected link candidates")
+    return t, project, c
+
+
+def wizard_from_discovery(receipts, ask=input, show=print):
+    need(1 <= len(receipts) <= MAX_SOURCES, "invalid receipt count")
+    reviewed = [reviewed_discovery(r) for r in receipts]
+    show("Local discovery receipts are untrusted evidence; review target and meaning of each mapping.")
+    need(ask("Confirm personal fictional sandboxes only (type YES): ").strip() == "YES",
+         "personal sandbox confirmation required")
+    sources = []
+    for t, project, c in reviewed:
+        show(f"Target: {t['vendor']} / {t['tenant']} / {project}")
+        sid = ask("Unique source ID: ").strip()
+        show("Date field candidates (select commitment due date, not updated date):")
+        for f in c["date_fields"]:
+            show(f"  {f['id']} | {f['name']}")
+        due = ask("Reviewed date field ID: ").strip()
+        need(due in {f["id"] for f in c["date_fields"]}, "date not in receipt")
+        links = []
+        if t["vendor"] == "jira":
+            show("Link candidates (review execution dependency semantics):")
+            for link in c["link_types"]:
+                show(f"  {link['id']} | {link['name']} ({link['inward']} / {link['outward']})")
+            links = [x.strip() for x in ask("Reviewed dependency IDs (comma-separated): ").split(",")]
+            need(set(links) <= {l["id"] for l in c["link_types"]}, "link ID not in receipt")
+        need(ask("Confirm target and mapping semantics reviewed (type YES): ").strip() == "YES",
+             "mapping review required")
+        sources.append({"source_id": sid, "vendor": t["vendor"], "tenant": t["tenant"],
+                        "project": project, "due_field": due, "jira_dependency_type_ids": links})
+    config = {"schema_version": CONFIG_VERSION, "mode": MODE, "sources": sources}
+    configured_sources(config)
+    return config
+
+
 def emit(value):
     print(json.dumps(value, indent=2, ensure_ascii=False))
 
@@ -193,6 +269,7 @@ def main():
     sub = p.add_subparsers(dest="command", required=True)
     q = sub.add_parser("init", help="interactive local configuration; no tokens")
     q.add_argument("--out", type=Path, required=True)
+    q.add_argument("--discovery", type=Path, action="append", help="use one saved discovery receipt per source")
     q = sub.add_parser("validate", help="validate configuration syntax and target uniqueness")
     q.add_argument("--config", type=Path, required=True)
     q = sub.add_parser("build", help="combine config and an independent program inventory")
@@ -215,7 +292,9 @@ def main():
         if args.command == "init":
             need(sys.stdin.isatty(), "interactive terminal required")
             need(not args.out.exists(), "output exists")
-            safe_output(args.out, wizard())
+            validate_output(args.out)
+            config = wizard_from_discovery([read_json(f) for f in args.discovery]) if args.discovery else wizard()
+            safe_output(args.out, config)
         elif args.command == "validate":
             sources = configured_sources(read_json(args.config))
             emit({"valid": True, "source_count": len(sources), "connected": False,
