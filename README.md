@@ -6,7 +6,7 @@
 
 Turn scattered program information into decision-ready artifacts: leadership updates, risks, dependencies, capacity plans, readiness reviews and more. Built for technical program managers, engineering leaders, infrastructure teams and product operations.
 
-> **Experimental pre-release (v0.5.0)** — independent open-source project. Not endorsed or certified by any employer or platform. All examples are synthetic.
+> **Experimental pre-release (v0.7.0)** — independent open-source project. Not endorsed or certified by any employer or platform. All examples are synthetic.
 
 ## Why this exists
 
@@ -18,7 +18,7 @@ The longer-term goal is to explore TPM as a Service: specialized skills working 
 
 v0.5.0 adds a shared [Program Data Integrity Engine](docs/program-data-integrity.md): a read-only offline gate for normalized dependency data that distinguishes missing tracking from unverified coverage, flags conflicts and preserves evidence. That release did not include live connectors. The [HARBOR pilot](benchmarks/harbor-pilot-v1/README.md) documents the two model responses and their limitations.
 
-v0.6.0 (experimental) adds [read-only ADO and Jira export adapters](docs/source-adapters.md), with coverage receipts, explicit mapping, link observations and a downstream boundary. The [personal sandbox collector](docs/live-sandbox-pilot.md) supports bounded read-only retrieval with locally prompted credentials. The [RIDGE live pilot](benchmarks/ridge-live-pilot-v1/README.md) retrieved 2 ADO and 1 Jira records in two personal fictional sandboxes and matched all five expected dependency classifications; this is not production or enterprise-scale validation. Generic connector onboarding is planned for v0.7.
+v0.6.0 (experimental) adds [read-only ADO and Jira export adapters](docs/source-adapters.md), with coverage receipts, explicit mapping, link observations and a downstream boundary. The [personal sandbox collector](docs/live-sandbox-pilot.md) supports bounded read-only retrieval with locally prompted credentials. The [RIDGE live pilot](benchmarks/ridge-live-pilot-v1/README.md) retrieved 2 ADO and 1 Jira records in two personal fictional sandboxes and matched all five expected dependency classifications; this is not production or enterprise-scale validation. The [v0.7 connector onboarding guide](docs/connector-configuration.md) introduces a generic local wizard, credential-free project configuration, targeted read-only metadata discovery, reviewed field selection, optional native OS credential reuse and evidence-linked reconciliation proposals. The [v0.7 RIDGE connector pilot](benchmarks/ridge-connector-pilot-v1/README.md) reports end-to-end personal sandbox discovery, macOS Keychain reuse, collection and reconciliation: 5/5 expected classifications, 8 blocking proposals and 1 review. Windows native-store validation remains offline only. This is an experimental local connector workflow, not a hosted service or enterprise certification.
 
 ## Benchmark
 

@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "pilot": "RIDGE-v0.7",
+  "implementation_commit": "86a2e5a2f50b743c3a262a83446c4a141a1a97d4",
+  "provenance": "maintainer-reported sanitized terminal transcription",
+  "independent_raw_artifact_verification": false,
+  "native_backend": "macOS Keychain",
+  "discovery": {"ado": "candidates_retrieved", "jira": "candidates_retrieved", "scope_verified": false},
+  "sources": [
+    {"vendor": "ado", "retrieved_count": 2, "coverage": "complete", "scope_attested": true, "collection_findings": []},
+    {"vendor": "jira", "retrieved_count": 1, "coverage": "complete", "scope_attested": true, "collection_findings": []}
+  ],
+  "dependencies": [
+    {"dependency_id": "D1", "tracking_status": "recorded", "validated": true},
+    {"dependency_id": "D2", "tracking_status": "missing", "validated": false},
+    {"dependency_id": "D3", "tracking_status": "missing", "validated": false},
+    {"dependency_id": "D4", "tracking_status": "suspected", "validated": false},
+    {"dependency_id": "D5", "tracking_status": "recorded", "validated": false}
+  ],
+  "proposals": [
+    {"level": "block", "dependency_id": "D2", "code": "TRACKING_MISSING"},
+    {"level": "block", "dependency_id": "D3", "code": "TRACKING_MISSING"},
+    {"level": "block", "dependency_id": "D5", "code": "DATE_CONFLICT"},
+    {"level": "block", "dependency_id": "D5", "code": "ACK_NOT_ACCEPTED"},
+    {"level": "block", "dependency_id": "D5", "code": "OWNER_MISSING"},
+    {"level": "block", "dependency_id": "D5", "code": "ACK_NOT_ACCEPTED"},
+    {"level": "block", "dependency_id": "D5", "code": "DUE_AFTER_NEEDED_BY"},
+    {"level": "block", "dependency_id": "D5", "code": "OWNER_MISSING"},
+    {"level": "review", "dependency_id": "D4", "code": "SUSPECTED_DEPENDENCY_VERIFY"}
+  ],
+  "combined_gate": "blocked",
+  "external_actions_authorized": false,
+  "launch_approval_authorized": false,
+  "new_model_evaluation": false
+}

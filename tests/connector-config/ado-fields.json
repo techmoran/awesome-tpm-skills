@@ -1,0 +1,8 @@
+{
+  "count": 3,
+  "value": [
+    {"referenceName": "Custom.CommitmentDue", "name": "Commitment Due", "type": "dateTime"},
+    {"referenceName": "System.ChangedDate", "name": "Changed Date", "type": "dateTime"},
+    {"referenceName": "System.Title", "name": "Title", "type": "string"}
+  ]
+}

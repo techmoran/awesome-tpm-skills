@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "mode": "personal-sandbox-read-only",
+  "sources": [
+    {
+      "source_id": "engineering",
+      "vendor": "ado",
+      "tenant": "fictional-orbit-lab",
+      "project": "ORBIT-DELIVERY",
+      "due_field": "Custom.CommitmentDue",
+      "jira_dependency_type_ids": []
+    },
+    {
+      "source_id": "vendor-delivery",
+      "vendor": "jira",
+      "tenant": "11111111-2222-4333-8444-555555555555",
+      "project": "6001",
+      "due_field": "customfield_11002",
+      "jira_dependency_type_ids": ["12000"]
+    }
+  ]
+}

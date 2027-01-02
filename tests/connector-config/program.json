@@ -1,0 +1,28 @@
+{
+  "program_id": "PROJECT-ORBIT",
+  "as_of": "2027-01-08",
+  "max_age_days": 7,
+  "inventory": {
+    "coverage": "complete",
+    "scope": "Two known fictional delivery handoffs; not a claim of omniscience",
+    "evidence_ref": "fictional:orbit:independent-plan"
+  },
+  "expectations": [
+    {
+      "dependency_id": "ORBIT-D1",
+      "certainty": "confirmed",
+      "critical": true,
+      "needed_by": "2027-01-15",
+      "tracking_sources": ["engineering", "vendor-delivery"],
+      "evidence_ref": "fictional:orbit:security-review"
+    },
+    {
+      "dependency_id": "ORBIT-D2",
+      "certainty": "suspected",
+      "critical": false,
+      "needed_by": null,
+      "tracking_sources": ["vendor-delivery"],
+      "evidence_ref": "fictional:orbit:possible-training"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+[
+  {"id": "customfield_11002", "name": "Vendor commitment date", "schema": {"type": "date"}},
+  {"id": "updated", "name": "Updated", "schema": {"type": "datetime"}},
+  {"id": "summary", "name": "Summary", "schema": {"type": "string"}}
+]

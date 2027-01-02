@@ -1,0 +1,6 @@
+{
+  "issueLinkTypes": [
+    {"id": "12000", "name": "Delivery prerequisite", "inward": "requires", "outward": "enables"},
+    {"id": "12001", "name": "Related", "inward": "relates to", "outward": "relates to"}
+  ]
+}

@@ -1,3 +1,16 @@
+# v0.7.0 — Connector Onboarding and Dependency Reconciliation (experimental pre-release)
+
+- Generic credential-free configuration and guided ADO/Jira field/link selection, targeted authenticated metadata GET requests and explicit source/scope review. Local CLI, not an enterprise connector service.
+- Optional explicitly selected macOS Keychain or Windows Credential Manager reuse; tenant binding, bounded local expiration and no plaintext fallback. Interactive prompt mode remains the default.
+- Deterministic read-only reconciliation from the local bundle: input hashes, coverage, compared native revisions and claims, missing versus unverified, evidence-linked corrective action proposals. No automatic source precedence, tracker updates or launch approval.
+- 155 focused offline unit tests across configuration, discovery, credentials, reconciliation, collector, adapter and integrity engine; earlier offline benchmarks preserved. 125 behavioral fixtures are not executed model tests.
+- [RIDGE v0.7 controlled live pilot](benchmarks/ridge-connector-pilot-v1/README.md): maintainer-reported macOS credential reuse, ADO/Jira metadata discovery and collection (2 + 1 records, both operator-attested complete), 5/5 expected classifications, 8 blocking and 1 review proposal. Gate correctly blocked; no external actions authorized. Windows native-store behavior remains untested on-device, no production or new LLM validation.
+- [Public backlog](docs/backlog.md) retains broader connectors, native agent-facing interface, centralized authentication, guided crosswalk/review improvements and dated resolution ledger.
+
+Experimental pre-release; not production-ready. Apache-2.0. No private captures, employer information or credentials published.
+
+---
+
 # v0.6.0 — Read-only ADO and Jira source adapters (experimental pre-release)
 
 - Bounded, locally authenticated read-only source collector and offline normalization to the shared integrity engine; stable ID mappings, scope and capture receipts, reviewable dependency links, revision-bound owner and acknowledgment evidence. No external writes or launch authorization.
