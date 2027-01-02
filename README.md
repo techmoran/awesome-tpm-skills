@@ -18,7 +18,7 @@ The longer-term goal is to explore TPM as a Service: specialized skills working 
 
 v0.5.0 adds a shared [Program Data Integrity Engine](docs/program-data-integrity.md): a read-only offline gate for normalized dependency data that distinguishes missing tracking from unverified coverage, flags conflicts and preserves evidence. No live connectors are implemented yet. The [HARBOR pilot](benchmarks/harbor-pilot-v1/README.md) documents the two model responses and their limitations.
 
-The v0.6.0 review candidate adds [read-only ADO and Jira export adapters](docs/source-adapters.md), with coverage receipts, explicit mapping, link observations and a downstream boundary. They use fictional vendor-shaped exports locally; no live transport or authentication is implemented.
+The v0.6.0 review candidate adds [read-only ADO and Jira export adapters](docs/source-adapters.md), with coverage receipts, explicit mapping, link observations and a downstream boundary. A separate [personal sandbox collector](docs/live-sandbox-pilot.md) supports bounded read-only retrieval with locally prompted credentials. Mock tests pass; live compatibility is not yet verified.
 
 ## Benchmark
 
@@ -89,6 +89,7 @@ python3 scripts/test_commitment_state.py
 python3 benchmarks/nexus-pilot-v1/replay_nexus.py
 python3 scripts/test_program_data_integrity.py
 python3 scripts/test_source_adapters.py
+python3 scripts/test_collect_source.py
 python3 scripts/package_skills.py
 ```
 
