@@ -3,11 +3,12 @@
 ## Unreleased: v0.7.0 connector onboarding and reconciliation (review candidate)
 
 - Generic credential-free configuration, local wizard, strict target and source validation, independent inventory composition and minimized local status.
-- Offline ADO/Jira date-field candidate and Jira link-type catalog inspection/membership validation; operator semantic and scope review remain required. Fictional non-RIDGE ORBIT example and mocked custom-date-field collection tests. No new live API or model validation.
-- Targeted authenticated read-only discovery helper with fixed vendor GET allowlists, Jira key-to-numeric-ID lookup, ADO optional work item type field intersection, minimized local receipts and receipt-to-wizard reviewed mapping selection. 20 new mocked tests; no live rerun.
-- Optional explicitly selected native macOS/Windows credential storage, tenant-bound reuse, local UTC expiration, replacement/removal, no plaintext fallback; prompt mode unchanged. 16 fake-store and CLI tests, native OS validation pending.
+- Offline ADO/Jira date-field candidate and Jira link-type catalog inspection/membership validation; operator semantic and scope review remain required. Fictional non-RIDGE ORBIT example and mocked custom-date-field collection tests. No new model validation.
+- Targeted authenticated read-only discovery helper with fixed vendor GET allowlists, Jira key-to-numeric-ID lookup, ADO optional work item type field intersection, minimized local receipts and receipt-to-wizard reviewed mapping selection. 20 new mocked tests; the macOS pilot below exercised live discovery.
+- Optional explicitly selected native macOS/Windows credential storage, tenant-bound reuse, local UTC expiration, replacement/removal, no plaintext fallback; prompt mode unchanged. 16 fake-store and CLI tests; macOS tested in one personal pilot, Windows live testing pending.
 - Read-only deterministic reconciliation proposals with input hashes, coverage, compared revision-bound claims and preserved conflicts. 14 offline tests; no external changes, implicit approval or automatic matching.
-- Broad project picker, OAuth/central credential provider integration, dated resolution ledger and agent-facing access remain proposed work.
+- [RIDGE v0.7 live connector pilot](benchmarks/ridge-connector-pilot-v1/README.md): maintainer-reported macOS Keychain enrollment/reuse, ADO and Jira metadata discovery, guided setup, 2 ADO + 1 Jira records with operator-attested complete coverage, and 5/5 expected dependency classifications; 9 proposals (8 block, 1 review), gate blocked. Native Windows, enterprise and model validation remain open.
+- Broad project picker, OAuth/central credential provider integration, dated resolution ledger, guided crosswalk workflow, clearer CLI errors and agent-facing access remain proposed work.
 
 ## v0.6.0 — Read-only source adapters (experimental pre-release)
 

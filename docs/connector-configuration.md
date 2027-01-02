@@ -115,7 +115,7 @@ Use Python's actual command on your OS (`python3` on macOS or `python` on Window
 
 ## Optional credential reuse (macOS and Windows)
 
-Prompt mode remains fully supported and requires no additional packages. To reduce repeated token entry, install the optional dependency in a trusted local Python environment (prefer a virtual environment). It uses the [Python keyring library](https://github.com/jaraco/keyring) with only the explicitly instantiated macOS Keychain or Windows Credential Manager backend. Linux and headless environments continue to use interactive prompt mode; no file-based or plaintext fallback. The native integrations are implemented but not yet tested on those operating systems in this review candidate.
+Prompt mode remains fully supported and requires no additional packages. To reduce repeated token entry, install the optional dependency in a trusted local Python environment (prefer a virtual environment). It uses the [Python keyring library](https://github.com/jaraco/keyring) with only the explicitly instantiated macOS Keychain or Windows Credential Manager backend. Linux and headless environments continue to use interactive prompt mode; no file-based or plaintext fallback. The [controlled RIDGE v0.7 pilot](../benchmarks/ridge-connector-pilot-v1/README.md) reports live macOS Keychain reuse for both vendors; Windows native-store behavior remains unverified on-device.
 
 ```sh
 python3 -m venv .local/venv
@@ -161,8 +161,9 @@ Each proposal is marked proposed, not approved or applied. Review the cited evid
 
 ## Next development scope
 
-- Targeted discovery now has mocked HTTP and receipt-to-wizard checks. Optional native credential reuse has fake-store tests only. Broader project selection, OAuth or centralized credential-provider integration, vendor-specific permission compatibility and connection diagnostics beyond current metadata/coverage summaries remain open. Review and test within isolated sandbox before considering any broader use.
+- Targeted discovery now has mocked HTTP and receipt-to-wizard checks. Optional native credential reuse has fake-store tests and one reported macOS pilot; Windows live validation remains open. Broader project selection, OAuth or centralized credential-provider integration, vendor-specific permission compatibility and connection diagnostics beyond current metadata/coverage summaries remain open. Review and test within isolated sandbox before considering any broader use.
+- Improve the onboarding confirmation prompts and diagnostic messages, and guide the local review-and-save crosswalk step so that a missing snapshot is clearly identified. Preserve explicit human review.
 - Cross-system reconciliation now generates evidence-linked proposals. A dated resolution/approval ledger, reviewed correction workflow and UI remain planned; keep the independent inventory and acceptable-source semantics.
 - Optional agent-facing interface (MCP or equivalent), scheduled assessments and policy checks. Keep the standalone local workflow and file imports. No external writes or implicit launch approval.
 
-This candidate has offline tests, mocked custom-field collection and metadata retrieval, fake credential-store tests and deterministic reconciliation tests (including refusal paths), not renewed live, native OS store or enterprise validation. Previous RIDGE pilot evidence is unchanged.
+This candidate has offline tests, mocked custom-field collection and metadata retrieval, fake credential-store tests and deterministic reconciliation tests (including refusal paths), and one reported controlled macOS/live ADO and Jira sandbox pilot. No Windows native-store, enterprise or new model validation. Previous RIDGE pilot evidence is unchanged.
