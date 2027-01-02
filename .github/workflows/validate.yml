@@ -31,5 +31,7 @@ jobs:
         run: python3 scripts/test_lumen_replay.py
       - name: Validate Persistent Commitment Intelligence state and regression cases
         run: python3 scripts/test_commitment_state.py
+      - name: Replay frozen NEXUS commitment pilot
+        run: python3 benchmarks/nexus-pilot-v1/replay_nexus.py
       - name: Package individual skills
         run: python3 scripts/package_skills.py
