@@ -4,6 +4,8 @@ This is a proposed, contributor-facing list for awesome-tpm-skills. Each item de
 
 ## Next: source intake and integrity
 
+**v0.6 review candidate:** [Offline ADO/Jira adapter contract and RIDGE tests](source-adapters.md) address IN-02 and parts of IN-01, IN-03, IN-04, IN-06 and IN-09. Candidate links and review evidence are preserved; full reconciliation, live acquisition and downstream model evaluation remain open. The following items are proposed exit criteria, not completion claims.
+
 | ID | Improvement | Proposed target | Review criterion |
 | --- | --- | --- | --- |
 | IN-01 | Preserve missing vs unverified in downstream prose | v0.6 | A consuming agent never asserts absence or creates a replacement based on partial/unavailable/stale coverage. Blocked gate is explicitly provisional only; verify with HARBOR and negative fixtures. |
