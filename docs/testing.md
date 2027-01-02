@@ -42,7 +42,7 @@ Run `python3 scripts/test_dependency_state.py` from the root. This replays three
 
 Run `python3 scripts/test_commitment_state.py` from the repository root. This replays three hand-authored NEXUS proposals against trusted prior state, checks unauthorized owner/date changes, approved transfer and revision, receiving acceptance and no-update/omission, and rejects malformed or altered state. See [offline results](commitment-intelligence-validation.md). Twenty added behavioral fixtures bring the collection to 125 across 11 skills; run `python3 benchmarks/nexus-pilot-v1/replay_nexus.py` to verify the preserved actual Gemini final answers and exact trusted-prior prefixes. See [observed results](../benchmarks/nexus-pilot-v1/NEXUS_Pilot_Results.md). No live model is invoked by replay.
 
-## Program Data Integrity (v0.5.0 review candidate)
+## Program Data Integrity (v0.5.0 experimental pre-release)
 
 Run `python3 scripts/test_program_data_integrity.py`. The fictional HARBOR fixture and expected report test complete versus partial coverage, confirmed versus suspected handoffs, cross-source conflicts, missing fields, stale evidence, explicit acknowledgment, date alignment and fail-closed malformed input. The 23 unittest methods include 15 malformed mutations. This validates deterministic checks only; no source connection, model invocation or real-world completeness claim. See [engine contract](program-data-integrity.md).
 
