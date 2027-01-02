@@ -1,4 +1,4 @@
-# v0.7.0 — Connector onboarding and reconciliation (unreleased review candidate)
+# v0.7.0 — Connector Onboarding and Dependency Reconciliation (experimental pre-release)
 
 - Generic credential-free configuration and guided ADO/Jira field/link selection, targeted authenticated metadata GET requests and explicit source/scope review. Local CLI, not an enterprise connector service.
 - Optional explicitly selected macOS Keychain or Windows Credential Manager reuse; tenant binding, bounded local expiration and no plaintext fallback. Interactive prompt mode remains the default.
@@ -7,7 +7,7 @@
 - [RIDGE v0.7 controlled live pilot](benchmarks/ridge-connector-pilot-v1/README.md): maintainer-reported macOS credential reuse, ADO/Jira metadata discovery and collection (2 + 1 records, both operator-attested complete), 5/5 expected classifications, 8 blocking and 1 review proposal. Gate correctly blocked; no external actions authorized. Windows native-store behavior remains untested on-device, no production or new LLM validation.
 - [Public backlog](docs/backlog.md) retains broader connectors, native agent-facing interface, centralized authentication, guided crosswalk/review improvements and dated resolution ledger.
 
-Candidate only, pending maintainer release approval. Apache-2.0. No private captures, employer information or credentials published.
+Experimental pre-release; not production-ready. Apache-2.0. No private captures, employer information or credentials published.
 
 ---
 

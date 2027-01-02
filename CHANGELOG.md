@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased: v0.7.0 connector onboarding and reconciliation (review candidate)
+## v0.7.0 — Connector Onboarding and Dependency Reconciliation (experimental pre-release)
 
 - Generic credential-free configuration, local wizard, strict target and source validation, independent inventory composition and minimized local status.
 - Offline ADO/Jira date-field candidate and Jira link-type catalog inspection/membership validation; operator semantic and scope review remain required. Fictional non-RIDGE ORBIT example and mocked custom-date-field collection tests. No new model validation.

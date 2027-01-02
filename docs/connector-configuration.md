@@ -1,6 +1,6 @@
-# Connector configuration and onboarding (v0.7 review candidate)
+# Connector configuration and onboarding (v0.7 experimental pre-release)
 
-v0.6 verified a narrow two-source personal sandbox pilot. This v0.7 review candidate removes the hard-coded RIDGE inventory from onboarding and adds targeted read-only metadata discovery: configure an arbitrary personal fictional project and combine it with separately maintained expectations. It is a local CLI, not an enterprise connector, hosted wizard, OAuth service or MCP server.
+v0.6 verified a narrow two-source personal sandbox pilot. This v0.7 experimental release removes the hard-coded RIDGE inventory from onboarding and adds targeted read-only metadata discovery: configure an arbitrary personal fictional project and combine it with separately maintained expectations. It is a local CLI, not an enterprise connector, hosted wizard, OAuth service or MCP server.
 
 ## What is implemented
 
@@ -166,4 +166,4 @@ Each proposal is marked proposed, not approved or applied. Review the cited evid
 - Cross-system reconciliation now generates evidence-linked proposals. A dated resolution/approval ledger, reviewed correction workflow and UI remain planned; keep the independent inventory and acceptable-source semantics.
 - Optional agent-facing interface (MCP or equivalent), scheduled assessments and policy checks. Keep the standalone local workflow and file imports. No external writes or implicit launch approval.
 
-This candidate has offline tests, mocked custom-field collection and metadata retrieval, fake credential-store tests and deterministic reconciliation tests (including refusal paths), and one reported controlled macOS/live ADO and Jira sandbox pilot. No Windows native-store, enterprise or new model validation. Previous RIDGE pilot evidence is unchanged.
+This release has offline tests, mocked custom-field collection and metadata retrieval, fake credential-store tests and deterministic reconciliation tests (including refusal paths), and one reported controlled macOS/live ADO and Jira sandbox pilot. No Windows native-store, enterprise or new model validation. Previous RIDGE pilot evidence is unchanged.
