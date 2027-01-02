@@ -1,3 +1,16 @@
+# v0.5.0 — Program Data Integrity (experimental pre-release)
+
+A shared, read-only offline gate for dependency tracking integrity. Eleven portable skills remain separately installable. No live tracker connectors or autonomous external actions.
+
+- Distinguish confirmed missing records within complete, fresh declared source scopes from unverified tracking in partial, stale or unavailable sources. Preserve suspected dependencies, native record IDs, evidence references, conflicting owners/dates, freshness and schedule alignment.
+- Fictional HARBOR fixture: 4 known confirmed, 2 recorded, 1 validated, 1 suspected; gate blocked. 23 deterministic offline unittest methods, including 15 malformed-input mutations; earlier regression scripts and benchmark replays preserved. 125 behavioral fixtures are prompts and criteria, not executed model tests.
+- [HARBOR evaluation](benchmarks/harbor-pilot-v1/README.md): Gemini Auto first response 7/10; user-supplied Claude response 9/10 (reported Opus 5.6 medium, model/run provenance not independently verified). Both refused launch approval but missed explicit provisional-only language; Gemini contradicted the missing/unverified distinction and Claude overstated acceptable-source requirements. No independent repeats or control arm, no claim of provider reliability or live integration.
+- [Public improvement backlog](docs/backlog.md): 23 proposed improvements with review criteria and target versions, including source adapters (ADO, Jira, Rally, GitHub), independent evidence and coverage, cross-system reconciliation, risk and commitment enhancements, agent receipts, governance, shared state and TPM orchestration. [Roadmap](docs/roadmap.md) describes the human-led TPM as a Service concept. These are planned contributions, not released capabilities or delivery promises.
+
+Run the [engine contract and synthetic example](docs/program-data-integrity.md) offline. An integrity pass is not evidence authentication, verified delivery or launch approval. The independent project uses Apache-2.0 and fictional examples. Previous release tags and benchmarks are unchanged.
+
+---
+
 # v0.4.0 — Persistent Commitment Intelligence (experimental pre-release)
 
 January 1, 2027 (Pacific). Adds the standalone eleventh skill, `commitment-intelligence`. Existing skills, frozen benchmarks and earlier tags remain unchanged.
