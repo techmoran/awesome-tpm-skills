@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased: v0.6.0 Read-only source adapters
+
+- Common versioned local export-to-integrity adapter with ADO flat query ID manifest and batch checks, Jira enhanced-search pagination checks, declared project/scope, capture receipts and coverage errors.
+- Explicit revision-bound mapping and owner/acknowledgment evidence, candidate dependency link observations and reviewed link mapping, combined gate with provisional-only downstream boundary and acceptable-source semantics.
+- Fictional RIDGE fixture and frozen expected result, 32 offline methods (including 20 malformed mutations). No live retrieval, credentials, external writes or model evaluations.
+
 ## v0.5.0 — Program Data Integrity (experimental pre-release)
 
 - Read-only shared normalized dependency intake with explicit source coverage, missing versus unverified tracking, conflicts, freshness and evidence references.
