@@ -37,3 +37,7 @@ Run `python3 scripts/test_risk_state.py` from the root. It replays the five fict
 ## Dependency Intelligence regression (v0.3.0 review candidate)
 
 Run `python3 scripts/test_dependency_state.py` from the root. This replays three hand-authored LUMEN proposals and checks supported critical-path calculation, omission, owner conflict, authorized transfer, receiving acceptance, baseline continuity, evidence reference validation, policy mismatch, tampered history and CLI safeguards. See [offline results and limitations](dependency-intelligence-validation.md). Nineteen added behavioral fixtures bring the collection to 105. Run `python3 scripts/test_lumen_replay.py` to check hashes and replay the original v1.0 Gemini pilot outcomes with the preserved validator. The v1.1 fixes were verified offline only; the new fixtures are not live-model results.
+
+## Commitment Intelligence regression (v0.4.0 review candidate)
+
+Run `python3 scripts/test_commitment_state.py` from the repository root. This replays three hand-authored NEXUS proposals against trusted prior state, checks unauthorized owner/date changes, approved transfer and revision, receiving acceptance and no-update/omission, and rejects malformed or altered state. See [offline results](commitment-intelligence-validation.md). Twenty added behavioral fixtures bring the collection to 125 across 11 skills; no NEXUS live model run yet.
