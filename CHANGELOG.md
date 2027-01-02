@@ -5,7 +5,7 @@
 - Read-only shared normalized dependency intake with explicit source coverage, missing versus unverified tracking, conflicts, freshness and evidence references.
 - Synthetic HARBOR snapshot, expected report, deterministic CLI and offline regression tests. No live source integrations.
 - Add a public improvement backlog with proposed version targets and acceptance criteria.
-- Interim HARBOR downstream pilot: Gemini first response scored 7/10 on the predeclared rubric, including a critical failure to preserve unverified versus missing in prose. Claude pending sign-in; no comparative claim.
+- HARBOR downstream pilot: Gemini first response 7/10 and user-supplied Claude response 9/10 on the frozen rubric. Both missed the explicit provisional-only requirement; Gemini also confused unverified with absence. Claude overstated acceptable-source requirements (additional semantic observation). No comparative reliability claim.
 
 ## v0.4.0 — Persistent Commitment Intelligence (experimental pre-release)
 
