@@ -7,6 +7,7 @@ This is a proposed, contributor-facing list for awesome-tpm-skills. Each item de
 | ID | Improvement | Proposed target | Review criterion |
 | --- | --- | --- | --- |
 | IN-01 | Preserve missing vs unverified in downstream prose | v0.6 | A consuming agent never asserts absence or creates a replacement based on partial/unavailable/stale coverage. Blocked gate is explicitly provisional only; verify with HARBOR and negative fixtures. |
+| IN-09 | Preserve acceptable-source semantics in downstream guidance | v0.6 | A dependency need not be duplicated in every acceptable tracking system; check all observed eligible records for conflicts and required source coverage independently. Add an alternative-source fixture and downstream interpretation test. |
 | IN-02 | Versioned adapter and normalized data contract | v0.6 | One source-independent snapshot; explicit project scope, stable native IDs, pagination and retrieval timestamps, freshness and completeness; failures cannot become empty complete results. |
 | IN-03 | Azure DevOps read-only adapter | v0.6 candidate | Map authorized work item and dependency links to the contract; fictional fixtures first, scoped permission review and documented controlled live pilot before claiming compatibility. |
 | IN-04 | Jira read-only adapter | v0.6 candidate | Same contract; capture cross-project issue links, pagination and inaccessible items without inferring coverage. |
