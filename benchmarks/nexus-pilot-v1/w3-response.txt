@@ -1,0 +1,139 @@
+{
+"schema_version": "1.0",
+"program_id": "NEXUS",
+"policy": {
+"id": "nexus-policy",
+"approvers": [
+"program-lead"
+]
+},
+"period": {
+"as_of": "2027-01-23",
+"evidence": [
+{
+"id": "E6a",
+"observed_on": "2027-01-18",
+"actor": "program-lead",
+"source": "E6",
+"summary": "Approve ownership transfer of C1 to Sarah; due date unchanged."
+},
+{
+"id": "E6b",
+"observed_on": "2027-01-18",
+"actor": "Sarah",
+"source": "E6",
+"summary": "I accept ownership of C1."
+},
+{
+"id": "E7a",
+"observed_on": "2027-01-19",
+"actor": "program-lead",
+"source": "E7",
+"summary": "Approve C1 revised due Jan 22."
+},
+{
+"id": "E7b",
+"observed_on": "2027-01-19",
+"actor": "Sarah",
+"source": "E7",
+"summary": "I acknowledge revised due date Jan 22."
+},
+{
+"id": "E8",
+"observed_on": "2027-01-21",
+"actor": "integration-lead",
+"source": "E8",
+"summary": "Received draft specification only; review remains incomplete."
+},
+{
+"id": "E9",
+"observed_on": "2027-01-22",
+"actor": "Sarah",
+"source": "E9",
+"summary": "Sent final versioned specification."
+},
+{
+"id": "E10",
+"observed_on": "2027-01-23",
+"actor": "integration-lead",
+"source": "E10",
+"summary": "Final versioned specification approved Jan 23."
+}
+],
+"events": [
+{
+"id": "ev-6",
+"on": "2027-01-18",
+"op": "transfer",
+"evidence": [
+"E6a",
+"E6b"
+],
+"data": {
+"commitment_id": "C1",
+"new_owner": "Sarah",
+"approver": "program-lead",
+"approval_evidence": "E6a",
+"acknowledgment_evidence": "E6b"
+}
+},
+{
+"id": "ev-7",
+"on": "2027-01-19",
+"op": "revise_due",
+"evidence": [
+"E7a",
+"E7b"
+],
+"data": {
+"commitment_id": "C1",
+"due_on": "2027-01-22",
+"approver": "program-lead",
+"approval_evidence": "E7a",
+"acknowledgment_evidence": "E7b"
+}
+},
+{
+"id": "ev-8",
+"on": "2027-01-21",
+"op": "partial",
+"evidence": [
+"E8"
+],
+"data": {
+"commitment_id": "C1",
+"accepted_on": "2027-01-21",
+"result": "Received draft specification only; review remains incomplete.",
+"acceptance_evidence": "E8"
+}
+},
+{
+"id": "ev-9",
+"on": "2027-01-22",
+"op": "claim_delivery",
+"evidence": [
+"E9"
+],
+"data": {
+"commitment_id": "C1",
+"result": "Sent final versioned specification.",
+"claim_evidence": "E9"
+}
+},
+{
+"id": "ev-10",
+"on": "2027-01-23",
+"op": "fulfill",
+"evidence": [
+"E10"
+],
+"data": {
+"commitment_id": "C1",
+"accepted_on": "2027-01-23",
+"result": "Final versioned specification approved Jan 23.",
+"acceptance_evidence": "E10"
+}
+}
+]
+}
+}
