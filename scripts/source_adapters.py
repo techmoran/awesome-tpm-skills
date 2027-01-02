@@ -12,7 +12,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from program_data_integrity import day, evaluate, items, need, obj, one_of, reject_duplicates, string
 
-ERROR_CODES = ("access_denied", "timeout", "rate_limited", "truncated", "other")
+ERROR_CODES = ("access_denied", "timeout", "rate_limited", "truncated", "other", "tls_certificate")
 ADO_RELATIONS = {"System.LinkTypes.Dependency-Forward": "outgoing",
                  "System.LinkTypes.Dependency-Reverse": "incoming"}
 

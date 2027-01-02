@@ -3,6 +3,7 @@
 import copy
 import io
 import json
+import ssl
 import tempfile
 import unittest
 from datetime import datetime, timezone
@@ -232,6 +233,26 @@ class CollectorTests(unittest.TestCase):
                                 (FakeOpener(lambda r:Response(r,b"x"* (8*1024*1024+1))),"truncated")]:
             with self.subTest(expected=expected),self.assertRaisesRegex(CollectionError,expected):
                 ReadOnlyHTTP(self.ado,basic("","fake"),opener=opener).request("wiql","POST",body={})
+
+    def test_tls_certificate_errors_are_sanitized_and_not_retried(self):
+        for wrapped in (False, True):
+            def fail(req):
+                err = ssl.SSLCertVerificationError(1, "private certificate details")
+                raise URLError(err) if wrapped else err
+            opener = FakeOpener(fail)
+            with self.subTest(wrapped=wrapped), self.assertRaises(CollectionError) as ctx:
+                ReadOnlyHTTP(self.ado, basic("", "fake"), opener=opener).request("wiql", "POST", body={})
+            self.assertEqual(str(ctx.exception), "tls_certificate")
+            self.assertEqual(len(opener.requests), 1)
+
+    def test_tls_failure_blocks_scope_attestation(self):
+        b, c, t = self.run_capture("ado-ridge", [CollectionError("tls_certificate")], attest_scope=True)
+        self.assertEqual(c["error_codes"], ["tls_certificate"])
+        self.assertFalse(c["scope_attested"])
+        self.assertIsNone(c["payload"])
+        receipt = normalize(b)["source_receipts"][0]
+        self.assertEqual(receipt["coverage"], "unavailable")
+        self.assertIn("COLLECTION_TLS_CERTIFICATE", receipt["collection_findings"])
 
     def test_invalid_source_credentials_and_limits(self):
         for source,key,value in [(self.ado,"tenant","evil.invalid/path"),(self.ado,"project","../escape"),

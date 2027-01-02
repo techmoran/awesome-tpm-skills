@@ -119,7 +119,11 @@ class ReadOnlyHTTP:
                                   "timeout" if e.code in (408, 504) else "other") from None
         except (TimeoutError, socket.timeout):
             raise CollectionError("timeout") from None
+        except ssl.SSLCertVerificationError:
+            raise CollectionError("tls_certificate") from None
         except URLError as e:
+            if isinstance(e.reason, ssl.SSLCertVerificationError):
+                raise CollectionError("tls_certificate") from None
             raise CollectionError("timeout" if isinstance(e.reason, TimeoutError) else "other") from None
         except (ValueError, OSError, UnicodeError):
             raise CollectionError("other") from None
@@ -384,6 +388,9 @@ def main():
         cap = next(s["capture"] for s in result["sources"] if s["source_id"] == args.source)
         print("Capture saved locally. Coverage is NOT inferred from HTTP success.", file=sys.stderr)
         print("Collection status: " + (", ".join(cap["error_codes"]) if cap["error_codes"] else "no transport errors"), file=sys.stderr)
+        if "tls_certificate" in cap["error_codes"]:
+            print("TLS certificate verification failed. Check Python's trusted CA setup; "
+                  "do not disable certificate verification. See docs/live-sandbox-pilot.md.", file=sys.stderr)
         return 1 if cap["error_codes"] or not cap["scope_attested"] else 0
     except (ValueError, TypeError, KeyError, OSError, getpass.GetPassWarning):
         # Avoid echoing source content, credential values, HTTP bodies, URLs or stack traces.

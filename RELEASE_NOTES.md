@@ -1,3 +1,15 @@
+# v0.6.0 — Read-only ADO and Jira source adapters (experimental pre-release)
+
+- Bounded, locally authenticated read-only source collector and offline normalization to the shared integrity engine; stable ID mappings, scope and capture receipts, reviewable dependency links, revision-bound owner and acknowledgment evidence. No external writes or launch authorization.
+- [RIDGE live pilot](benchmarks/ridge-live-pilot-v1/README.md): two controlled personal fictional sandboxes, 2 ADO and 1 Jira records; 5/5 expected dependency classifications matched; 4 confirmed, 2 recorded, 1 validated, 1 suspected. The gate correctly blocked for 8 blocking findings and 1 review. Explicit scope attestation, not automatic completeness, and no production-readiness claim.
+- 32 offline adapter tests, 28 mocked collector methods (including certificate error classification and fail-closed coverage), and 23 integrity engine tests; prior skills and benchmark replays preserved. No new model evaluation.
+- [Personal setup guide](docs/live-sandbox-pilot.md) explains local tokens, Basic process customization, due dates and macOS TLS troubleshooting. The first live ADO attempt failed certificate validation; the operator corrected Python's trust configuration without disabling certificate checks.
+- [Public backlog](docs/backlog.md) and [roadmap](docs/roadmap.md) add proposed connector onboarding, reusable configuration, field discovery and optional agent access. These are future milestones; the current collector is a manual sandbox pilot, not a generic connector service.
+
+Apache-2.0. No employer-confidential data, private source identifiers or credentials are published. Previous release tags and frozen benchmarks are unchanged.
+
+---
+
 # v0.5.0 — Program Data Integrity (experimental pre-release)
 
 A shared, read-only offline gate for dependency tracking integrity. Eleven portable skills remain separately installable. No live tracker connectors or autonomous external actions.
