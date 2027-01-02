@@ -271,7 +271,7 @@ class Interface:
 def server(interface):
     from mcp.server import Server
     from mcp.types import CallToolResult, TextContent, Tool, ToolAnnotations
-    mcp = Server("awesome-tpm-skills", version="0.8.0-dev", instructions=(
+    mcp = Server("awesome-tpm-skills", version="0.8.0", instructions=(
         "Only a startup-selected personal fictional dependency snapshot is available. "
         "No live refresh, credentials or external mutations. Results are as-of the snapshot, "
         "not verified delivery. Every admitted tool call writes a local audit receipt."))

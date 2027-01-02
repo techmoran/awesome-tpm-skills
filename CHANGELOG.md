@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased: v0.8.0 local MCP interface (slice 1)
+## v0.8.0 — Native Agent Connectivity & Audit Receipts (experimental pre-release)
 
 - Local stdio MCP server over one explicitly selected immutable fictional adapter bundle; five minimized evidence and reconciliation methods, no network listener, refresh, credential access, arbitrary files or tracker writes.
 - Exclusive local receipt per admitted supported invocation, input/result hashes and offline successful-receipt replay; no signed provenance or full agent audit claim. Pinned optional SDK, protocol demo and client configuration examples.

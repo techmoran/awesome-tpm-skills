@@ -1,4 +1,4 @@
-# v0.8.0 — Local MCP Agent Connectivity and Audit Receipts (unreleased review candidate)
+# v0.8.0 — Native Agent Connectivity & Audit Receipts (experimental pre-release)
 
 - Local stdio server exposes five scoped evidence and assessment tools over an explicitly selected fictional dependency snapshot. No live source refresh, credential access, arbitrary-file agent access, external mutations or launch authorization.
 - Minimized evidence projections, preserved integrity rules, bounded pagination and call budget, local per-call receipts and deterministic successful-receipt replay. Receipts are not signed or proof of agent identity or behavior.
@@ -7,7 +7,7 @@
 - [Windows native-store smoke addendum](benchmarks/ridge-connector-pilot-v1/WINDOWS_SMOKE.md) reports successful disposable credential save/retrieve/remove and 30 local regression tests on one Windows machine; no live Windows tracker or agent client evaluation.
 - [Backlog](docs/backlog.md): operator-authorized source refresh, versioned as-of wording and receipt replay, dated crosswalk corrections, guided setup, Codex/Windows client compatibility and broader governance.
 
-Pending maintainer release approval. Apache-2.0. Only fictional, minimized project evidence; no private raw receipts, personal account identifiers or employer information.
+Experimental pre-release; not production-ready. Apache-2.0. Only fictional, minimized project evidence; no private raw receipts, personal account identifiers or employer information.
 
 ---
 

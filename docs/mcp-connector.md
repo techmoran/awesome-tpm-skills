@@ -1,4 +1,4 @@
-# Local agent connectivity (v0.8 review candidate, slice 1)
+# Local agent connectivity (v0.8 experimental pre-release)
 
 This is a local Model Context Protocol (MCP) stdio server. It exposes derived evidence from one reviewed, operator-selected fictional adapter bundle, not a tracker account, arbitrary filesystem, live connector or remote service. The [v0.7 connector workflow](connector-configuration.md) still handles authorized personal sandbox discovery, collection and human mapping review outside the agent session. A new bundle requires an explicit operator selection and server restart.
 
