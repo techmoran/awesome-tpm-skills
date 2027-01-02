@@ -15,7 +15,7 @@ Small product teams and startups often have a TPM lead but limited capacity for 
 | v0.3.0 | Dependency & Critical Path Intelligence | Distinguish confirmed and suspected handoffs; replay dependency state and supported schedule calculations |
 | v0.4.0 | [Commitment Intelligence](commitment-intelligence-design.md) | Dated promise and owner ledger, explicit transfers/revisions, distinct delivery and receiving acceptance, unresolved conflicts |
 | v0.5.0 | [Program Data Integrity Engine](program-data-integrity.md) | Normalized dependency intake, explicit source coverage, scoped missing/unverified checks, deterministic offline tests |
-| v0.6.0 | Source connectors and shared data model | Read-only adapter contracts and first ADO/Jira adapter candidates; stable IDs and provenance |
+| v0.6.0 | [Source adapters and shared data model](source-adapters.md) (review candidate) | Offline ADO/Jira export adapters, stable IDs, scope/coverage receipts, reviewed mappings and downstream boundary; controlled live connection remains separate |
 | v0.7.0 | Cross-system reconciliation | Explicit mappings, conflicts, and evidence-backed dependency discovery; no silent overrides |
 | v0.8.0 | TPM Orchestrator | Combine skill proposals and integrity results in a synthetic multi-period workflow without overriding trusted state |
 | v1.0.0 | TPM as a Service prototype | Human-reviewed integrated prototype; scope and pilot criteria to be agreed based on evidence |
