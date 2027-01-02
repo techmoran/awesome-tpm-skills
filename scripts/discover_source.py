@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Discover local mapping candidates from fixed read-only personal sandbox APIs."""
 import argparse
+import getpass
 import json
 import re
 import socket
@@ -12,7 +13,7 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import quote
 from urllib.request import HTTPSHandler, ProxyHandler, Request, build_opener
 
-from collect_source import (CollectionError, MAX_RESPONSE, NoRedirect, basic, prompt_secret)
+from collect_source import (CollectionError, MAX_RESPONSE, NoRedirect)
 from configure_sources import metadata_candidates, safe_output
 from program_data_integrity import items, need, obj, reject_duplicates
 from source_adapters import rows
@@ -160,6 +161,7 @@ def main():
     p.add_argument("--work-item-type", help="Optional ADO type for candidate intersection")
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--confirm-personal-sandbox", action="store_true")
+    p.add_argument("--credential-store", action="store_true", help="use explicitly enrolled native OS credential; no fallback")
     args = p.parse_args()
     try:
         need(args.confirm_personal_sandbox, "confirm personal fictional scope")
@@ -171,12 +173,8 @@ def main():
         from configure_sources import validate_output
         validate_output(args.out)
         print("Read-only metadata target:", t["vendor"], "/", t["tenant"], "/", t["project"], file=sys.stderr)
-        if t["vendor"] == "ado":
-            auth = basic("", prompt_secret("Organization-scoped Work Items (Read) PAT: "))
-        else:
-            email = input("Personal Atlassian account email: ").strip()
-            need(bool(email) and "@" in email, "personal Jira email required")
-            auth = basic(email, prompt_secret("Scoped Jira read API token: "))
+        from credential_store import authorization
+        auth = authorization(t["vendor"], t["tenant"], use_store=args.credential_store)
         receipt = discover(t, MetadataHTTP(t, auth))
         safe_output(args.out, receipt)
         print("Local metadata receipt saved. Scope is NOT verified.", file=sys.stderr)
@@ -185,7 +183,7 @@ def main():
             return 1
         print("Discovery status: candidates retrieved; operator selection required.", file=sys.stderr)
         return 0
-    except (ValueError, OSError, TypeError, KeyError, EOFError, KeyboardInterrupt):
+    except (ValueError, OSError, TypeError, KeyError, EOFError, KeyboardInterrupt, getpass.GetPassWarning):
         p.exit(2, "Invalid target, credentials or output path; no successful discovery receipt saved.\n")
 
 

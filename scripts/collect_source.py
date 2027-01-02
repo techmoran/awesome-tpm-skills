@@ -356,6 +356,7 @@ def main():
                    help="operator attests scope and permission coverage; never implied by HTTP success")
     p.add_argument("--max-items", type=int, default=500)
     p.add_argument("--max-pages", type=int, default=20)
+    p.add_argument("--credential-store", action="store_true", help="use explicitly enrolled native OS credential; no fallback")
     args = p.parse_args()
     try:
         need(args.confirm_personal_sandbox, "explicit personal fictional sandbox confirmation required")
@@ -376,12 +377,8 @@ def main():
         need(len(source) == 1, "select one unique source")
         s = validate_source(source[0])
         print(f"Read-only sandbox target: {s['vendor']} / {s['tenant']} / {s['project']}", file=sys.stderr)
-        if s["vendor"] == "ado":
-            auth = basic("", prompt_secret("Organization-scoped Work Items (Read) PAT: "))
-        else:
-            email = input("Personal Atlassian account email: ").strip()
-            need(bool(email) and "@" in email, "Atlassian account email required")
-            auth = basic(email, prompt_secret("Scoped Jira read API token: "))
+        from credential_store import authorization
+        auth = authorization(s["vendor"], s["tenant"], use_store=args.credential_store)
         result = collect(data, args.source, ReadOnlyHTTP(s, auth), attest_scope=args.attest_scope,
                          max_items=args.max_items, max_pages=args.max_pages)
         write_new(args.out, result)
@@ -392,7 +389,7 @@ def main():
             print("TLS certificate verification failed. Check Python's trusted CA setup; "
                   "do not disable certificate verification. See docs/live-sandbox-pilot.md.", file=sys.stderr)
         return 1 if cap["error_codes"] or not cap["scope_attested"] else 0
-    except (ValueError, TypeError, KeyError, OSError, getpass.GetPassWarning):
+    except (ValueError, TypeError, KeyError, OSError, getpass.GetPassWarning, EOFError, KeyboardInterrupt):
         # Avoid echoing source content, credential values, HTTP bodies, URLs or stack traces.
         p.exit(2, "Invalid configuration, credential input or local output path; no successful capture written. Review sandbox settings.\n")
 

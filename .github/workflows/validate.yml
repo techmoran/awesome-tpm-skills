@@ -43,5 +43,9 @@ jobs:
         run: python3 scripts/test_configure_sources.py
       - name: Validate targeted metadata discovery and receipt onboarding (mocked)
         run: python3 scripts/test_discover_source.py
+      - name: Validate optional credential lifecycle and CLI boundaries (fake store)
+        run: python3 scripts/test_credential_store.py
+      - name: Validate read-only reconciliation proposals
+        run: python3 scripts/test_reconcile_sources.py
       - name: Package individual skills
         run: python3 scripts/package_skills.py
