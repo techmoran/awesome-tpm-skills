@@ -51,3 +51,5 @@ The [HARBOR downstream pilot](../benchmarks/harbor-pilot-v1/README.md) is distin
 ## Read-only source adapters (v0.6.0 review candidate)
 
 Run `python3 scripts/test_source_adapters.py`. The fictional RIDGE fixture validates exact offline output, complete versus partial ADO/Jira scope, missing manifest IDs, pagination and permission failures, native IDs, link review and unresolved targets, stale revision-bound attestation, and preserved cross-source conflicts. The 32 unittest methods include 20 malformed input mutations, a clean alternative-source tracking fixture and CLI exit checks. Neither live APIs nor models were invoked. See [adapter contract](source-adapters.md).
+
+Run `python3 scripts/test_collect_source.py` for 26 mocked acquisition and initializer tests: allowlisted endpoints/methods, no redirects/retries, capped data and time, project filters, partial and failed retrieval, no credential persistence, minimized exports, and exclusive local output. The [personal sandbox pilot](live-sandbox-pilot.md) is still required for real API verification.
